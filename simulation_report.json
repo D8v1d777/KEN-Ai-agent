@@ -1,0 +1,3088 @@
+{
+  "simulation_date": "2026-12-22T09:44:44.317416+00:00",
+  "max_level": 100,
+  "total_cases": 100,
+  "verdict_distribution": {
+    "resolved": 86,
+    "guided": 0,
+    "escalated": 0,
+    "clarification_needed": 14
+  },
+  "band_stats": {
+    "trivial": {
+      "count": 20,
+      "avg_confidence": 0.72,
+      "avg_traceability": 1.0,
+      "avg_turn_ms": 0.8,
+      "verdicts": {
+        "clarification_needed": 4,
+        "resolved": 16
+      }
+    },
+    "easy": {
+      "count": 20,
+      "avg_confidence": 0.724,
+      "avg_traceability": 1.0,
+      "avg_turn_ms": 0.8,
+      "verdicts": {
+        "clarification_needed": 2,
+        "resolved": 18
+      }
+    },
+    "moderate": {
+      "count": 20,
+      "avg_confidence": 0.733,
+      "avg_traceability": 1.0,
+      "avg_turn_ms": 0.8,
+      "verdicts": {
+        "clarification_needed": 4,
+        "resolved": 16
+      }
+    },
+    "hard": {
+      "count": 20,
+      "avg_confidence": 0.72,
+      "avg_traceability": 1.0,
+      "avg_turn_ms": 0.8,
+      "verdicts": {
+        "resolved": 18,
+        "clarification_needed": 2
+      }
+    },
+    "expert": {
+      "count": 20,
+      "avg_confidence": 0.741,
+      "avg_traceability": 1.0,
+      "avg_turn_ms": 0.8,
+      "verdicts": {
+        "resolved": 18,
+        "clarification_needed": 2
+      }
+    }
+  },
+  "domain_stats": {
+    "wifi": {
+      "count": 10,
+      "avg_confidence": 0.67,
+      "verdicts": {
+        "clarification_needed": 6,
+        "resolved": 4
+      }
+    },
+    "phone": {
+      "count": 10,
+      "avg_confidence": 0.6,
+      "verdicts": {
+        "resolved": 10
+      }
+    },
+    "tv": {
+      "count": 10,
+      "avg_confidence": 0.8,
+      "verdicts": {
+        "resolved": 10
+      }
+    },
+    "laptop": {
+      "count": 10,
+      "avg_confidence": 0.8,
+      "verdicts": {
+        "resolved": 10
+      }
+    },
+    "iot": {
+      "count": 10,
+      "avg_confidence": 0.8,
+      "verdicts": {
+        "resolved": 10
+      }
+    },
+    "networking": {
+      "count": 10,
+      "avg_confidence": 0.7,
+      "verdicts": {
+        "resolved": 10
+      }
+    },
+    "peripheral": {
+      "count": 10,
+      "avg_confidence": 0.736,
+      "verdicts": {
+        "resolved": 10
+      }
+    },
+    "power": {
+      "count": 10,
+      "avg_confidence": 0.62,
+      "verdicts": {
+        "resolved": 10
+      }
+    },
+    "display": {
+      "count": 10,
+      "avg_confidence": 0.85,
+      "verdicts": {
+        "clarification_needed": 6,
+        "resolved": 4
+      }
+    },
+    "audio": {
+      "count": 10,
+      "avg_confidence": 0.7,
+      "verdicts": {
+        "resolved": 8,
+        "clarification_needed": 2
+      }
+    }
+  },
+  "avg_traceability": 1.0,
+  "avg_confidence": 0.7276400000000001,
+  "avg_turn_ms": 0.77,
+  "memory_counters": {
+    "symptoms_interpreted": 100,
+    "interpretation_confidence_avg": 0.696,
+    "interpretation_fallbacks": 6,
+    "plans_generated": 100,
+    "plan_checks_avg": 3.94,
+    "plan_pivots": 0,
+    "plan_abandoned": 0,
+    "probes_run": 126,
+    "probes_safe": 126,
+    "probes_blocked": 0,
+    "probe_failures": 0,
+    "reflections_per_case": 180,
+    "confidence_updates": 2464,
+    "hypothesis_pivots": 90,
+    "reflection_stalls": 180,
+    "backtracks_triggered": 180,
+    "self_corrections": 0,
+    "uncertainty_flags": 14,
+    "resolutions_applied": 86,
+    "resolutions_guided": 0,
+    "escalations_issued": 0,
+    "clarification_requests": 14,
+    "multi_signal_cases": 14,
+    "resolution_success_rate": 0.0,
+    "recalls_performed": 100,
+    "cache_hits": 50,
+    "source_misses": 0,
+    "traceability_rate": 1.0,
+    "stt_requests": 0,
+    "stt_confidence_avg": 0.0,
+    "stt_fallbacks_to_text": 0,
+    "tts_requests": 0,
+    "tts_failures": 0,
+    "tts_fallbacks_to_text": 0,
+    "locales_loaded": 201,
+    "string_misses": 0,
+    "fallback_to_en": 0,
+    "cold_start_ms": 0,
+    "diagnostic_turn_median_ms": 0,
+    "ram_baseline_mb": 0,
+    "ram_loaded_mb": 0
+  },
+  "levels": [
+    {
+      "level": 1,
+      "domain": "wifi",
+      "band": "trivial",
+      "problem": "my wifi is not working It happened right after I plugged it in. wifi issue only.",
+      "verdict": "clarification_needed",
+      "confidence": 0.65,
+      "traceability": 1.0,
+      "turn_ms": 16,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT",
+        "REPAIR-IFIXIT",
+        "VEND-APPLE-SUPPORT",
+        "STD-IETF-RFC",
+        "DATA-NMAP"
+      ]
+    },
+    {
+      "level": 2,
+      "domain": "phone",
+      "band": "trivial",
+      "problem": "phone won't charge when plugged in It happened right after I plugged it in. phone issue only.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Phone overheating"
+      ],
+      "guidance": [
+        "Phone overheating: Close background apps, remove case while charging, avoid direct sun."
+      ],
+      "sources": [
+        "VEND-APPLE-SUPPORT",
+        "VEND-SAMSUNG-SUPPORT",
+        "REG-CPSC"
+      ]
+    },
+    {
+      "level": 3,
+      "domain": "tv",
+      "band": "trivial",
+      "problem": "tv red standby light blinks 6 times It happened right after I plugged it in. tv issue only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 4,
+      "domain": "laptop",
+      "band": "trivial",
+      "problem": "laptop keyboard not typing It happened right after I plugged it in. laptop issue only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 5,
+      "domain": "iot",
+      "band": "trivial",
+      "problem": "smart doorbell not ringing phone It happened right after I plugged it in. iot issue only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 6,
+      "domain": "networking",
+      "band": "trivial",
+      "problem": "vpn connection keeps dropping It happened right after I plugged it in. networking issue only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 7,
+      "domain": "peripheral",
+      "band": "trivial",
+      "problem": "external hard drive not showing up It happened right after I plugged it in. peripheral issue only.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Battery won't hold charge"
+      ],
+      "guidance": [
+        "Battery won't hold charge: Check battery health in settings; calibrate battery; replace if wear is high."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 8,
+      "domain": "power",
+      "band": "trivial",
+      "problem": "power bank won't charge devices It happened right after I plugged it in. power issue only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Device won't turn on at all"
+      ],
+      "guidance": [
+        "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 9,
+      "domain": "display",
+      "band": "trivial",
+      "problem": "screen has dead pixels It happened right after I plugged it in. display issue only.",
+      "verdict": "clarification_needed",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "VEND-LG-SUPPORT",
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT",
+        "STD-HDMI-ORG"
+      ]
+    },
+    {
+      "level": 10,
+      "domain": "audio",
+      "band": "trivial",
+      "problem": "sound cuts out intermittently It happened right after I plugged it in. audio issue only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No sound from laptop speakers"
+      ],
+      "guidance": [
+        "No sound from laptop speakers: Unmute and raise volume; select correct playback device; reinstall audio driver."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT"
+      ]
+    },
+    {
+      "level": 11,
+      "domain": "wifi",
+      "band": "trivial",
+      "problem": "my wifi is not working It happened right after I plugged it in. wifi issue only.",
+      "verdict": "clarification_needed",
+      "confidence": 0.65,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT",
+        "REPAIR-IFIXIT",
+        "VEND-APPLE-SUPPORT",
+        "STD-IETF-RFC",
+        "DATA-NMAP"
+      ]
+    },
+    {
+      "level": 12,
+      "domain": "phone",
+      "band": "trivial",
+      "problem": "phone won't charge when plugged in It happened right after I plugged it in. phone issue only.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Phone overheating"
+      ],
+      "guidance": [
+        "Phone overheating: Close background apps, remove case while charging, avoid direct sun."
+      ],
+      "sources": [
+        "VEND-APPLE-SUPPORT",
+        "VEND-SAMSUNG-SUPPORT",
+        "REG-CPSC"
+      ]
+    },
+    {
+      "level": 13,
+      "domain": "tv",
+      "band": "trivial",
+      "problem": "tv red standby light blinks 6 times It happened right after I plugged it in. tv issue only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 14,
+      "domain": "laptop",
+      "band": "trivial",
+      "problem": "laptop keyboard not typing It happened right after I plugged it in. laptop issue only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 15,
+      "domain": "iot",
+      "band": "trivial",
+      "problem": "smart doorbell not ringing phone It happened right after I plugged it in. iot issue only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 16,
+      "domain": "networking",
+      "band": "trivial",
+      "problem": "vpn connection keeps dropping It happened right after I plugged it in. networking issue only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 17,
+      "domain": "peripheral",
+      "band": "trivial",
+      "problem": "external hard drive not showing up It happened right after I plugged it in. peripheral issue only.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Battery won't hold charge"
+      ],
+      "guidance": [
+        "Battery won't hold charge: Check battery health in settings; calibrate battery; replace if wear is high."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 18,
+      "domain": "power",
+      "band": "trivial",
+      "problem": "power bank won't charge devices It happened right after I plugged it in. power issue only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Device won't turn on at all"
+      ],
+      "guidance": [
+        "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 19,
+      "domain": "display",
+      "band": "trivial",
+      "problem": "screen has dead pixels It happened right after I plugged it in. display issue only.",
+      "verdict": "clarification_needed",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "VEND-LG-SUPPORT",
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT",
+        "STD-HDMI-ORG"
+      ]
+    },
+    {
+      "level": 20,
+      "domain": "audio",
+      "band": "trivial",
+      "problem": "sound cuts out intermittently It happened right after I plugged it in. audio issue only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No sound from laptop speakers"
+      ],
+      "guidance": [
+        "No sound from laptop speakers: Unmute and raise volume; select correct playback device; reinstall audio driver."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT"
+      ]
+    },
+    {
+      "level": 21,
+      "domain": "wifi",
+      "band": "easy",
+      "problem": "my wifi is not working It worked yesterday but stopped this morning. wifi only.",
+      "verdict": "clarification_needed",
+      "confidence": 0.65,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT",
+        "REPAIR-IFIXIT",
+        "VEND-APPLE-SUPPORT",
+        "STD-IETF-RFC",
+        "DATA-NMAP"
+      ]
+    },
+    {
+      "level": 22,
+      "domain": "phone",
+      "band": "easy",
+      "problem": "phone won't charge when plugged in It worked yesterday but stopped this morning. phone only.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 15,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Phone overheating"
+      ],
+      "guidance": [
+        "Phone overheating: Close background apps, remove case while charging, avoid direct sun."
+      ],
+      "sources": [
+        "VEND-APPLE-SUPPORT",
+        "VEND-SAMSUNG-SUPPORT",
+        "REG-CPSC"
+      ]
+    },
+    {
+      "level": 23,
+      "domain": "tv",
+      "band": "easy",
+      "problem": "tv red standby light blinks 6 times It worked yesterday but stopped this morning. tv only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 24,
+      "domain": "laptop",
+      "band": "easy",
+      "problem": "laptop keyboard not typing It worked yesterday but stopped this morning. laptop only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 25,
+      "domain": "iot",
+      "band": "easy",
+      "problem": "smart doorbell not ringing phone It worked yesterday but stopped this morning. iot only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 26,
+      "domain": "networking",
+      "band": "easy",
+      "problem": "vpn connection keeps dropping It worked yesterday but stopped this morning. networking only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 27,
+      "domain": "peripheral",
+      "band": "easy",
+      "problem": "external hard drive not showing up It worked yesterday but stopped this morning. peripheral only.",
+      "verdict": "resolved",
+      "confidence": 0.741,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 28,
+      "domain": "power",
+      "band": "easy",
+      "problem": "power bank won't charge devices It worked yesterday but stopped this morning. power only.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Device won't turn on at all"
+      ],
+      "guidance": [
+        "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 29,
+      "domain": "display",
+      "band": "easy",
+      "problem": "screen has dead pixels It worked yesterday but stopped this morning. display only.",
+      "verdict": "resolved",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No signal on screen"
+      ],
+      "guidance": [
+        "No signal on screen: Cycle input source; reseat HDMI cable; test another source device."
+      ],
+      "sources": [
+        "STD-HDMI-ORG",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 30,
+      "domain": "audio",
+      "band": "easy",
+      "problem": "sound cuts out intermittently It worked yesterday but stopped this morning. audio only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No sound from laptop speakers"
+      ],
+      "guidance": [
+        "No sound from laptop speakers: Unmute and raise volume; select correct playback device; reinstall audio driver."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT"
+      ]
+    },
+    {
+      "level": 31,
+      "domain": "wifi",
+      "band": "easy",
+      "problem": "my wifi is not working It worked yesterday but stopped this morning. wifi only.",
+      "verdict": "clarification_needed",
+      "confidence": 0.65,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT",
+        "REPAIR-IFIXIT",
+        "VEND-APPLE-SUPPORT",
+        "STD-IETF-RFC",
+        "DATA-NMAP"
+      ]
+    },
+    {
+      "level": 32,
+      "domain": "phone",
+      "band": "easy",
+      "problem": "phone won't charge when plugged in It worked yesterday but stopped this morning. phone only.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Phone overheating"
+      ],
+      "guidance": [
+        "Phone overheating: Close background apps, remove case while charging, avoid direct sun."
+      ],
+      "sources": [
+        "VEND-APPLE-SUPPORT",
+        "VEND-SAMSUNG-SUPPORT",
+        "REG-CPSC"
+      ]
+    },
+    {
+      "level": 33,
+      "domain": "tv",
+      "band": "easy",
+      "problem": "tv red standby light blinks 6 times It worked yesterday but stopped this morning. tv only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 34,
+      "domain": "laptop",
+      "band": "easy",
+      "problem": "laptop keyboard not typing It worked yesterday but stopped this morning. laptop only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 35,
+      "domain": "iot",
+      "band": "easy",
+      "problem": "smart doorbell not ringing phone It worked yesterday but stopped this morning. iot only.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 36,
+      "domain": "networking",
+      "band": "easy",
+      "problem": "vpn connection keeps dropping It worked yesterday but stopped this morning. networking only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 37,
+      "domain": "peripheral",
+      "band": "easy",
+      "problem": "external hard drive not showing up It worked yesterday but stopped this morning. peripheral only.",
+      "verdict": "resolved",
+      "confidence": 0.741,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 38,
+      "domain": "power",
+      "band": "easy",
+      "problem": "power bank won't charge devices It worked yesterday but stopped this morning. power only.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Device won't turn on at all"
+      ],
+      "guidance": [
+        "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 39,
+      "domain": "display",
+      "band": "easy",
+      "problem": "screen has dead pixels It worked yesterday but stopped this morning. display only.",
+      "verdict": "resolved",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No signal on screen"
+      ],
+      "guidance": [
+        "No signal on screen: Cycle input source; reseat HDMI cable; test another source device."
+      ],
+      "sources": [
+        "STD-HDMI-ORG",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 40,
+      "domain": "audio",
+      "band": "easy",
+      "problem": "sound cuts out intermittently It worked yesterday but stopped this morning. audio only.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No sound from laptop speakers"
+      ],
+      "guidance": [
+        "No sound from laptop speakers: Unmute and raise volume; select correct playback device; reinstall audio driver."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT"
+      ]
+    },
+    {
+      "level": 41,
+      "domain": "wifi",
+      "band": "moderate",
+      "problem": "my wifi is not working It happens sometimes but not always. I already restarted it once. wifi related.",
+      "verdict": "clarification_needed",
+      "confidence": 0.65,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT",
+        "REPAIR-IFIXIT",
+        "VEND-APPLE-SUPPORT",
+        "STD-IETF-RFC",
+        "DATA-NMAP"
+      ]
+    },
+    {
+      "level": 42,
+      "domain": "phone",
+      "band": "moderate",
+      "problem": "phone won't charge when plugged in It happens sometimes but not always. I already restarted it once. phone related.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Phone overheating"
+      ],
+      "guidance": [
+        "Phone overheating: Close background apps, remove case while charging, avoid direct sun."
+      ],
+      "sources": [
+        "VEND-APPLE-SUPPORT",
+        "VEND-SAMSUNG-SUPPORT",
+        "REG-CPSC"
+      ]
+    },
+    {
+      "level": 43,
+      "domain": "tv",
+      "band": "moderate",
+      "problem": "tv red standby light blinks 6 times It happens sometimes but not always. I already restarted it once. tv related.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 44,
+      "domain": "laptop",
+      "band": "moderate",
+      "problem": "laptop keyboard not typing It happens sometimes but not always. I already restarted it once. laptop related.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 45,
+      "domain": "iot",
+      "band": "moderate",
+      "problem": "smart doorbell not ringing phone It happens sometimes but not always. I already restarted it once. iot related.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 46,
+      "domain": "networking",
+      "band": "moderate",
+      "problem": "vpn connection keeps dropping It happens sometimes but not always. I already restarted it once. networking related.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 15,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 47,
+      "domain": "peripheral",
+      "band": "moderate",
+      "problem": "external hard drive not showing up It happens sometimes but not always. I already restarted it once. peripheral related.",
+      "verdict": "resolved",
+      "confidence": 0.834,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 48,
+      "domain": "power",
+      "band": "moderate",
+      "problem": "power bank won't charge devices It happens sometimes but not always. I already restarted it once. power related.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Device won't turn on at all"
+      ],
+      "guidance": [
+        "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 49,
+      "domain": "display",
+      "band": "moderate",
+      "problem": "screen has dead pixels It happens sometimes but not always. I already restarted it once. display related.",
+      "verdict": "clarification_needed",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "VEND-LG-SUPPORT",
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT",
+        "STD-HDMI-ORG"
+      ]
+    },
+    {
+      "level": 50,
+      "domain": "audio",
+      "band": "moderate",
+      "problem": "sound cuts out intermittently It happens sometimes but not always. I already restarted it once. audio related.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No sound from laptop speakers"
+      ],
+      "guidance": [
+        "No sound from laptop speakers: Unmute and raise volume; select correct playback device; reinstall audio driver."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT"
+      ]
+    },
+    {
+      "level": 51,
+      "domain": "wifi",
+      "band": "moderate",
+      "problem": "my wifi is not working It happens sometimes but not always. I already restarted it once. wifi related.",
+      "verdict": "clarification_needed",
+      "confidence": 0.65,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT",
+        "REPAIR-IFIXIT",
+        "VEND-APPLE-SUPPORT",
+        "STD-IETF-RFC",
+        "DATA-NMAP"
+      ]
+    },
+    {
+      "level": 52,
+      "domain": "phone",
+      "band": "moderate",
+      "problem": "phone won't charge when plugged in It happens sometimes but not always. I already restarted it once. phone related.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Phone overheating"
+      ],
+      "guidance": [
+        "Phone overheating: Close background apps, remove case while charging, avoid direct sun."
+      ],
+      "sources": [
+        "VEND-APPLE-SUPPORT",
+        "VEND-SAMSUNG-SUPPORT",
+        "REG-CPSC"
+      ]
+    },
+    {
+      "level": 53,
+      "domain": "tv",
+      "band": "moderate",
+      "problem": "tv red standby light blinks 6 times It happens sometimes but not always. I already restarted it once. tv related.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 54,
+      "domain": "laptop",
+      "band": "moderate",
+      "problem": "laptop keyboard not typing It happens sometimes but not always. I already restarted it once. laptop related.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 55,
+      "domain": "iot",
+      "band": "moderate",
+      "problem": "smart doorbell not ringing phone It happens sometimes but not always. I already restarted it once. iot related.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 56,
+      "domain": "networking",
+      "band": "moderate",
+      "problem": "vpn connection keeps dropping It happens sometimes but not always. I already restarted it once. networking related.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 57,
+      "domain": "peripheral",
+      "band": "moderate",
+      "problem": "external hard drive not showing up It happens sometimes but not always. I already restarted it once. peripheral related.",
+      "verdict": "resolved",
+      "confidence": 0.834,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 58,
+      "domain": "power",
+      "band": "moderate",
+      "problem": "power bank won't charge devices It happens sometimes but not always. I already restarted it once. power related.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Device won't turn on at all"
+      ],
+      "guidance": [
+        "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 59,
+      "domain": "display",
+      "band": "moderate",
+      "problem": "screen has dead pixels It happens sometimes but not always. I already restarted it once. display related.",
+      "verdict": "clarification_needed",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "VEND-LG-SUPPORT",
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT",
+        "STD-HDMI-ORG"
+      ]
+    },
+    {
+      "level": 60,
+      "domain": "audio",
+      "band": "moderate",
+      "problem": "sound cuts out intermittently It happens sometimes but not always. I already restarted it once. audio related.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No sound from laptop speakers"
+      ],
+      "guidance": [
+        "No sound from laptop speakers: Unmute and raise volume; select correct playback device; reinstall audio driver."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT"
+      ]
+    },
+    {
+      "level": 61,
+      "domain": "wifi",
+      "band": "hard",
+      "problem": "my wifi is not working No error message. Other devices on the same network work fine. I checked cables already. wifi symptom.",
+      "verdict": "resolved",
+      "confidence": 0.75,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 62,
+      "domain": "phone",
+      "band": "hard",
+      "problem": "phone won't charge when plugged in No error message. Other devices on the same network work fine. I checked cables already. phone symptom.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "DNS resolution failure"
+      ],
+      "guidance": [
+        "DNS resolution failure: Change DNS to 1.1.1.1 or 8.8.8.8; reboot router."
+      ],
+      "sources": [
+        "STD-IETF-RFC",
+        "DATA-NMAP"
+      ]
+    },
+    {
+      "level": 63,
+      "domain": "tv",
+      "band": "hard",
+      "problem": "tv red standby light blinks 6 times No error message. Other devices on the same network work fine. I checked cables already. tv symptom.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 64,
+      "domain": "laptop",
+      "band": "hard",
+      "problem": "laptop keyboard not typing No error message. Other devices on the same network work fine. I checked cables already. laptop symptom.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 65,
+      "domain": "iot",
+      "band": "hard",
+      "problem": "smart doorbell not ringing phone No error message. Other devices on the same network work fine. I checked cables already. iot symptom.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 66,
+      "domain": "networking",
+      "band": "hard",
+      "problem": "vpn connection keeps dropping No error message. Other devices on the same network work fine. I checked cables already. networking symptom.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 67,
+      "domain": "peripheral",
+      "band": "hard",
+      "problem": "external hard drive not showing up No error message. Other devices on the same network work fine. I checked cables already. peripheral symptom.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 68,
+      "domain": "power",
+      "band": "hard",
+      "problem": "power bank won't charge devices No error message. Other devices on the same network work fine. I checked cables already. power symptom.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 16,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "APIPA address 169.254.x.x"
+      ],
+      "guidance": [
+        "APIPA address 169.254.x.x: Power cycle router; renew DHCP lease; check Ethernet cable to modem."
+      ],
+      "sources": [
+        "STD-IETF-RFC",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 69,
+      "domain": "display",
+      "band": "hard",
+      "problem": "screen has dead pixels No error message. Other devices on the same network work fine. I checked cables already. display symptom.",
+      "verdict": "clarification_needed",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "VEND-LG-SUPPORT",
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT",
+        "STD-HDMI-ORG"
+      ]
+    },
+    {
+      "level": 70,
+      "domain": "audio",
+      "band": "hard",
+      "problem": "sound cuts out intermittently No error message. Other devices on the same network work fine. I checked cables already. audio symptom.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No sound from laptop speakers"
+      ],
+      "guidance": [
+        "No sound from laptop speakers: Unmute and raise volume; select correct playback device; reinstall audio driver."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT"
+      ]
+    },
+    {
+      "level": 71,
+      "domain": "wifi",
+      "band": "hard",
+      "problem": "my wifi is not working No error message. Other devices on the same network work fine. I checked cables already. wifi symptom.",
+      "verdict": "resolved",
+      "confidence": 0.75,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 72,
+      "domain": "phone",
+      "band": "hard",
+      "problem": "phone won't charge when plugged in No error message. Other devices on the same network work fine. I checked cables already. phone symptom.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "DNS resolution failure"
+      ],
+      "guidance": [
+        "DNS resolution failure: Change DNS to 1.1.1.1 or 8.8.8.8; reboot router."
+      ],
+      "sources": [
+        "STD-IETF-RFC",
+        "DATA-NMAP"
+      ]
+    },
+    {
+      "level": 73,
+      "domain": "tv",
+      "band": "hard",
+      "problem": "tv red standby light blinks 6 times No error message. Other devices on the same network work fine. I checked cables already. tv symptom.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 74,
+      "domain": "laptop",
+      "band": "hard",
+      "problem": "laptop keyboard not typing No error message. Other devices on the same network work fine. I checked cables already. laptop symptom.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 75,
+      "domain": "iot",
+      "band": "hard",
+      "problem": "smart doorbell not ringing phone No error message. Other devices on the same network work fine. I checked cables already. iot symptom.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 76,
+      "domain": "networking",
+      "band": "hard",
+      "problem": "vpn connection keeps dropping No error message. Other devices on the same network work fine. I checked cables already. networking symptom.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 77,
+      "domain": "peripheral",
+      "band": "hard",
+      "problem": "external hard drive not showing up No error message. Other devices on the same network work fine. I checked cables already. peripheral symptom.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 78,
+      "domain": "power",
+      "band": "hard",
+      "problem": "power bank won't charge devices No error message. Other devices on the same network work fine. I checked cables already. power symptom.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "APIPA address 169.254.x.x"
+      ],
+      "guidance": [
+        "APIPA address 169.254.x.x: Power cycle router; renew DHCP lease; check Ethernet cable to modem."
+      ],
+      "sources": [
+        "STD-IETF-RFC",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 79,
+      "domain": "display",
+      "band": "hard",
+      "problem": "screen has dead pixels No error message. Other devices on the same network work fine. I checked cables already. display symptom.",
+      "verdict": "clarification_needed",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "VEND-LG-SUPPORT",
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT",
+        "STD-HDMI-ORG"
+      ]
+    },
+    {
+      "level": 80,
+      "domain": "audio",
+      "band": "hard",
+      "problem": "sound cuts out intermittently No error message. Other devices on the same network work fine. I checked cables already. audio symptom.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "No sound from laptop speakers"
+      ],
+      "guidance": [
+        "No sound from laptop speakers: Unmute and raise volume; select correct playback device; reinstall audio driver."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT"
+      ]
+    },
+    {
+      "level": 81,
+      "domain": "wifi",
+      "band": "expert",
+      "problem": "my wifi is not working Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex wifi issue.",
+      "verdict": "resolved",
+      "confidence": 0.65,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 82,
+      "domain": "phone",
+      "band": "expert",
+      "problem": "phone won't charge when plugged in Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex phone issue.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Phone overheating"
+      ],
+      "guidance": [
+        "Phone overheating: Close background apps, remove case while charging, avoid direct sun."
+      ],
+      "sources": [
+        "VEND-APPLE-SUPPORT",
+        "VEND-SAMSUNG-SUPPORT",
+        "REG-CPSC"
+      ]
+    },
+    {
+      "level": 83,
+      "domain": "tv",
+      "band": "expert",
+      "problem": "tv red standby light blinks 6 times Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex tv issue.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 84,
+      "domain": "laptop",
+      "band": "expert",
+      "problem": "laptop keyboard not typing Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex laptop issue.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 85,
+      "domain": "iot",
+      "band": "expert",
+      "problem": "smart doorbell not ringing phone Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex iot issue.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 86,
+      "domain": "networking",
+      "band": "expert",
+      "problem": "vpn connection keeps dropping Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex networking issue.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 87,
+      "domain": "peripheral",
+      "band": "expert",
+      "problem": "external hard drive not showing up Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex peripheral issue.",
+      "verdict": "resolved",
+      "confidence": 0.907,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 88,
+      "domain": "power",
+      "band": "expert",
+      "problem": "power bank won't charge devices Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex power issue.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 15,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Device won't turn on at all"
+      ],
+      "guidance": [
+        "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 89,
+      "domain": "display",
+      "band": "expert",
+      "problem": "screen has dead pixels Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex display issue.",
+      "verdict": "resolved",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 90,
+      "domain": "audio",
+      "band": "expert",
+      "problem": "sound cuts out intermittently Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex audio issue.",
+      "verdict": "clarification_needed",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT",
+        "VEND-SONY-SUPPORT",
+        "VEND-LG-SUPPORT"
+      ]
+    },
+    {
+      "level": 91,
+      "domain": "wifi",
+      "band": "expert",
+      "problem": "my wifi is not working Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex wifi issue.",
+      "verdict": "resolved",
+      "confidence": 0.65,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 92,
+      "domain": "phone",
+      "band": "expert",
+      "problem": "phone won't charge when plugged in Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex phone issue.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Phone overheating"
+      ],
+      "guidance": [
+        "Phone overheating: Close background apps, remove case while charging, avoid direct sun."
+      ],
+      "sources": [
+        "VEND-APPLE-SUPPORT",
+        "VEND-SAMSUNG-SUPPORT",
+        "REG-CPSC"
+      ]
+    },
+    {
+      "level": 93,
+      "domain": "tv",
+      "band": "expert",
+      "problem": "tv red standby light blinks 6 times Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex tv issue.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 94,
+      "domain": "laptop",
+      "band": "expert",
+      "problem": "laptop keyboard not typing Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex laptop issue.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 95,
+      "domain": "iot",
+      "band": "expert",
+      "problem": "smart doorbell not ringing phone Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex iot issue.",
+      "verdict": "resolved",
+      "confidence": 0.8,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T5"
+      ],
+      "fixes": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement"
+      ],
+      "guidance": [
+        "Multiple 2.4 GHz IoT devices fail after router replacement: Ensure new router broadcasts a 2.4 GHz network with the same SSID/password as the old router; disable band steering or split bands into separate SSIDs; re-pair IoT devices to the new 2.4 GHz network; check router client list for device connections."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "STD-ZIGBEE",
+        "STD-MATTER",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 96,
+      "domain": "networking",
+      "band": "expert",
+      "problem": "vpn connection keeps dropping Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex networking issue.",
+      "verdict": "resolved",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Wi-Fi signal keeps dropping"
+      ],
+      "guidance": [
+        "Wi-Fi signal keeps dropping: Change Wi-Fi channel; move router to open space; reduce obstructions; check for overheating."
+      ],
+      "sources": [
+        "STD-IEEE-802-11",
+        "VEND-NETGEAR-SUPPORT"
+      ]
+    },
+    {
+      "level": 97,
+      "domain": "peripheral",
+      "band": "expert",
+      "problem": "external hard drive not showing up Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex peripheral issue.",
+      "verdict": "resolved",
+      "confidence": 0.907,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Laptop boot loop"
+      ],
+      "guidance": [
+        "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+      ],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "VEND-DELL-SUPPORT"
+      ]
+    },
+    {
+      "level": 98,
+      "domain": "power",
+      "band": "expert",
+      "problem": "power bank won't charge devices Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex power issue.",
+      "verdict": "resolved",
+      "confidence": 0.6,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Device won't turn on at all"
+      ],
+      "guidance": [
+        "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+      ],
+      "sources": [
+        "REG-CPSC",
+        "VEND-APPLE-SUPPORT"
+      ]
+    },
+    {
+      "level": 99,
+      "domain": "display",
+      "band": "expert",
+      "problem": "screen has dead pixels Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex display issue.",
+      "verdict": "resolved",
+      "confidence": 0.85,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [
+        "Sony TV - 6-blink standby code"
+      ],
+      "guidance": [
+        "Sony TV - 6-blink standby code: Unplug TV for 60 minutes; if blink persists, service required."
+      ],
+      "sources": [
+        "VEND-SONY-SUPPORT",
+        "REPAIR-IFIXIT"
+      ]
+    },
+    {
+      "level": 100,
+      "domain": "audio",
+      "band": "expert",
+      "problem": "sound cuts out intermittently Intermittent, only at night. Multiple symptoms at once. I tried resetting and it didn't help. Complex audio issue.",
+      "verdict": "clarification_needed",
+      "confidence": 0.7,
+      "traceability": 1.0,
+      "turn_ms": 0,
+      "fallbacks": [
+        "F-04"
+      ],
+      "skills_used": [
+        "T6",
+        "T3",
+        "T4",
+        "T5"
+      ],
+      "fixes": [],
+      "guidance": [],
+      "sources": [
+        "REPAIR-IFIXIT",
+        "FORUM-TECHSPOT",
+        "VEND-SONY-SUPPORT",
+        "VEND-LG-SUPPORT"
+      ]
+    }
+  ]
+}

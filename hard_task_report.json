@@ -1,0 +1,285 @@
+{
+  "problem": "My laptop is completely dead. It won't turn on at all - no lights, no fan noise, no screen, nothing happens when I press the power button. It was working perfectly this morning. I already tried plugging it into a different wall outlet and it still doesn't work. When I plug in the charger, the charger's indicator light doesn't turn on. I unplugged everything (USB drives, mouse) and held the power button for 30 seconds but it's still dead.",
+  "case_id": "hard_task_001",
+  "elapsed_ms": 0,
+  "ken_output": {
+    "case_id": "hard_task_001",
+    "symptom": {
+      "domain": "power",
+      "device_type": "laptop",
+      "severity": "critical",
+      "confidence": 0.99
+    },
+    "verdict": "resolved",
+    "rationale": "Ken identified 'Device won't turn on at all' (confidence 0.7) and applied the safe fix: Test outlet with another device; try a different adapter; check fuse/breaker.",
+    "fixes": [
+      "Device won't turn on at all"
+    ],
+    "guidance": [
+      "Device won't turn on at all: Test outlet with another device; try a different adapter; check fuse/breaker."
+    ],
+    "escalation_summary": null,
+    "probe_results": [
+      {
+        "probe": "led_blink_code",
+        "success": true,
+        "output": "LED blink code: user-guided visual interpretation (see vendor service manual for blink patterns)",
+        "error": null
+      }
+    ],
+    "reflection": {
+      "action": "pivot",
+      "top_hypothesis": {
+        "id": "hyp_01",
+        "description": "Charger faulty",
+        "confidence": 0.7,
+        "status": "leading",
+        "source_ids": [
+          "VEND-APPLE-SUPPORT",
+          "REG-CPSC"
+        ]
+      },
+      "pivot": true,
+      "stall": false
+    },
+    "recall": {
+      "found": true,
+      "records": [
+        {
+          "code": "no-power",
+          "title": "Device won't turn on at all",
+          "description": "No lights, no sound, no response to power button.",
+          "likely_cause": "Dead outlet, failed power adapter, or internal power board fault.",
+          "recommended_action": "Test outlet with another device; try a different adapter; check fuse/breaker.",
+          "source_ids": [
+            "REG-CPSC",
+            "VEND-APPLE-SUPPORT"
+          ]
+        },
+        {
+          "code": "battery-not-holding-charge",
+          "title": "Battery won't hold charge",
+          "description": "Battery drains quickly after charging.",
+          "likely_cause": "Battery age / cycle wear, or charging circuit fault.",
+          "recommended_action": "Check battery health in settings; calibrate battery; replace if wear is high.",
+          "source_ids": [
+            "REG-CPSC",
+            "VEND-APPLE-SUPPORT"
+          ]
+        },
+        {
+          "code": "outlet-dead",
+          "title": "Power outlet not working",
+          "description": "Devices plugged into a wall outlet receive no power.",
+          "likely_cause": "Tripped breaker, blown fuse, or failed outlet.",
+          "recommended_action": "Reset breaker; test outlet with a lamp; replace outlet if dead.",
+          "source_ids": [
+            "REG-CPSC",
+            "REG-FCC"
+          ]
+        },
+        {
+          "code": "charger-light-not-on",
+          "title": "Laptop charger light not on",
+          "description": "Charger indicator LED does not illuminate.",
+          "likely_cause": "Charger brick failed, cable broken, or outlet dead.",
+          "recommended_action": "Test outlet; try a known-good charger; inspect cable for damage.",
+          "source_ids": [
+            "VEND-LENOVO-SUPPORT",
+            "VEND-ASUS-SUPPORT"
+          ]
+        }
+      ],
+      "traceable": true
+    },
+    "sources_cited": [
+      "REG-CPSC",
+      "VEND-APPLE-SUPPORT"
+    ],
+    "traceability_rate": 1.0,
+    "turn_duration_ms": 0
+  },
+  "memory_counters": {
+    "symptoms_interpreted": 1,
+    "interpretation_confidence_avg": 0.99,
+    "interpretation_fallbacks": 0,
+    "plans_generated": 1,
+    "plan_checks_avg": 3.0,
+    "plan_pivots": 0,
+    "plan_abandoned": 0,
+    "probes_run": 1,
+    "probes_safe": 1,
+    "probes_blocked": 0,
+    "probe_failures": 0,
+    "reflections_per_case": 2,
+    "confidence_updates": 3,
+    "hypothesis_pivots": 1,
+    "reflection_stalls": 0,
+    "resolutions_applied": 1,
+    "resolutions_guided": 0,
+    "escalations_issued": 0,
+    "resolution_success_rate": 0.0,
+    "recalls_performed": 1,
+    "cache_hits": 0,
+    "source_misses": 0,
+    "traceability_rate": 1.0,
+    "stt_requests": 0,
+    "stt_confidence_avg": 0.0,
+    "stt_fallbacks_to_text": 0,
+    "tts_requests": 0,
+    "tts_failures": 0,
+    "tts_fallbacks_to_text": 0,
+    "locales_loaded": 0,
+    "string_misses": 0,
+    "fallback_to_en": 0,
+    "cold_start_ms": 0,
+    "diagnostic_turn_median_ms": 0,
+    "ram_baseline_mb": 0,
+    "ram_loaded_mb": 0
+  },
+  "case_record": {
+    "case_id": "hard_task_001",
+    "timestamp": "2026-12-22T06:22:14.494047+00:00",
+    "symptom": "My laptop is completely dead. It won't turn on at all - no lights, no fan noise, no screen, nothing happens when I press the power button. It was working perfectly this morning. I already tried plugging it into a different wall outlet and it still doesn't work. When I plug in the charger, the charger's indicator light doesn't turn on. I unplugged everything (USB drives, mouse) and held the power button for 30 seconds but it's still dead.",
+    "domain": "power",
+    "severity": "critical",
+    "counters_before": {
+      "symptoms_interpreted": 1,
+      "interpretation_confidence_avg": 0.99,
+      "interpretation_fallbacks": 0,
+      "plans_generated": 0,
+      "plan_checks_avg": 0.0,
+      "plan_pivots": 0,
+      "plan_abandoned": 0,
+      "probes_run": 0,
+      "probes_safe": 0,
+      "probes_blocked": 0,
+      "probe_failures": 0,
+      "reflections_per_case": 0,
+      "confidence_updates": 0,
+      "hypothesis_pivots": 0,
+      "reflection_stalls": 0,
+      "resolutions_applied": 0,
+      "resolutions_guided": 0,
+      "escalations_issued": 0,
+      "resolution_success_rate": 0.0,
+      "recalls_performed": 0,
+      "cache_hits": 0,
+      "source_misses": 0,
+      "traceability_rate": 0.0,
+      "stt_requests": 0,
+      "stt_confidence_avg": 0.0,
+      "stt_fallbacks_to_text": 0,
+      "tts_requests": 0,
+      "tts_failures": 0,
+      "tts_fallbacks_to_text": 0,
+      "locales_loaded": 0,
+      "string_misses": 0,
+      "fallback_to_en": 0,
+      "cold_start_ms": 0,
+      "diagnostic_turn_median_ms": 0,
+      "ram_baseline_mb": 0,
+      "ram_loaded_mb": 0
+    },
+    "counters_after": {
+      "symptoms_interpreted": 1,
+      "interpretation_confidence_avg": 0.99,
+      "interpretation_fallbacks": 0,
+      "plans_generated": 1,
+      "plan_checks_avg": 3.0,
+      "plan_pivots": 0,
+      "plan_abandoned": 0,
+      "probes_run": 1,
+      "probes_safe": 1,
+      "probes_blocked": 0,
+      "probe_failures": 0,
+      "reflections_per_case": 2,
+      "confidence_updates": 3,
+      "hypothesis_pivots": 1,
+      "reflection_stalls": 0,
+      "resolutions_applied": 1,
+      "resolutions_guided": 0,
+      "escalations_issued": 0,
+      "resolution_success_rate": 0.0,
+      "recalls_performed": 1,
+      "cache_hits": 0,
+      "source_misses": 0,
+      "traceability_rate": 1.0,
+      "stt_requests": 0,
+      "stt_confidence_avg": 0.0,
+      "stt_fallbacks_to_text": 0,
+      "tts_requests": 0,
+      "tts_failures": 0,
+      "tts_fallbacks_to_text": 0,
+      "locales_loaded": 0,
+      "string_misses": 0,
+      "fallback_to_en": 0,
+      "cold_start_ms": 0,
+      "diagnostic_turn_median_ms": 0,
+      "ram_baseline_mb": 0,
+      "ram_loaded_mb": 0
+    },
+    "counter_deltas": {
+      "plans_generated": {
+        "before": 0,
+        "after": 1
+      },
+      "plan_checks_avg": {
+        "before": 0.0,
+        "after": 3.0
+      },
+      "probes_run": {
+        "before": 0,
+        "after": 1
+      },
+      "probes_safe": {
+        "before": 0,
+        "after": 1
+      },
+      "reflections_per_case": {
+        "before": 0,
+        "after": 2
+      },
+      "confidence_updates": {
+        "before": 0,
+        "after": 3
+      },
+      "hypothesis_pivots": {
+        "before": 0,
+        "after": 1
+      },
+      "resolutions_applied": {
+        "before": 0,
+        "after": 1
+      },
+      "recalls_performed": {
+        "before": 0,
+        "after": 1
+      },
+      "traceability_rate": {
+        "before": 0.0,
+        "after": 1.0
+      }
+    },
+    "fallbacks_triggered": [
+      "F-04"
+    ],
+    "skills_used": [
+      "T6",
+      "T3",
+      "T4",
+      "T5"
+    ],
+    "hypotheses": [],
+    "sources_cited": [],
+    "traceability_rate": 1.0,
+    "verdict": "resolved",
+    "verdict_rationale": "Ken identified 'Device won't turn on at all' (confidence 0.7) and applied the safe fix: Test outlet with another device; try a different adapter; check fuse/breaker.",
+    "ram_baseline_mb": 0.0,
+    "ram_loaded_mb": 0.0,
+    "cold_start_ms": 0,
+    "turn_duration_ms": 0,
+    "user_consent_for_destructive": false,
+    "destructive_action_taken": false
+  }
+}

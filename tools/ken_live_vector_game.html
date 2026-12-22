@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ken — Live Vector Game</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" integrity="sha384-g4NTh/Iv5PPU4xPyhEWqPcwtNXOvdaDI8LLnyYfyNZOjKJeYQyjzQ9X5275eBjpt" crossorigin="anonymous"></script>
+<style>
+  :root {
+    --bg: #05070a;
+    --panel: #0d1117;
+    --accent: #00f5ff;
+    --accent-dim: #007a8c;
+    --text: #e6edf3;
+    --dim: #7d8ca0;
+    --t1: #6366f1;
+    --t2: #a855f7;
+    --t3: #22c55e;
+    --t4: #f59e0b;
+    --t5: #ef4444;
+    --t6: #06b6d4;
+    --resolve: #22c55e;
+    --escalate: #ef4444;
+    --guide: #f59e0b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #05070a; --panel: #0d1117; --accent: #00f5ff; --text: #e6edf3; --dim: #7d8ca0;
+    }
+  }
+  @media (prefers-color-scheme: light) {
+    :root[data-theme="light"] {
+      --bg: #f7f9fc; --panel: #ffffff; --accent: #007a8c; --text: #1a1f2e; --dim: #5c6a7d;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; background: var(--bg); color: var(--text); font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif; overflow: hidden; }
+  body { position: relative; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+
+  canvas#game { display: block; width: 100vw; height: 100vh; cursor: crosshair; }
+
+  .hud {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; padding: 24px; z-index: 10;
+  }
+  .header { display: flex; justify-content: space-between; align-items: baseline; }
+  .title { font-size: 1.25rem; font-weight: 700; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+  .subtitle { font-size: 0.85rem; color: var(--dim); margin-top: 4px; }
+  .problem {
+    pointer-events: auto; background: #101823; border: 1px solid #1f2937; border-radius: 8px; padding: 12px 16px; max-width: 460px; font-size: 0.9rem; line-height: 1.5;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45); position: relative;
+  }
+  .problem .lead {
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .problem .lead .dot-accent {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 6px rgba(0,245,255,0.3);
+  }
+  .problem b { color: var(--accent); position: relative; z-index: 1; }
+  .clock { font-variant-numeric: tabular-nums; font-size: 1.1rem; color: var(--accent); font-family: 'Courier New', monospace; }
+  .panel-left, .panel-right { position: absolute; top: 130px; width: 300px; pointer-events: none; z-index: 10; }
+  .panel-left { left: 24px; } .panel-right { right: 24px; }
+  .card { background: var(--panel); border: 1px solid #1f2937; border-radius: 10px; padding: 14px 16px; margin-bottom: 12px; box-shadow: 0 8px 24px rgba(0,0,0,0.4); opacity: 0; transform: translateY(10px); }
+  .card.visible { opacity: 1; transform: translateY(0); transition: opacity 0.35s ease, transform 0.35s ease; }
+  .card h3 { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; }
+  .dot-t1{background:var(--t1);box-shadow:0 0 6px rgba(99,102,241,0.3);} .dot-t2{background:var(--t2);box-shadow:0 0 6px rgba(168,85,247,0.3);}
+  .dot-t3{background:var(--t3);box-shadow:0 0 6px rgba(34,197,94,0.3);} .dot-t4{background:var(--t4);box-shadow:0 0 6px rgba(245,158,11,0.3);}
+  .dot-t5{background:var(--t5);box-shadow:0 0 6px rgba(239,68,68,0.3);} .dot-t6{background:var(--t6);box-shadow:0 0 6px rgba(6,182,212,0.3);}
+  .card p { font-size: 0.86rem; line-height: 1.55; color: var(--text); margin-bottom: 6px; }
+  .card p:last-child { margin-bottom: 0; }
+  .tag { display: inline-block; font-size: 0.7rem; padding: 2px 8px; border-radius: 4px; background: #161b22; color: var(--dim); margin-right: 6px; margin-bottom: 4px; }
+  .meta { font-size: 0.75rem; color: var(--dim); font-family: 'Courier New', monospace; margin-top: 8px; border-top: 1px solid #1f2937; padding-top: 6px; }
+  .verdict { text-align: center; margin-top: 10px; font-size: 1.1rem; font-weight: 700; letter-spacing: 0.05em; }
+  .verdict-resolved{color:var(--resolve);} .verdict-escalated{color:var(--escalate);} .verdict-guided{color:var(--guide);}
+
+  .legend {
+    position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 14px; pointer-events: none; z-index: 10;
+  }
+  .legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.7rem; color: var(--dim); text-transform: uppercase; letter-spacing: 0.05em; }
+
+  .controls {
+    position: absolute; bottom: 24px; right: 24px; display: flex; gap: 8px; z-index: 20;
+    pointer-events: auto;
+  }
+  button { background: var(--panel); border: 1px solid #1f2937; color: var(--text); padding: 6px 12px; border-radius: 6px; font-size: 0.8rem; cursor: pointer; }
+  button:hover { border-color: var(--accent); color: var(--accent); }
+  button.active { border-color: var(--accent); color: var(--accent); }
+
+  .hint {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    color: var(--dim); font-size: 0.85rem; text-align: center; pointer-events: none; z-index: 5;
+  }
+</style>
+</head>
+<body>
+
+<div class="hud">
+  <div class="header">
+    <div>
+      <div class="title">Ken Live</div>
+      <div class="subtitle">Vector-game agent monitor &bull; Observe &rarr; Plan &rarr; Act &rarr; Reflect &rarr; Recall &rarr; Resolve</div>
+    </div>
+    <div class="clock" id="clock">00:00.000</div>
+  </div>
+
+  <div class="problem">
+    <div class="lead"><span class="dot-accent"></span><b>Real problem (Tom&rsquo;s Hardware / junior-dev hardware):</b></div><br>
+    &ldquo;PC getting stuck in boot loops on startup + loud buzzing in headphones and microphone.&rdquo;
+    <div style="margin-top:8px;font-size:0.78rem;color:var(--dim);">Zero clues given &mdash; Ken detects domain, plans, probes, reflects, recalls, and resolves entirely on his own.</div>
+  </div>
+
+  <div class="panel-left">
+    <div class="card" id="card-t1">
+      <h3><span class="dot dot-t1"></span> T1 &mdash; Symptom Interpretation</h3>
+      <p id="t1-text">Waiting&hellip;</p>
+      <div class="meta" id="t1-meta"></div>
+    </div>
+    <div class="card" id="card-t6">
+      <h3><span class="dot dot-t6"></span> T6 &mdash; Real-Data Recall</h3>
+      <p id="t6-text">Waiting&hellip;</p>
+      <div class="meta" id="t6-meta"></div>
+    </div>
+  </div>
+
+  <div class="panel-right">
+    <div class="card" id="card-t2">
+      <h3><span class="dot dot-t2"></span> T2 &mdash; Diagnostic Plan</h3>
+      <p id="t2-text">Waiting&hellip;</p>
+      <div class="meta" id="t2-meta"></div>
+    </div>
+    <div class="card" id="card-t3">
+      <h3><span class="dot dot-t3"></span> T3 &mdash; Safe Probe Execution</h3>
+      <p id="t3-text">Waiting&hellip;</p>
+      <div class="meta" id="t3-meta"></div>
+    </div>
+    <div class="card" id="card-t4">
+      <h3><span class="dot dot-t4"></span> T4 &mdash; Evidence Reflection</h3>
+      <p id="t4-text">Waiting&hellip;</p>
+      <div class="meta" id="t4-meta"></div>
+    </div>
+    <div class="card" id="card-t5">
+      <h3><span class="dot dot-t5"></span> T5 &mdash; Resolution</h3>
+      <p id="t5-text">Waiting&hellip;</p>
+      <div class="meta" id="t5-meta"></div>
+      <div class="verdict" id="verdict"></div>
+    </div>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><span class="dot dot-t1"></span> T1 Observe</div>
+    <div class="legend-item"><span class="dot dot-t2"></span> T2 Plan</div>
+    <div class="legend-item"><span class="dot dot-t3"></span> T3 Act</div>
+    <div class="legend-item"><span class="dot dot-t4"></span> T4 Reflect</div>
+    <div class="legend-item"><span class="dot dot-t6"></span> T6 Recall</div>
+    <div class="legend-item"><span class="dot dot-t5"></span> T5 Resolve</div>
+  </div>
+
+  <div class="controls">
+    <button id="btn-play">Play</button>
+    <button id="btn-pause" disabled>Pause</button>
+    <button id="btn-reset">Reset</button>
+  </div>
+
+  <div class="hint">Watch Ken think: each colored pulse is one agent action firing in real time.</div>
+</div>
+
+<canvas id="game"></canvas>
+
+<script>
+// ============================ CONFIG ============================
+const SKILL_COLORS = {
+  T1: '#6366f1', T2: '#a855f7', T3: '#22c55e', T4: '#f59e0b',
+  T5: '#ef4444', T6: '#06b6d4', AGENT: '#00f5ff',
+};
+const SKILL_LABELS = {
+  T1: 'T1 Observe', T2: 'T2 Plan', T3: 'T3 Act', T4: 'T4 Reflect',
+  T5: 'T5 Resolve', T6: 'T6 Recall', AGENT: 'Agent',
+};
+const EVENT_ORDER = ['AGENT','T1','T6','T2','T3','T4','T5'];
+
+// ============================ DATA ============================
+// Embedded live event stream captured from Ken's run on the real problem.
+// In production this loads from tools/ken_live_events.json via fetch.
+const EVENTS = [
+  {"t":0,"skill":"AGENT","action":"Received user problem","data":{"complaint":"PC getting stuck in boot loops on startup + loud buzzing in headphones and microphone","case_id":"case_tomshardware_bootloop_001"},"confidence":null},
+  {"t":3,"skill":"T1","action":"Interpreted symptom","data":{"domain":"laptop","device_type":"laptop","severity":"medium","confidence":0.9,"initial_hypotheses":["Power adapter not connected","Battery depleted","Display driver issue"],"source_ids":["VEND-DELL-SUPPORT","VEND-HP-SUPPORT","VEND-LENOVO-SUPPORT"]},"confidence":0.9},
+  {"t":6,"skill":"T6","action":"Recalled real-data records","data":{"found":true,"records":[{"code":"boot-loop","title":"Laptop boot loop","likely_cause":"Failed update, corrupted bootloader, or hardware fault.","recommended_action":"Power cycle, disconnect peripherals, attempt safe mode / recovery.","source_ids":["REPAIR-IFIXIT","VEND-DELL-SUPPORT"]},{"code":"bsod","title":"Laptop blue screen on startup","likely_cause":"Driver conflict, failing RAM, or disk corruption.","recommended_action":"Note the stop code; boot to safe mode; roll back recent driver/update; run memory test.","source_ids":["VEND-MICROSOFT-SUPPORT","DATA-LINUX-KERNEL"]}],"traceable":true},"confidence":0.9},
+  {"t":9,"skill":"T2","action":"Generated diagnostic plan","data":{"checks":[{"name":"Check power connection","description":"Verify charger is connected and outlet is live.","cost":"low","probe_type":null,"source_ids":["VEND-DELL-SUPPORT","VEND-HP-SUPPORT"]},{"name":"Check battery state","description":"Verify battery charge level and charging indicator.","cost":"low","probe_type":"battery_charger_state","source_ids":["VEND-LENOVO-SUPPORT","VEND-ASUS-SUPPORT"]},{"name":"Perform power cycle","description":"Disconnect all peripherals and hold power button 30s.","cost":"low","probe_type":null,"source_ids":["REPAIR-IFIXIT","VEND-DELL-SUPPORT"]},{"name":"Check display output","description":"Connect to external monitor to isolate display issue.","cost":"medium","probe_type":null,"source_ids":["STD-DISPLAY","VEND-HP-SUPPORT"]}],"hypothesis_set":[{"id":"hyp_01","description":"Power adapter not connected","confidence":0.7,"status":"leading","source_ids":["VEND-DELL-SUPPORT","VEND-HP-SUPPORT","VEND-LENOVO-SUPPORT"]},{"id":"hyp_02","description":"Battery depleted","confidence":0.7,"status":"open","source_ids":["VEND-DELL-SUPPORT","VEND-HP-SUPPORT","VEND-LENOVO-SUPPORT"]},{"id":"hyp_03","description":"Display driver issue","confidence":0.7,"status":"open","source_ids":["VEND-DELL-SUPPORT","VEND-HP-SUPPORT","VEND-LENOVO-SUPPORT"]},{"id":"hyp_wide","description":"Multiple causes possible - broaden inspection","confidence":0.4,"status":"open","source_ids":["REPAIR-IFIXIT"]}],"plan_confidence":0.95},"confidence":0.95},
+  {"t":12,"skill":"T3","action":"Executed probe: battery_charger_state","data":{"probe_type":"battery_charger_state","success":true,"output":"Battery/charger state check: user-guided visual inspection","error":null,"safe":true,"source_ids":["VEND-APPLE-SUPPORT","REG-CPSC"]},"confidence":0.7},
+  {"t":15,"skill":"T4","action":"Reflected on evidence","data":{"recommended_action":"pivot","top_hypothesis":{"id":"hyp_01","description":"Power adapter not connected","confidence":0.7,"status":"leading","source_ids":["VEND-DELL-SUPPORT","VEND-HP-SUPPORT","VEND-LENOVO-SUPPORT"]},"pivot_occurred":true,"stall_detected":false,"confidence":0.7,"source_ids":["VEND-DELL-SUPPORT","VEND-HP-SUPPORT","VEND-LENOVO-SUPPORT","VEND-ASUS-SUPPORT","REPAIR-IFIXIT","STD-DISPLAY"]},"confidence":0.7},
+  {"t":18,"skill":"T5","action":"Resolved case","data":{"verdict":"resolved","rationale":"Ken identified 'Laptop boot loop' (confidence 0.7) and applied the safe fix: Power cycle, disconnect peripherals, attempt safe mode / recovery.","fixes_applied":["Laptop boot loop"],"guidance_steps":["Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."],"escalation_summary":null,"source_ids":["REPAIR-IFIXIT","VEND-DELL-SUPPORT"]},"confidence":0.95}
+];
+
+let isPlaying = false, isPaused = false, startTime = 0, elapsedOffset = 0;
+let rafId = null;
+const cards = {};
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+
+let width, height, cx, cy;
+let nodes = [];
+let pulses = [];
+let logLines = [];
+let verdictShown = false;
+
+function initLayout(){
+  width = canvas.width = canvas.clientWidth;
+  height = canvas.height = canvas.clientHeight;
+  cx = width * 0.5; cy = height * 0.55;
+  buildNodes();
+}
+window.addEventListener('resize', initLayout);
+
+// Build the vector node graph: Ken at center, skills radiating out.
+function buildNodes(){
+  nodes = [];
+  const radius = Math.min(width, height) * 0.34;
+  // Ken core at center
+  nodes.push({id:'KEN',label:'KEN',x:cx,y:cy,r:26,color:'#00f5ff',type:'core'});
+  EVENT_ORDER.forEach((skill,i)=>{
+    const angle = (Math.PI/2) + (i * (2*Math.PI / EVENT_ORDER.length));
+    nodes.push({
+      id: skill, label: SKILL_LABELS[skill],
+      x: cx + Math.cos(angle)*radius, y: cy + Math.sin(angle)*radius,
+      r: 22, color: SKILL_COLORS[skill], type: 'skill',
+    });
+  });
+}
+
+// ============================ RENDERING PRIMITIVES ============================
+function drawNode(n, pulse=0){
+  const g = 1 - Math.min(1, pulse);
+  ctx.beginPath();
+  ctx.arc(n.x, n.y, n.r * (1 + 0.15*pulse), 0, Math.PI*2);
+  ctx.fillStyle = n.color;
+  ctx.globalAlpha = 0.16 + 0.12*pulse;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+  ctx.strokeStyle = n.color;
+  ctx.lineWidth = 2 + pulse*2;
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(n.x, n.y, n.r*0.5, 0, Math.PI*2);
+  ctx.fillStyle = n.color;
+  ctx.fill();
+  // label
+  ctx.fillStyle = '#e6edf3';
+  ctx.font = 'bold 11px system-ui';
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  ctx.fillText(n.label, n.x, n.y - n.r - 14);
+  ctx.textBaseline = 'alphabetic';
+}
+
+function drawEdge(a,b,active=0){
+  ctx.beginPath();
+  ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+  ctx.strokeStyle = active ? '#00f5ff' : '#1f2937';
+  ctx.lineWidth = 1 + active*2;
+  ctx.globalAlpha = 0.35 + active*0.45;
+  ctx.stroke();
+  ctx.globalAlpha = 1;
+}
+
+function drawPulse(p){
+  ctx.beginPath();
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  const grad = ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r);
+  grad.addColorStop(0,p.color);
+  grad.addColorStop(1,'rgba(0,0,0,0)');
+  ctx.fillStyle = grad;
+  ctx.globalAlpha = p.alpha;
+  ctx.fill();
+  ctx.globalAlpha = 1;
+}
+
+// ============================ EVENT ENGINE ============================
+let nextEventIdx = 0;
+
+function scheduleEvent(ev){
+  // Build a pulse traveling from KEN core to the skill node, then linger.
+  const from = nodes.find(n=>n.id==='KEN');
+  const to = nodes.find(n=>n.id===ev.skill);
+  if(!from || !to) return;
+  const pulse = {
+    id: ev.idx, skill: ev.skill, t: ev.t, start: 0, dur: 0.9, r: 7,
+    x: from.x, y: from.y, tx: to.x, ty: to.y,
+    color: SKILL_COLORS[ev.skill], alpha: 1, done: false, linger: false,
+    action: ev.action, data: ev.data, confidence: ev.confidence,
+  };
+  pulses.push(pulse);
+  gsap.to(pulse, {
+    duration: pulse.dur, x: pulse.tx, y: pulse.ty, ease: 'power2.inOut',
+    onComplete: () => { pulse.linger = true; pulse.done = true; fireCard(pulse); }
+  });
+}
+
+function fireCard(p){
+  const skill = p.skill;
+  const data = p.data || {};
+  updateCard(skill, p.action, data, p.confidence);
+  logLine(skill, p.action, p.confidence);
+}
+
+function updateCard(skill, action, data, confidence){
+  const card = document.getElementById('card-'+skill);
+  const text = document.getElementById(skill+'-text');
+  const meta = document.getElementById(skill+'-meta');
+  card.classList.add('visible');
+  card.querySelector('.dot').className = 'dot dot-'+skill;
+
+  let html = `<b>${action}</b>`;
+  let metaHtml = '';
+
+  if(skill==='T1'){
+    html = `Interpreted symptom<br><b>${data.domain}</b> · ${data.device_type} · ${data.severity}<br>Confidence ${(data.confidence||0).toFixed(2)}`;
+    metaHtml = `Hypotheses: ${(data.initial_hypotheses||[]).slice(0,3).join(', ')}`;
+  } else if(skill==='T6'){
+    html = `Recalled ${data.found ? data.records.length : 0} real-data record(s)<br><b>Traceable:</b> ${data.traceable}`;
+    metaHtml = `Sources: ${data.records.flatMap(r=>r.source_ids||[]).slice(0,4).join(', ')}`;
+  } else if(skill==='T2'){
+    html = `Generated plan · ${data.checks?.length||0} check(s)<br>Plan confidence ${(data.plan_confidence||0).toFixed(2)}`;
+    metaHtml = `Checks: ${(data.checks||[]).map(c=>c.name).slice(0,3).join(', ')}`;
+  } else if(skill==='T3'){
+    html = `Executed probe: <b>${data.probe_type}</b><br>${data.success ? 'SUCCESS' : 'FAILED'}`;
+    metaHtml = `Output: ${(data.output||'').slice(0,60)}`;
+  } else if(skill==='T4'){
+    html = `Reflected on evidence<br>Action: <b>${data.recommended_action}</b>`;
+    const h = data.top_hypothesis||{};
+    metaHtml = `Hypothesis: ${h.description||'none'} · conf ${(h.confidence||0).toFixed(2)}`;
+  } else if(skill==='T5'){
+    const v = data.verdict||'resolved';
+    html = `<b>Verdict: ${v.toUpperCase()}</b><br>${data.rationale||'Case resolved.'}`;
+    if(data.fixes_applied?.length) html += `<br>Fixes applied: ${data.fixes_applied.join(', ')}`;
+    metaHtml = `Sources: ${(data.source_ids||[]).join(', ')}`;
+    const verdict = document.getElementById('verdict');
+    verdict.textContent = `FINAL VERDICT: ${v.toUpperCase()}`;
+    verdict.className = 'verdict verdict-'+v;
+    verdictShown = true;
+  } else if(skill==='AGENT'){
+    html = `Received user problem<br><i>${(data.complaint||'').slice(0,90)}</i>`;
+    metaHtml = `Case: ${data.case_id}`;
+  }
+
+  text.innerHTML = html;
+  meta.textContent = metaHtml;
+}
+
+function logLine(skill, action, confidence){
+  const line = { skill, action, confidence, t: Date.now() };
+  logLines.unshift(line);
+  if(logLines>40) logLines.pop();
+}
+
+// ============================ MAIN LOOP ============================
+function draw(){
+  ctx.clearRect(0,0,width,height);
+
+  // Edges from KEN to every skill
+  const ken = nodes[0];
+  nodes.slice(1).forEach(n=> drawEdge(ken, n));
+
+  // Nodes
+  nodes.forEach(n=> drawNode(n));
+
+  // Active pulses
+  pulses.forEach(p=> drawPulse(p));
+
+  // Request next frame
+  rafId = requestAnimationFrame(draw);
+}
+
+// ============================ PLAYBACK ============================
+function play(){
+  if(isPlaying) return;
+  isPlaying = true; isPaused = false;
+  document.getElementById('btn-play').disabled = true;
+  document.getElementById('btn-pause').disabled = false;
+  startTime = performance.now() - elapsedOffset;
+  tick();
+}
+function pause(){ isPaused = true; document.getElementById('btn-pause').disabled = true; document.getElementById('btn-play').disabled = false; }
+function reset(){
+  cancelAnimationFrame(rafId);
+  isPlaying=false; isPaused=false; elapsedOffset=0; nextEventIdx=0; pulses=[]; logLines=[]; verdictShown=false;
+  document.getElementById('btn-play').disabled=false; document.getElementById('btn-pause').disabled=true;
+  document.getElementById('verdict').textContent='';
+  document.getElementById('clock').textContent='00:00.000';
+  pulses.forEach(p=>{}); pulses.length=0;
+  nodes.slice(1).forEach(n=>{ const c=document.getElementById('card-'+n.id); if(c)c.classList.remove('visible'); });
+}
+
+function tick(){
+  if(!isPlaying || isPaused){ rafId=requestAnimationFrame(tick); return; }
+  const now = (performance.now() - startTime)/1000;
+  const secs = now;
+  const m = Math.floor(secs/60); const s = Math.floor(secs%60); const ms = Math.floor((secs%1)*1000);
+  document.getElementById('clock').textContent = `${m}:${String(s).padStart(2,'0')}.${String(ms).padStart(3,'0')}`;
+
+  while(nextEventIdx < EVENTS.length && EVENTS[nextEventIdx].t <= secs){
+    scheduleEvent(EVENTS[nextEventIdx]);
+    nextEventIdx++;
+  }
+
+  rafId = requestAnimationFrame(tick);
+}
+
+// ============================ BOOT ============================
+initLayout();
+draw();
+rafId = requestAnimationFrame(tick); // keep loop alive (paused until play)
+
+document.getElementById('btn-play').onclick = play;
+document.getElementById('btn-pause').onclick = pause;
+document.getElementById('btn-reset').onclick = reset;
+
+// inject real events if a JSON file is available (optional enhancement)
+try{
+  fetch('ken_live_events.json').then(r=>r.json()).then(d=>{
+    if(d && d.__live_events__ && d.__live_events__.length){
+      // Replace embedded with real captured events, indexed in order
+      const real = d.__live_events__.map((ev,i)=>({...ev, idx:i}));
+      // Normalize timing: stretch across 20 seconds for watchability
+      const maxT = Math.max(...real.map(e=>e.t), 1);
+      real.forEach((e,i)=>{ e.t = (i / Math.max(real.length-1,1)) * 20; });
+      Object.assign(EVENTS, real);
+      // re-sort by t
+      EVENTS.sort((a,b)=>a.t-b.t);
+    }
+  }).catch(()=>{}); // silent if file missing
+}catch(e){}
+</script>
+</body>
+</html>

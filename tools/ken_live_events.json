@@ -1,0 +1,429 @@
+{
+  "case_id": "case_tomshardware_bootloop_001",
+  "symptom": {
+    "domain": "laptop",
+    "device_type": "laptop",
+    "severity": "medium",
+    "confidence": 0.9
+  },
+  "verdict": "resolved",
+  "rationale": "Ken identified 'Laptop boot loop' (confidence 0.7) and applied the safe fix: Power cycle, disconnect peripherals, attempt safe mode / recovery.",
+  "fixes": [
+    "Laptop boot loop"
+  ],
+  "guidance": [
+    "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+  ],
+  "escalation_summary": null,
+  "probe_results": [
+    {
+      "probe_id": "probe_battery_charger_state",
+      "probe_type": "battery_charger_state",
+      "success": true,
+      "output": "Battery/charger state check: user-guided visual inspection",
+      "error": null,
+      "safe": true,
+      "source_ids": [
+        "VEND-APPLE-SUPPORT",
+        "REG-CPSC"
+      ]
+    }
+  ],
+  "reflection": {
+    "action": "pivot",
+    "top_hypothesis": {
+      "id": "hyp_01",
+      "description": "Power adapter not connected",
+      "confidence": 0.7,
+      "status": "leading",
+      "source_ids": [
+        "VEND-DELL-SUPPORT",
+        "VEND-HP-SUPPORT",
+        "VEND-LENOVO-SUPPORT"
+      ]
+    },
+    "pivot": true,
+    "stall": false
+  },
+  "recall": {
+    "found": true,
+    "records": [
+      {
+        "code": "boot-loop",
+        "title": "Laptop boot loop",
+        "description": "Device restarts repeatedly before reaching OS.",
+        "likely_cause": "Failed update, corrupted bootloader, or hardware fault.",
+        "recommended_action": "Power cycle, disconnect peripherals, attempt safe mode / recovery.",
+        "source_ids": [
+          "REPAIR-IFIXIT",
+          "VEND-DELL-SUPPORT"
+        ]
+      },
+      {
+        "code": "bsod",
+        "title": "Laptop blue screen on startup",
+        "description": "Windows stops with a blue error screen during boot.",
+        "likely_cause": "Driver conflict, failing RAM, or disk corruption.",
+        "recommended_action": "Note the stop code; boot to safe mode; roll back recent driver/update; run memory test.",
+        "source_ids": [
+          "VEND-MICROSOFT-SUPPORT",
+          "DATA-LINUX-KERNEL"
+        ]
+      }
+    ],
+    "traceable": true
+  },
+  "ml": {
+    "domain_prediction": "audio",
+    "domain_confidence": 0.538,
+    "kb_match_confidence": 0.25,
+    "in_kb_bloom_hint": false,
+    "top_kb_matches": [
+      {
+        "score": 0.25,
+        "domain": "peripheral",
+        "code": "bluetooth-pair-fail",
+        "title": "Bluetooth headphones won't pair"
+      },
+      {
+        "score": 0.213,
+        "domain": "phone",
+        "code": "boot-loop",
+        "title": "Phone stuck in boot loop"
+      },
+      {
+        "score": 0.163,
+        "domain": "audio",
+        "code": "mic-not-picking-up",
+        "title": "Microphone not picking up voice"
+      }
+    ],
+    "features_used": {
+      "all_domain_log_probs": {
+        "audio": 0.538,
+        "display": 0.021,
+        "iot": 0.035,
+        "laptop": 0.159,
+        "networking": 0.001,
+        "peripheral": 0.183,
+        "phone": 0.038,
+        "power": 0.005,
+        "tv": 0.007,
+        "wifi": 0.014
+      },
+      "kb_records_indexed": 53
+    }
+  },
+  "lingual": {
+    "urgency_score": 0.7,
+    "urgency_label": "high",
+    "urgency_triggers": [
+      "boot loop",
+      "stuck"
+    ],
+    "technical_terms": [
+      "phone",
+      "pc",
+      "boot",
+      "startup",
+      "microphone",
+      "headphone"
+    ],
+    "simplified_summary": "Ken detected a high urgency issue (phone, pc, boot). Suggested first step: Laptop boot loop: turn it off and on again, unplug anything attached, start in safe mode / recovery..",
+    "paraphrased_guidance": [
+      "Laptop boot loop: turn it off and on again, unplug anything attached, start in safe mode / recovery."
+    ],
+    "glossary_used": [],
+    "locale": "en"
+  },
+  "sources_cited": [
+    "REPAIR-IFIXIT",
+    "VEND-DELL-SUPPORT"
+  ],
+  "traceability_rate": 1.0,
+  "turn_duration_ms": 0,
+  "__live_events__": [
+    {
+      "t": 0.015,
+      "skill": "AGENT",
+      "action": "Received user problem",
+      "data": {
+        "complaint": "PC getting stuck in boot loops on startup + loud buzzing in headphones and microphone",
+        "case_id": "case_tomshardware_bootloop_001"
+      },
+      "confidence": null
+    },
+    {
+      "t": 0.015,
+      "skill": "T1",
+      "action": "Interpreted symptom",
+      "data": {
+        "domain": "laptop",
+        "device_type": "laptop",
+        "severity": "medium",
+        "confidence": 0.9,
+        "initial_hypotheses": [
+          "Power adapter not connected",
+          "Battery depleted",
+          "Display driver issue"
+        ],
+        "source_ids": [
+          "VEND-DELL-SUPPORT",
+          "VEND-HP-SUPPORT",
+          "VEND-LENOVO-SUPPORT"
+        ]
+      },
+      "confidence": 0.9
+    },
+    {
+      "t": 0.015,
+      "skill": "T7",
+      "action": "ML-assisted domain & match scoring",
+      "data": {
+        "domain_prediction": "audio",
+        "domain_confidence": 0.538,
+        "kb_match_confidence": 0.25,
+        "features_used": {
+          "all_domain_log_probs": {
+            "audio": 0.538,
+            "display": 0.021,
+            "iot": 0.035,
+            "laptop": 0.159,
+            "networking": 0.001,
+            "peripheral": 0.183,
+            "phone": 0.038,
+            "power": 0.005,
+            "tv": 0.007,
+            "wifi": 0.014
+          },
+          "kb_records_indexed": 53
+        }
+      },
+      "confidence": 0.538
+    },
+    {
+      "t": 0.015,
+      "skill": "T6",
+      "action": "Recalled real-data records",
+      "data": {
+        "found": true,
+        "records": [
+          {
+            "code": "boot-loop",
+            "title": "Laptop boot loop",
+            "likely_cause": "Failed update, corrupted bootloader, or hardware fault.",
+            "recommended_action": "Power cycle, disconnect peripherals, attempt safe mode / recovery.",
+            "source_ids": [
+              "REPAIR-IFIXIT",
+              "VEND-DELL-SUPPORT"
+            ]
+          },
+          {
+            "code": "bsod",
+            "title": "Laptop blue screen on startup",
+            "likely_cause": "Driver conflict, failing RAM, or disk corruption.",
+            "recommended_action": "Note the stop code; boot to safe mode; roll back recent driver/update; run memory test.",
+            "source_ids": [
+              "VEND-MICROSOFT-SUPPORT",
+              "DATA-LINUX-KERNEL"
+            ]
+          }
+        ],
+        "traceable": true
+      },
+      "confidence": 0.9
+    },
+    {
+      "t": 0.015,
+      "skill": "T2",
+      "action": "Generated diagnostic plan",
+      "data": {
+        "checks": [
+          {
+            "name": "Check power connection",
+            "description": "Verify charger is connected and outlet is live.",
+            "cost": "low",
+            "probe_type": null,
+            "source_ids": [
+              "VEND-DELL-SUPPORT",
+              "VEND-HP-SUPPORT"
+            ]
+          },
+          {
+            "name": "Check battery state",
+            "description": "Verify battery charge level and charging indicator.",
+            "cost": "low",
+            "probe_type": "battery_charger_state",
+            "source_ids": [
+              "VEND-LENOVO-SUPPORT",
+              "VEND-ASUS-SUPPORT"
+            ]
+          },
+          {
+            "name": "Perform power cycle",
+            "description": "Disconnect all peripherals and hold power button 30s.",
+            "cost": "low",
+            "probe_type": null,
+            "source_ids": [
+              "REPAIR-IFIXIT",
+              "VEND-DELL-SUPPORT"
+            ]
+          },
+          {
+            "name": "Check display output",
+            "description": "Connect to external monitor to isolate display issue.",
+            "cost": "medium",
+            "probe_type": null,
+            "source_ids": [
+              "STD-DISPLAY",
+              "VEND-HP-SUPPORT"
+            ]
+          }
+        ],
+        "hypothesis_set": [
+          {
+            "id": "hyp_01",
+            "description": "Power adapter not connected",
+            "confidence": 0.7,
+            "status": "leading",
+            "source_ids": [
+              "VEND-DELL-SUPPORT",
+              "VEND-HP-SUPPORT",
+              "VEND-LENOVO-SUPPORT"
+            ]
+          },
+          {
+            "id": "hyp_02",
+            "description": "Battery depleted",
+            "confidence": 0.7,
+            "status": "open",
+            "source_ids": [
+              "VEND-DELL-SUPPORT",
+              "VEND-HP-SUPPORT",
+              "VEND-LENOVO-SUPPORT"
+            ]
+          },
+          {
+            "id": "hyp_03",
+            "description": "Display driver issue",
+            "confidence": 0.7,
+            "status": "open",
+            "source_ids": [
+              "VEND-DELL-SUPPORT",
+              "VEND-HP-SUPPORT",
+              "VEND-LENOVO-SUPPORT"
+            ]
+          },
+          {
+            "id": "hyp_wide",
+            "description": "Multiple causes possible - broaden inspection",
+            "confidence": 0.4,
+            "status": "open",
+            "source_ids": [
+              "REPAIR-IFIXIT"
+            ]
+          }
+        ],
+        "plan_confidence": 0.95
+      },
+      "confidence": 0.95
+    },
+    {
+      "t": 0.015,
+      "skill": "T3",
+      "action": "Executed probe: battery_charger_state",
+      "data": {
+        "probe_type": "battery_charger_state",
+        "success": true,
+        "output": "Battery/charger state check: user-guided visual inspection",
+        "error": null,
+        "safe": true,
+        "source_ids": [
+          "VEND-APPLE-SUPPORT",
+          "REG-CPSC"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "t": 0.015,
+      "skill": "T4",
+      "action": "Reflected on evidence",
+      "data": {
+        "recommended_action": "pivot",
+        "top_hypothesis": {
+          "id": "hyp_01",
+          "description": "Power adapter not connected",
+          "confidence": 0.7,
+          "status": "leading",
+          "source_ids": [
+            "VEND-DELL-SUPPORT",
+            "VEND-HP-SUPPORT",
+            "VEND-LENOVO-SUPPORT"
+          ]
+        },
+        "pivot_occurred": true,
+        "stall_detected": false,
+        "confidence": 0.7,
+        "source_ids": [
+          "VEND-DELL-SUPPORT",
+          "VEND-HP-SUPPORT",
+          "VEND-LENOVO-SUPPORT",
+          "VEND-ASUS-SUPPORT",
+          "REPAIR-IFIXIT",
+          "STD-DISPLAY"
+        ]
+      },
+      "confidence": 0.7
+    },
+    {
+      "t": 0.015,
+      "skill": "T5",
+      "action": "Resolved case",
+      "data": {
+        "verdict": "resolved",
+        "rationale": "Ken identified 'Laptop boot loop' (confidence 0.7) and applied the safe fix: Power cycle, disconnect peripherals, attempt safe mode / recovery.",
+        "fixes_applied": [
+          "Laptop boot loop"
+        ],
+        "guidance_steps": [
+          "Laptop boot loop: Power cycle, disconnect peripherals, attempt safe mode / recovery."
+        ],
+        "escalation_summary": null,
+        "source_ids": [
+          "REPAIR-IFIXIT",
+          "VEND-DELL-SUPPORT"
+        ]
+      },
+      "confidence": 0.95
+    },
+    {
+      "t": 0.015,
+      "skill": "T8",
+      "action": "Linguistic analysis (urgency, terms, glossary)",
+      "data": {
+        "urgency_score": 0.7,
+        "urgency_label": "high",
+        "urgency_triggers": [
+          "boot loop",
+          "stuck"
+        ],
+        "technical_terms": [
+          "phone",
+          "pc",
+          "boot",
+          "startup",
+          "microphone",
+          "headphone"
+        ],
+        "simplified_summary": "Ken detected a high urgency issue (phone, pc, boot). Suggested first step: Laptop boot loop: turn it off and on again, unplug anything attached, start in safe mode / recovery..",
+        "paraphrased_guidance": [
+          "Laptop boot loop: turn it off and on again, unplug anything attached, start in safe mode / recovery."
+        ],
+        "glossary_used": [],
+        "locale": "en"
+      },
+      "confidence": 0.7
+    }
+  ]
+}
