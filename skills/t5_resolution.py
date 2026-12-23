@@ -188,6 +188,121 @@ class T5ResolutionGuidance:
                 "source_ids": ["STD-IEEE-802-11", "REPAIR-IFIXIT"],
             },
         ],
+        "networking": [
+            {
+                "name": "Power cycle router/modem",
+                "description": "Unplug the router/modem, wait 30 seconds, plug it back in.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["VEND-NETGEAR-SUPPORT", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Change Wi-Fi channel",
+                "description": "Switch the router to a less congested Wi-Fi channel in its admin page.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["STD-IEEE-802-11", "VEND-TPLINK-SUPPORT"],
+            },
+            {
+                "name": "Check Ethernet cable",
+                "description": "Reseat or replace the Ethernet cable between router and device.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["STD-IEEE-802-3", "REPAIR-IFIXIT"],
+            },
+        ],
+        "peripheral": [
+            {
+                "name": "Reconnect USB device",
+                "description": "Unplug and replug the USB device, trying a different port.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["STD-USB-IF", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Update printer/scanner drivers",
+                "description": "Download and install the latest drivers from the vendor's support site.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["VEND-HP-PRINTER", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Re-pair Bluetooth device",
+                "description": "Remove the device from Bluetooth settings and pair it again.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["STD-BLUETOOTH-SIG", "REPAIR-IFIXIT"],
+            },
+        ],
+        "power": [
+            {
+                "name": "Try a different outlet",
+                "description": "Plug the charger into a different wall outlet to rule out a dead outlet.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["REG-CPSC", "VEND-APPLE-SUPPORT"],
+            },
+            {
+                "name": "Inspect charger and cable",
+                "description": "Check the charger brick and cable for damage; try a known-good charger.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["VEND-LENOVO-SUPPORT", "VEND-SAMSUNG-SUPPORT"],
+            },
+            {
+                "name": "Check battery health",
+                "description": "Check battery health/cycle count in device settings; replace if wear is high.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["VEND-APPLE-SUPPORT", "REG-CPSC"],
+            },
+        ],
+        "display": [
+            {
+                "name": "Reseat display cable",
+                "description": "Reseat or replace the HDMI/DisplayPort cable between device and monitor.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["STD-HDMI-ORG", "STD-DISPLAY", "VEND-DELL-SUPPORT"],
+            },
+            {
+                "name": "Adjust resolution and refresh rate",
+                "description": "Set the display to its native resolution and recommended refresh rate in display settings.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["STD-DISPLAY", "DATA-WINDOWS-DOCS"],
+            },
+            {
+                "name": "Run monitor auto-adjust",
+                "description": "Use the monitor's auto-adjust/auto-setup button to correct clock, phase, and position.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["VEND-LG-SUPPORT", "REPAIR-IFIXIT"],
+            },
+        ],
+        "audio": [
+            {
+                "name": "Unmute and check volume",
+                "description": "Unmute the system and application volume and check hardware mute switches.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["REPAIR-IFIXIT", "DATA-WINDOWS-DOCS"],
+            },
+            {
+                "name": "Set correct playback device",
+                "description": "Select the intended speakers/headphones as the default playback device.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["VEND-MICROSOFT-SUPPORT", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Disable audio enhancements",
+                "description": "Turn off audio enhancements/effects in sound properties that can cause echo or distortion.",
+                "risk_level": "none",
+                "requires_consent": False,
+                "source_ids": ["FORUM-TECHSPOT", "REPAIR-IFIXIT"],
+            },
+        ],
     }
 
     # Generic guidance for when no domain-specific fix matches
