@@ -16,7 +16,10 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 from core.config import (
+    DOMAINS,
     FALLBACK_F06,
+    INDIA_REGION,
+    KB_SIGNAL_STRONG_THRESHOLD,
     SKILL_T6,
     TRACEABILITY_RATE_TARGET,
 )
@@ -36,6 +39,9 @@ class RecallRecord:
     recommended_action: str
     source_ids: List[str] = field(default_factory=list)
     signal_match_score: float = 0.0  # Improvement 1: multi-signal match strength
+    composite_score: float = 0.0     # Improvement 1: composite keyword+signal score
+    match_basis: str = ""            # "code", "signal", or "keyword"
+    region_match_score: float = 0.0  # Improvement 5: how well the record matches the user's region
 
 
 @dataclass
@@ -45,6 +51,7 @@ class RecallResult:
     records: List[RecallRecord] = field(default_factory=list)
     source_ids: List[str] = field(default_factory=list)
     traceable: bool = False
+    region_conflict: bool = False    # Improvement 5: global + India record both strongly match
 
 
 class T6RealDataRecall:
@@ -70,18 +77,23 @@ class T6RealDataRecall:
         domain: str,
         query: str,
         case_id: str = "current_case",
+        region: Optional[str] = None,
     ) -> RecallResult:
         """
         Look up real-data records for a domain and query.
 
         Matches error codes, blink patterns, or known-issue keywords.
-        Every returned record carries source IDs. On a miss, returns
-        found=False and records the miss (F-06).
+        When ``region`` is India, records from the ``india`` domain are
+        also recalled and merged (regional hardware realities such as
+        230 V supply, plug types, climate, and mobile bands change which
+        causes are plausible). Every returned record carries source IDs.
+        On a miss, returns found=False and records the miss (F-06).
 
         Args:
             domain: Technical domain (wifi, phone, tv, laptop, iot, ...).
             query: Error code, blink pattern, or issue keyword.
             case_id: Case ID for logging.
+            region: Optional region code (e.g. ``in`` for India).
 
         Returns:
             RecallResult: matched records, found flag, traceability flag.
@@ -89,7 +101,7 @@ class T6RealDataRecall:
         self.memory.increment("recalls_performed")
         self.memory.record_skill(case_id, SKILL_T6)
 
-        cache_key = f"{domain}:{query.lower()}"
+        cache_key = f"{domain}:{query.lower()}:{region or 'global'}"
         if cache_key in self._cache:
             self.memory.increment("cache_hits")
             return self._cache[cache_key]
@@ -100,7 +112,7 @@ class T6RealDataRecall:
         records: List[RecallRecord] = []
         source_ids: List[str] = []
 
-        for entry in kb_lookup(domain, query):
+        def _add_entry(entry: Dict[str, Any]) -> None:
             record = RecallRecord(
                 record_id=entry["record_id"],
                 domain=entry["domain"],
@@ -111,9 +123,50 @@ class T6RealDataRecall:
                 recommended_action=entry["recommended_action"],
                 source_ids=entry.get("source_ids", []),
                 signal_match_score=entry.get("signal_match_score", 0.0),
+                composite_score=entry.get("composite_score", 0.0),
+                match_basis=entry.get("match_basis", ""),
             )
             records.append(record)
             source_ids.extend(entry.get("source_ids", []))
+
+        for entry in kb_lookup(domain, query):
+            _add_entry(entry)
+
+        # When the region is India, also recall from the india domain so
+        # region-specific causes (230 V, plug types, climate, mobile bands)
+        # are considered alongside the technical domain.
+        if region == INDIA_REGION and domain != "india":
+            for entry in kb_lookup("india", query):
+                _add_entry(entry)
+
+        # Improvement 5: regional recall scoring boost — when the user is in
+        # India, surface India-domain records (230 V, plug types, climate,
+        # mobile bands) ahead of generic global records, and flag when a
+        # global record and an India record both strongly match (regional
+        # cross-domain conflict that T5 must clarify, not guess).
+        region_conflict = False
+        if region == INDIA_REGION:
+            india_strong = False
+            global_strong = False
+            for rec in records:
+                if rec.domain == INDIA_REGION:
+                    # Grounded boost for real India hardware realities
+                    rec.signal_match_score = min(1.0, rec.signal_match_score * 1.15)
+                    rec.region_match_score = 1.0
+                    if rec.signal_match_score >= KB_SIGNAL_STRONG_THRESHOLD:
+                        india_strong = True
+                else:
+                    rec.region_match_score = 0.0
+                    if rec.signal_match_score >= KB_SIGNAL_STRONG_THRESHOLD:
+                        global_strong = True
+            region_conflict = india_strong and global_strong
+            # Surface region-relevant records first, then by composite score
+            records.sort(
+                key=lambda r: (r.region_match_score, r.composite_score), reverse=True
+            )
+        else:
+            for rec in records:
+                rec.region_match_score = 0.0
 
         source_ids = list(dict.fromkeys(source_ids))
         found = len(records) > 0
@@ -133,6 +186,7 @@ class T6RealDataRecall:
                 records=records,
                 source_ids=source_ids,
                 traceable=True,  # every KB record carries source IDs
+                region_conflict=region_conflict,
             )
 
         self._cache[cache_key] = result

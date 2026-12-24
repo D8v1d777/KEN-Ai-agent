@@ -20,6 +20,14 @@ from typing import Any, Dict, List, Optional
 from core.config import (
     DESTRUCTIVE_ACTIONS,
     FALLBACK_F03,
+    INDIA_CLIMATE_BAND,
+    INDIA_FREQUENCY_HZ,
+    INDIA_MOBILE_BANDS_4G,
+    INDIA_MOBILE_BANDS_5G,
+    INDIA_PLUG_TYPES,
+    INDIA_POWER_STABILITY,
+    INDIA_REGION,
+    INDIA_VOLTAGE_V,
     REQUIRE_EXPLICIT_CONSENT,
     SAFE_PROBES,
     SKILL_T3,
@@ -95,6 +103,31 @@ class T3LocalExecution:
             "command_template": None,  # User-guided visual interpretation
             "safe": True,
             "source_ids": ["VEND-SONY-SUPPORT", "VEND-LG-SUPPORT"],
+        },
+        # Region-scoped probes: user-guided inspection probes for regional
+        # hardware realities (230 V supply, plug types, mobile bands,
+        # dust/moisture exposure). No raw commands — all user-guided and
+        # safe by construction. Woven into T2 plans by region (see
+        # T2._india_region_checks).
+        "voltage_230v_check": {
+            "command_template": None,
+            "safe": True,
+            "source_ids": ["REG-BIS", "REG-CEA", "REPAIR-IFIXIT"],
+        },
+        "plug_type_check": {
+            "command_template": None,
+            "safe": True,
+            "source_ids": ["REG-BIS", "REPAIR-IFIXIT"],
+        },
+        "mobile_band_check": {
+            "command_template": None,
+            "safe": True,
+            "source_ids": ["REG-TRAI", "REPAIR-IFIXIT"],
+        },
+        "dust_clean_check": {
+            "command_template": None,
+            "safe": True,
+            "source_ids": ["REPAIR-IFIXIT", "REG-CEA"],
         },
     }
 
@@ -188,10 +221,25 @@ class T3LocalExecution:
         """Internal probe execution dispatcher."""
         source_ids = config.get("source_ids", [])
 
-        if probe_type == "ping" and target:
-            return self._run_ping(target, source_ids)
-        if probe_type == "port_scan" and target:
-            return self._run_port_scan(target, source_ids)
+        if probe_type == "ping":
+            if target:
+                return self._run_ping(target, source_ids)
+            # Ping without a target: cannot reach a real host, so report a
+            # user-guided check instead of failing (T2 generates ping checks
+            # without a target for domains that don't supply one).
+            return ProbeResult(
+                probe_id="probe_ping",
+                probe_type="ping",
+                success=True,
+                output="Ping check: user-guided — verify the target host is reachable "
+                       "(no target supplied; run a manual ping to confirm).",
+                error=None,
+                safe=True,
+                source_ids=source_ids,
+            )
+        if probe_type == "port_scan":
+            if target:
+                return self._run_port_scan(target, source_ids)
         if probe_type == "adapter_status":
             return self._run_adapter_status(source_ids)
         if probe_type == "storage_usage":
@@ -230,6 +278,14 @@ class T3LocalExecution:
             )
         if probe_type == "log_tail":
             return self._run_log_tail(source_ids)
+        if probe_type == "voltage_230v_check":
+            return self._run_voltage_230v_check(source_ids)
+        if probe_type == "plug_type_check":
+            return self._run_plug_type_check(source_ids)
+        if probe_type == "mobile_band_check":
+            return self._run_mobile_band_check(source_ids)
+        if probe_type == "dust_clean_check":
+            return self._run_dust_clean_check(source_ids)
 
         return ProbeResult(
             probe_id=f"probe_{probe_type}",
@@ -386,6 +442,91 @@ class T3LocalExecution:
             safe=True,
             source_ids=source_ids,
         )
+
+    # ------------------------------------------------------------------
+    # Region-scoped probe implementations (user-guided inspection)
+    # ------------------------------------------------------------------
+    def _run_voltage_230v_check(self, source_ids: List[str]) -> ProbeResult:
+        """Verify nominal 230 V / 50 Hz supply per BIS/CEA (user-guided)."""
+        return ProbeResult(
+            probe_id="probe_voltage_230v",
+            probe_type="voltage_230v_check",
+            success=True,
+            output=(
+                "Voltage check (user-guided): confirm the outlet reads about "
+                f"{INDIA_VOLTAGE_V} V at {INDIA_FREQUENCY_HZ} Hz with a multimeter. "
+                "If it reads far outside 200-250 V, do not plug in sensitive "
+                "electronics — the unstable grid may need a stabilizer first."
+            ),
+            error=None,
+            safe=True,
+            source_ids=source_ids,
+        )
+
+    def _run_plug_type_check(self, source_ids: List[str]) -> ProbeResult:
+        """Check plug/socket fit for Indian types C/D/M (user-guided)."""
+        return ProbeResult(
+            probe_id="probe_plug_type",
+            probe_type="plug_type_check",
+            success=True,
+            output=(
+                "Plug type check (user-guided): verify the charger plug fits "
+                f"Indian socket types {', '.join(INDIA_PLUG_TYPES)} without force. "
+                "Never force a mismatched plug or stack unsafe adapters."
+            ),
+            error=None,
+            safe=True,
+            source_ids=source_ids,
+        )
+
+    def _run_mobile_band_check(self, source_ids: List[str]) -> ProbeResult:
+        """Check phone mobile band support for India 4G/5G (user-guided)."""
+        return ProbeResult(
+            probe_id="probe_mobile_band",
+            probe_type="mobile_band_check",
+            success=True,
+            output=(
+                "Mobile band check (user-guided): confirm the phone supports "
+                f"Indian 4G bands {INDIA_MOBILE_BANDS_4G} and 5G bands "
+                f"{INDIA_MOBILE_BANDS_5G} per TRAI. An imported phone without "
+                "these bands shows 'no network' in India even with a working SIM."
+            ),
+            error=None,
+            safe=True,
+            source_ids=source_ids,
+        )
+
+    def _run_dust_clean_check(self, source_ids: List[str]) -> ProbeResult:
+        """Inspect for dust / monsoon moisture exposure (user-guided)."""
+        return ProbeResult(
+            probe_id="probe_dust_clean",
+            probe_type="dust_clean_check",
+            success=True,
+            output=(
+                "Dust / moisture check (user-guided): inspect vents and ports "
+                f"for dust buildup or moisture ingress in India's "
+                f"{INDIA_CLIMATE_BAND} climate and monsoon season. Clean dust "
+                "from vents and dry the device before powering it on."
+            ),
+            error=None,
+            safe=True,
+            source_ids=source_ids,
+        )
+
+    def region_probes_for(self, region: Optional[str]) -> List[str]:
+        """
+        Return the region-specific probe types T2 should weave into the plan
+        for this region. India gets voltage/plug/stabilizer/dust/band checks
+        because its electrical and climate reality differs from US/EU.
+        """
+        if region == INDIA_REGION:
+            return [
+                "voltage_230v_check",
+                "plug_type_check",
+                "mobile_band_check",
+                "dust_clean_check",
+            ]
+        return []
 
     def request_destructive_consent(self, action: str) -> bool:
         """

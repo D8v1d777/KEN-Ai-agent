@@ -6,10 +6,17 @@ interaction: the user states a problem, Ken runs the
 observe -> plan -> act -> reflect -> resolve loop, and reports
 the verdict with guidance or an escalation.
 
+Modes:
+  - manual (default): the user types complaints at an input() prompt.
+  - auto (--auto / --complaint): programmatic, no-input diagnosis via
+    KenAutoAgent (see interface/auto_interface.py). Replaces the manual
+    input loop for consumer/headless use.
+
 Runs entirely offline, no authentication, voice off by default
 (opt-in V1/V2 behind interfaces).
 """
 
+import argparse
 import sys
 from pathlib import Path
 
@@ -19,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from core.auto_agent import KenAutoAgent
 from core.agent import KenAgent
 from storage.memory import KenMemory
 
@@ -86,6 +94,68 @@ def _format_result(result: dict) -> None:
 def run() -> int:
     memory = KenMemory()
     agent = KenAgent(memory)
+    auto_agent = KenAutoAgent(memory=memory, agent=agent)
+
+    parser = argparse.ArgumentParser(
+        prog="cli_ui.py",
+        description="Ken — Technical Troubleshooting Agent. "
+        "Run without flags for the manual input loop.",
+    )
+    parser.add_argument(
+        "--auto",
+        action="store_true",
+        help="Auto mode: no manual input() prompts. Ken auto-diagnoses the "
+        "--complaint or runs a continuous auto-scan with --scan.",
+    )
+    parser.add_argument(
+        "--complaint",
+        metavar="TEXT",
+        help="One technical complaint for Ken to auto-diagnose "
+        "(e.g. \"my Wi-Fi won't connect\"). Requires --auto.",
+    )
+    parser.add_argument(
+        "--scan",
+        action="store_true",
+        help="Continuously auto-scan the local device for issues and "
+        "auto-diagnose any found (Ctrl-C to stop). Requires --auto.",
+    )
+    parser.add_argument(
+        "--interval",
+        type=int,
+        default=300,
+        help="Auto-scan interval in seconds with --scan (default 300).",
+    )
+    parser.add_argument(
+        "--region",
+        metavar="REGION",
+        default=None,
+        help="Region code (e.g. 'in' for India). Defaults to config default.",
+    )
+    parser.add_argument(
+        "--consent-destructive",
+        action="store_true",
+        help="Allow destructive actions only with this flag; still requires "
+        "explicit logged consent per C-10.",
+    )
+    args = parser.parse_args()
+
+    if args.auto:
+        if args.complaint:
+            diagnosis = auto_agent.diagnose_complaint(
+                complaint=args.complaint,
+                region=args.region,
+                user_consent_for_destructive=args.consent_destructive,
+            )
+            KenAutoAgent.report_diagnosis(diagnosis)
+            memory.save()
+            return 0
+        if args.scan:
+            return auto_agent.run_continuous_scan(
+                interval_seconds=args.interval,
+                user_consent_for_destructive=args.consent_destructive,
+            )
+        parser.error("--auto requires --complaint or --scan")
+
     _print_header()
 
     while True:

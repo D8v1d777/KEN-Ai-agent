@@ -14,8 +14,17 @@ from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional
 
 from core.config import (
-    SKILL_T2,
+    DEFAULT_REGION,
     FALLBACK_F02,
+    INDIA_CLIMATE_BAND,
+    INDIA_FREQUENCY_HZ,
+    INDIA_MOBILE_BANDS_4G,
+    INDIA_MOBILE_BANDS_5G,
+    INDIA_PLUG_TYPES,
+    INDIA_POWER_STABILITY,
+    INDIA_REGION,
+    INDIA_VOLTAGE_V,
+    SKILL_T2,
 )
 from skills.t1_symptom import Symptom
 from storage.memory import KenMemory
@@ -248,12 +257,205 @@ class T2DiagnosticPlanning:
                 "source_ids": ["STD-ZIGBEE", "REPAIR-IFIXIT"],
             },
         ],
+        "gaming": [
+            {
+                "name": "Check console power connection",
+                "description": "Verify the console power cable is seated and the outlet is live.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["REPAIR-IFIXIT", "VEND-SONY-SUPPORT"],
+            },
+            {
+                "name": "Check HDMI and TV connection",
+                "description": "Verify HDMI cable is firmly connected at both ends and the TV is on the correct input.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["STD-HDMI-ORG", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Power cycle the console",
+                "description": "Hold the console power button until it fully powers off, unplug for a minute, then restart.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["VEND-MICROSOFT-SUPPORT", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Check controller pairing",
+                "description": "Re-pair the controller via USB or the console's pair button; check controller batteries.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": None,
+                "source_ids": ["REPAIR-IFIXIT", "VEND-SONY-SUPPORT"],
+            },
+            {
+                "name": "Check ventilation and overheating",
+                "description": "Ensure vents are clear, the console has airflow space, and the fan is running.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": None,
+                "source_ids": ["REG-CPSC", "REPAIR-IFIXIT"],
+            },
+        ],
+        "india": [
+            {
+                "name": "Check nominal supply voltage (230 V / 50 Hz)",
+                "description": f"Confirm the outlet is supplying about {INDIA_VOLTAGE_V} V at {INDIA_FREQUENCY_HZ} Hz per BIS/CEA; a 110 V-only charger will fail or be damaged on a {INDIA_VOLTAGE_V} V Indian outlet.",
+                "cost": "low",
+                "safety": "caution",
+                "expected_info_gain": "high",
+                "probe_type": "voltage_230v_check",
+                "source_ids": ["REG-BIS", "REG-CEA", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Check plug type fit (Type C/D/M)",
+                "description": f"Verify the charger plug fits Indian socket types {', '.join(INDIA_PLUG_TYPES)} without force; never force a mismatched plug or stack unsafe adapters.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": "plug_type_check",
+                "source_ids": ["REG-BIS", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Check for voltage stabilizer / UPS use",
+                "description": f"On India's {INDIA_POWER_STABILITY} grid, confirm whether the device runs through a voltage stabilizer or UPS; voltage fluctuations can mimic charger or board failure.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["REG-CEA", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Check for dust / monsoon moisture exposure",
+                "description": f"In India's {INDIA_CLIMATE_BAND} climate and monsoon season, inspect vents and ports for dust buildup or moisture ingress; both cause overheating and intermittent faults.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": "dust_clean_check",
+                "source_ids": ["REPAIR-IFIXIT", "REG-CEA"],
+            },
+            {
+                "name": "Check mobile band support (India 4G/5G)",
+                "description": f"For 'no network' complaints, confirm the phone supports Indian 4G bands {INDIA_MOBILE_BANDS_4G} and 5G bands {INDIA_MOBILE_BANDS_5G} per TRAI; an imported phone may lack them.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": "mobile_band_check",
+                "source_ids": ["REG-TRAI", "REPAIR-IFIXIT"],
+            },
+        ],
+        "windows": [
+            {
+                "name": "Check for stop code / BSOD error",
+                "description": "Note the exact blue-screen stop code (e.g. CRITICAL_PROCESS_DIED, SYSTEM_SERVICE_EXCEPTION) — it points to the failing driver or component.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["VEND-MICROSOFT-SUPPORT", "DATA-WINDOWS-DOCS"],
+            },
+            {
+                "name": "Boot into Safe Mode",
+                "description": "From Advanced startup (hold Shift while selecting Restart) choose Troubleshoot > Advanced options > Startup Settings > Restart, then press 4 for Safe Mode or 5 for Safe Mode with Networking.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["VEND-MICROSOFT-SUPPORT"],
+            },
+            {
+                "name": "Run System File Checker",
+                "description": "From an elevated Command Prompt run `sfc /scannow` to detect and repair corrupted system files.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["DATA-WINDOWS-DOCS"],
+            },
+            {
+                "name": "Run DISM repair",
+                "description": "Run `DISM.exe /Online /Cleanup-image /Restorehealth` to repair the Windows component image before re-running SFC.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": None,
+                "source_ids": ["DATA-WINDOWS-DOCS"],
+            },
+            {
+                "name": "Check Windows Update history",
+                "description": "Review Settings > Windows Update > Update history for failed updates; note any error codes (0x80070057, 0x800F0922, etc.).",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": None,
+                "source_ids": ["VEND-MICROSOFT-SUPPORT"],
+            },
+        ],
+        "linux": [
+            {
+                "name": "Check bootloader / GRUB state",
+                "description": "Note whether GRUB shows a menu, drops to grub rescue, or dracut/initramfs shell — this isolates bootloader vs. kernel vs. initramfs failure.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["DATA-ARCHWIKI", "DATA-LINUX-KERNEL"],
+            },
+            {
+                "name": "Inspect kernel/dmesg logs",
+                "description": "Run `dmesg | less` or `journalctl -k -b` to find kernel panics, module load failures, or hardware errors at boot.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["DATA-LINUX-KERNEL", "STD-SYSTEMD"],
+            },
+            {
+                "name": "Check package manager state",
+                "description": "Look for held packages, dpkg locks, or interrupted upgrades (`ps aux | grep apt`, `dpkg --configure -a`, `pacman -Syu`).",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": None,
+                "source_ids": ["DATA-UBUNTU-DOCS", "DATA-DEBIAN-DOCS", "DATA-ARCHWIKI"],
+            },
+            {
+                "name": "Check disk and inode usage",
+                "description": "Run `df -h` and `df -i` to rule out a full filesystem or exhausted inodes causing write failures.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": None,
+                "source_ids": ["DATA-LINUX-KERNEL", "DATA-UBUNTU-DOCS"],
+            },
+            {
+                "name": "Check OOM and memory",
+                "description": "Run `dmesg | grep -i oom`, `free -h`, and `ps aux --sort=-%mem | head` to identify OOM kills or runaway memory use.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": None,
+                "source_ids": ["DATA-LINUX-KERNEL", "FORUM-RED-HAT"],
+            },
+        ],
     }
 
     def __init__(self, memory: KenMemory):
         self.memory = memory
 
-    def plan(self, symptom: Symptom, recall_records: Optional[List[Dict[str, Any]]] = None) -> DiagnosticPlan:
+    def plan(
+        self,
+        symptom: Symptom,
+        recall_records: Optional[List[Dict[str, Any]]] = None,
+        region: Optional[str] = None,
+    ) -> DiagnosticPlan:
         """
         Generate an ordered diagnostic plan for a symptom.
 
@@ -262,6 +464,11 @@ class T2DiagnosticPlanning:
             recall_records: Optional KB records from T6 recall, used to
                 build record-derived hypotheses (Improvement 2:
                 cross-domain hypothesis scoring).
+            region: Optional region code (e.g. ``in`` for India). When set,
+                region-specific checks (voltage, plug type, climate,
+                mobile bands) are woven into the plan so Ken reasons about
+                the user's actual electrical and climate reality instead of
+                assuming US/EU defaults.
 
         Returns:
             DiagnosticPlan: Ordered checks, hypothesis set, and confidence.
@@ -270,7 +477,20 @@ class T2DiagnosticPlanning:
         self.memory.record_skill("current_case", SKILL_T2)
 
         domain = symptom.domain
-        plan_template = self.DOMAIN_PLANS.get(domain) or self._generic_plan()
+        region = region or getattr(symptom, "region", None) or DEFAULT_REGION
+
+        if region == INDIA_REGION and domain != INDIA_REGION:
+            # Region-aware planning: India's electrical/climate reality is
+            # checked first because it changes which causes are plausible
+            # (230 V supply, unstable grid, hot-humid climate, Indian
+            # mobile bands). A 110 V-only charger fails on a 230 V Indian
+            # outlet; a phone without bands 3/40/41 shows "no network" in
+            # India even with a working SIM.
+            plan_template = self._india_region_checks() + (
+                self.DOMAIN_PLANS.get(domain) or self._generic_plan()
+            )
+        else:
+            plan_template = self.DOMAIN_PLANS.get(domain) or self._generic_plan()
 
         checks: List[DiagnosticCheck] = []
         for idx, template in enumerate(plan_template):
@@ -436,3 +656,59 @@ class T2DiagnosticPlanning:
         plan.source_ids = list(set(plan.source_ids + source_ids))
 
         return plan
+
+    def _india_region_checks(self) -> List[Dict[str, Any]]:
+        """
+        India-region diagnostic checks woven into any domain plan when the
+        user is on India's electrical grid. These are real India hardware
+        realities (230 V / 50 Hz, plug types C/D/M, unstable grid,
+        hot-humid climate, Indian mobile bands) — not invented device data
+        (C-08). Every check cites a source ID from TRAINING_SOURCES.md.
+        """
+        return [
+            {
+                "name": "Check nominal supply voltage (230 V / 50 Hz)",
+                "description": f"Confirm the outlet is supplying about {INDIA_VOLTAGE_V} V at {INDIA_FREQUENCY_HZ} Hz per BIS/CEA; a 110 V-only charger will fail or be damaged on a {INDIA_VOLTAGE_V} V Indian outlet.",
+                "cost": "low",
+                "safety": "caution",
+                "expected_info_gain": "high",
+                "probe_type": "voltage_230v_check",
+                "source_ids": ["REG-BIS", "REG-CEA", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Check plug type fit (Type C/D/M)",
+                "description": f"Verify the charger plug fits Indian socket types {', '.join(INDIA_PLUG_TYPES)} without force; never force a mismatched plug or stack unsafe adapters.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": "plug_type_check",
+                "source_ids": ["REG-BIS", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Check for voltage stabilizer / UPS use",
+                "description": f"On India's {INDIA_POWER_STABILITY} grid, confirm whether the device runs through a voltage stabilizer or UPS; voltage fluctuations can mimic charger or board failure.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": None,
+                "source_ids": ["REG-CEA", "REPAIR-IFIXIT"],
+            },
+            {
+                "name": "Check for dust / monsoon moisture exposure",
+                "description": f"In India's {INDIA_CLIMATE_BAND} climate and monsoon season, inspect vents and ports for dust buildup or moisture ingress; both cause overheating and intermittent faults.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "medium",
+                "probe_type": "dust_clean_check",
+                "source_ids": ["REPAIR-IFIXIT", "REG-CEA"],
+            },
+            {
+                "name": "Check mobile band support (India 4G/5G)",
+                "description": f"For 'no network' complaints, confirm the phone supports Indian 4G bands {INDIA_MOBILE_BANDS_4G} and 5G bands {INDIA_MOBILE_BANDS_5G} per TRAI; an imported phone may lack them.",
+                "cost": "low",
+                "safety": "safe",
+                "expected_info_gain": "high",
+                "probe_type": "mobile_band_check",
+                "source_ids": ["REG-TRAI", "REPAIR-IFIXIT"],
+            },
+        ]

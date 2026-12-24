@@ -1,13 +1,15 @@
 """
-Ken - Training Simulation Program (Levels 1-100)
+Ken - Training Simulation Program (Levels 1-200)
 ================================================
-Runs Ken's agentic diagnostic loop through 100 escalating-difficulty
-technical problems across all domains. Records verdict, confidence,
-traceability rate, turn time, and fallbacks per level. Produces a
-clear level-by-level and summary report.
+Runs Ken's agentic diagnostic loop through escalating-difficulty
+technical problems across all domains. Levels 1-100 cover the core
+domains; levels 101-200 add master (101-140) and mythic (141-200)
+bands with intermittent, multi-symptom faults. Records verdict,
+confidence, traceability rate, turn time, and fallbacks per level.
+Produces a clear level-by-level and summary report.
 
 Usage:
-    python tools/simulator.py [--max-level 100] [--report-out path]
+    python tools/simulator.py [--max-level 200] [--report-out path]
 """
 
 import argparse
@@ -156,17 +158,29 @@ PROBLEM_TEMPLATES: Dict[str, List[str]] = {
         "microphone echo on calls",
         "sound cuts out intermittently",
     ],
+    "gaming": [
+        "my game console won't turn on",
+        "console power light pulses blue then off",
+        "xbox power brick orange light no power",
+        "nintendo switch won't charge or turn on",
+        "joy-con stick drift moves by itself",
+        "ps5 stuck in safe mode won't boot",
+        "console overheating fan loud shuts down",
+        "console on but no picture on tv black screen",
+        "controller won't pair or sync with console",
+        "console won't read game discs",
+    ],
 }
 
 # Domains in rotation order for level assignment
 DOMAIN_ROTATION = [
     "wifi", "phone", "tv", "laptop", "iot", "networking",
-    "peripheral", "power", "display", "audio",
+    "peripheral", "power", "display", "audio", "gaming",
 ]
 
 
 def difficulty_band(level: int) -> str:
-    """Map level 1-100 to a difficulty band."""
+    """Map level to a difficulty band (1-200)."""
     if level <= 20:
         return "trivial"
     if level <= 40:
@@ -175,7 +189,9 @@ def difficulty_band(level: int) -> str:
         return "moderate"
     if level <= 80:
         return "hard"
-    return "expert"
+    if level <= 140:
+        return "master"
+    return "mythic"
 
 
 def generate_problem(level: int, domain: str) -> str:
@@ -203,6 +219,17 @@ def generate_problem(level: int, domain: str) -> str:
         "expert": (
             f" Intermittent, only at night. Multiple symptoms at once. "
             f"I tried resetting and it didn't help. Complex {domain} issue."
+        ),
+        "master": (
+            f" Recurring fault that comes back after power cycles. "
+            f"Multiple symptoms at once, no error message. Hard "
+            f"multi-signal {domain} issue."
+        ),
+        "mythic": (
+            f" Intermittent and only under load or heat. No error codes "
+            f"at all. Multiple devices affected at the same time; vendor "
+            f"support could not reproduce it. Deep multi-domain {domain} "
+            f"fault."
         ),
     }
     return base + modifiers[band]
@@ -375,7 +402,7 @@ class KenSimulator:
             f"{'Band':>9} {'Cases':>6} {'AvgConf':>8} {'AvgTrace':>9} "
             f"{'AvgTime(ms)':>11} {'Resolved':>9} {'Guided':>8} {'Escalated':>10}"
         )
-        for band in ("trivial", "easy", "moderate", "hard", "expert"):
+        for band in ("trivial", "easy", "moderate", "hard", "expert", "master", "mythic"):
             st = self.band_stats().get(band)
             if not st:
                 continue

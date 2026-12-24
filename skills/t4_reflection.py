@@ -19,6 +19,10 @@ from core.config import (
     CONFIDENCE_THRESHOLD_RESOLVE,
     CONFIDENCE_THRESHOLD_ESCALATE,
     FALLBACK_F04,
+    INDIA_CLIMATE_BAND,
+    INDIA_POWER_STABILITY,
+    INDIA_REGION,
+    INDIA_VOLTAGE_V,
     MAX_REFLECTIONS_PER_CASE,
     SKILL_T4,
 )
@@ -52,6 +56,8 @@ class ReflectionResult:
     # Improvement 2: cross-domain hypothesis scoring data
     best_open_confidence: float = 0.0
     viable_hypothesis_count: int = 0
+    # Improvement 3: region context used by T5 for region-aware guidance
+    region: Optional[str] = None
 
 
 class T4EvidenceReasoning:
@@ -79,6 +85,7 @@ class T4EvidenceReasoning:
         plan: DiagnosticPlan,
         probe_result: Any,  # ProbeResult from T3
         case_id: str = "current_case",
+        region: Optional[str] = None,
     ) -> DiagnosticPlan:
         """
         Apply a probe result's evidence to the hypothesis set.
@@ -114,6 +121,11 @@ class T4EvidenceReasoning:
                 if supports
                 else self.EVIDENCE_DELTA_CONTRADICT
             )
+            # Improvement 3: region-aware evidence adjustment — India's
+            # 230 V / unstable-grid / hot-humid climate / mobile-band
+            # reality shifts confidence for matching hypotheses, grounded
+            # in real regional factors (not invented scores).
+            delta += self._region_confidence_adjustment(hyp, probe_result, region)
             new_conf = max(
                 self.MIN_CONFIDENCE,
                 min(self.MAX_CONFIDENCE, hyp["confidence"] + delta),
@@ -138,6 +150,7 @@ class T4EvidenceReasoning:
         plan: DiagnosticPlan,
         symptom: Symptom,
         case_id: str = "current_case",
+        region: Optional[str] = None,
     ) -> ReflectionResult:
         """
         Run a full reflection pass: evaluate stall, pivot need, and
@@ -158,6 +171,8 @@ class T4EvidenceReasoning:
         # Collect all source IDs from plan and symptom
         source_ids: List[str] = list(symptom.source_ids) + list(plan.source_ids)
         source_ids = list(dict.fromkeys(source_ids))
+
+        region = region or getattr(symptom, "region", None)
 
         top_hypothesis = (
             plan.hypothesis_set[0] if plan.hypothesis_set else None
@@ -184,7 +199,19 @@ class T4EvidenceReasoning:
         if best_open_conf >= CONFIDENCE_THRESHOLD_RESOLVE:
             recommended_action = "resolve"
         elif stall_detected or best_open_conf <= CONFIDENCE_THRESHOLD_ESCALATE:
-            recommended_action = "escalate"
+            # Improvement 3: region-aware escalation guard — on India's
+            # unstable grid and hot-humid climate, many faults look like
+            # board/charger failure until voltage, stabilizer, dust or band
+            # checks are run. Give regional checks a chance before
+            # escalating unless the top hypothesis is already near zero.
+            if (
+                region == INDIA_REGION
+                and best_open_conf > 0.05
+                and not stall_detected
+            ):
+                recommended_action = "continue"
+            else:
+                recommended_action = "escalate"
         elif best_open_conf < CONFIDENCE_THRESHOLD_RESOLVE:
             recommended_action = "pivot"
         else:
@@ -216,8 +243,10 @@ class T4EvidenceReasoning:
             recommended_action=recommended_action,
             source_ids=list(dict.fromkeys(source_ids)),
             # Improvement 2: expose cross-domain scoring data
+            # Improvement 3: expose region context for T5 guidance
             best_open_confidence=round(best_open_conf, 3),
             viable_hypothesis_count=viable_hypothesis_count,
+            region=region,
         )
 
     def reset_to_safe_checklist(
@@ -265,3 +294,39 @@ class T4EvidenceReasoning:
             return False
         # Probe produced output -> evidence gathered -> weak support
         return bool(probe_result.output.strip())
+
+    def _region_confidence_adjustment(
+        self,
+        hypothesis: Dict[str, Any],
+        probe_result: Any,
+        region: Optional[str],
+    ) -> float:
+        """
+        Improvement 3: region-aware evidence adjustment.
+
+        India's electrical and climate reality is materially different from
+        US/EU defaults: 230 V / 50 Hz supply, an unstable grid with load
+        shedding, a hot-humid climate and monsoon season, and distinct
+        mobile bands (4G 3/5/40/41, 5G n78/n258). When a regional probe
+        (voltage/stabilizer/dust/band) produces output matching a
+        hypothesis, shift its confidence slightly toward support — grounded
+        in real regional factors, never invented scores. Capped at +0.10 so
+        region can nudge but never manufacture confidence (C-08).
+        """
+        if region != INDIA_REGION or not probe_result.output:
+            return 0.0
+        text = (
+            probe_result.output + " " + hypothesis.get("description", "")
+        ).lower()
+        hyp_id = hypothesis.get("id", "")
+        delta = 0.0
+        if any(tok in text for tok in ("voltage", "230", "unstable", "fluctuation")):
+            if any(k in hyp_id for k in ("power", "charger", "voltage", "board")):
+                delta += 0.05
+        if any(tok in text for tok in ("dust", "moisture", "monsoon", "humid")):
+            if any(k in hyp_id for k in ("overheat", "heat", "water", "moisture", "dust")):
+                delta += 0.05
+        if any(tok in text for tok in ("band", "4g", "5g", "network")):
+            if any(k in hyp_id for k in ("band", "network", "sim", "mobile")):
+                delta += 0.05
+        return min(delta, 0.10)

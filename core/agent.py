@@ -24,10 +24,23 @@ from typing import Any, Dict, List, Optional, Tuple
 from core.config import (
     CLARIFICATION_CONFIDENCE_THRESHOLD,
     CLARIFICATION_MIN_SIGNAL_MATCHES,
+    CONFIDENCE_HUMAN_ROUTE_THRESHOLD,
     CONFIDENCE_THRESHOLD_ESCALATE,
     CONFIDENCE_THRESHOLD_RESOLVE,
+    DESTRUCTIVE_ACTIONS,
     DOMAINS,
+    FALLBACK_F03,
     FALLBACK_F04,
+    GLOBAL_KILL_SWITCH_TIMEOUT_MS,
+    HUMAN_CONFIRMATION_REQUIRED,
+    HUMAN_CONFIRM_TOKEN,
+    INDIA_REGION,
+    LEAST_PRIVILEGE_READ_ONLY_DEFAULT,
+    OUTPUT_VALIDATION_ENABLED,
+    OUTPUT_UNVERIFIED_PLACEHOLDER,
+    PHYSICAL_PROBE_REQUIRES_OPT_IN,
+    PRE_EXECUTION_VALIDATION_ENABLED,
+    SESSION_ISOLATION_ENABLED,
     SKILL_T1,
     SKILL_T2,
     SKILL_T3,
@@ -35,6 +48,9 @@ from core.config import (
     SKILL_T5,
     SKILL_T6,
     VERDICT_CLARIFICATION_NEEDED,
+    VERDICT_ESCALATED,
+    VERDICT_GUIDED,
+    VERDICT_RESOLVED,
 )
 from skills.t1_symptom import Symptom, T1SymptomInterpretation
 from skills.t2_planning import DiagnosticCheck, DiagnosticPlan, T2DiagnosticPlanning
@@ -106,6 +122,36 @@ class KenAgent:
         if case_id is None:
             case_id = f"case_{int(start_ms * 1000)}"
 
+        # --- Phase 1: Session isolation ---
+        # Wipe in-memory state between cases so no case leaks into another.
+        if SESSION_ISOLATION_ENABLED:
+            self.memory.wipe_session()
+
+        # --- Phase 1: Global kill switch ---
+        # If the kill switch has been triggered (e.g. unsafe probe detected
+        # in a prior case), stop all operations immediately.
+        if self.memory.is_killed():
+            return {
+                "case_id": case_id,
+                "verdict": "escalated",
+                "rationale": (
+                    f"Global kill switch active ({self.memory.kill_switch_reason}). "
+                    "All operations halted until manually reset."
+                ),
+                "fixes_applied": [],
+                "guidance_steps": [
+                    "Do not attempt any further troubleshooting steps.",
+                    "Contact a qualified technician for hands-on assistance.",
+                ],
+                "escalation_summary": "Kill switch active — case halted for safety.",
+                "clarification_questions": [],
+                "needs_clarification": False,
+                "kill_switch_active": True,
+                "sources_cited": [],
+                "traceability_rate": 0.0,
+                "turn_duration_ms": 0,
+            }
+
         # Merge clarification answers into the complaint before T1 so the
         # symptom (and domain) can be re-interpreted with the new information
         # (Improvement 3: user-guided clarification loop).
@@ -130,14 +176,17 @@ class KenAgent:
         domain_overridden = False
         if (
             domain_hint is None
-            and symptom.confidence < 0.4
-            and ml_confidence > symptom.confidence
             and ml_domain != "unknown"
+            and ml_domain != symptom.domain
+            and ml_confidence >= 0.8
+            and ml_confidence > symptom.confidence
         ):
-            # ML is more confident than T1: adopt the ML domain. This is a
-            # genuine correction, not a fabricated confidence score — the
-            # value is a softmax probability from Ken's own Naive Bayes
-            # classifier trained on the real KB (C-01, C-08).
+            # ML is confident about a different domain than T1 and more
+            # confident than T1: adopt the ML domain. This corrects a
+            # confident-but-wrong T1 domain (e.g. a dead phone read as
+            # "power") without fabricating confidence — the value is a softmax
+            # probability from Ken's own Naive Bayes classifier trained on the
+            # real KB (C-01, C-08).
             symptom.domain = ml_domain
             symptom.confidence = min(0.95, ml_confidence)
             domain_overridden = True
@@ -170,7 +219,7 @@ class KenAgent:
             all_records: List[Any] = []
             all_source_ids: List[str] = []
             for d in DOMAINS:
-                r = self.t6.recall(d, raw_complaint, case_id)
+                r = self.t6.recall(d, raw_complaint, case_id, region=symptom.region)
                 if r.found:
                     all_records.extend(r.records)
                     all_source_ids.extend(r.source_ids)
@@ -182,10 +231,16 @@ class KenAgent:
                 traceable=len(all_records) > 0,
             )
         else:
-            recall = self.t6.recall(symptom.domain, raw_complaint, case_id)
+            recall = self.t6.recall(
+                symptom.domain, raw_complaint, case_id, region=symptom.region
+            )
 
         # ---- 2. PLAN ----
-        plan = self.t2.plan(symptom, recall_records=[r.__dict__ for r in recall.records] if recall.found else None)
+        plan = self.t2.plan(
+            symptom,
+            recall_records=[r.__dict__ for r in recall.records] if recall.found else None,
+            region=symptom.region,
+        )
 
         # ---- 3-4. ACT / REFLECT loop with bounded backtracking ----
         reflection: Optional[ReflectionResult] = None
@@ -234,9 +289,34 @@ class KenAgent:
 
             rounds += 1
 
+            # --- Phase 1: Pre-execution validation ---
+            # Validate the probe against the allowlist, region scope, and
+            # user intent before any physical action touches a device
+            # (Azure Foundry intervention point: tool call).
+            probe_type = check.probe_type or "adapter_status"
+            validation_error = self._validate_probe_execution(
+                probe_type, case_id
+            )
+            if validation_error is not None:
+                self.memory.increment("probes_blocked")
+                self.memory.record_fallback(case_id, FALLBACK_F03)
+                # Record a failed probe result so the loop can continue safely
+                probe_result = ProbeResult(
+                    probe_id=f"probe_{probe_type}",
+                    probe_type=probe_type,
+                    success=False,
+                    output="",
+                    error=validation_error,
+                    safe=False,
+                    source_ids=[],
+                )
+                executed_probes.add(f"probe_{probe_result.probe_type}")
+                probe_results.append(probe_result)
+                continue
+
             # ACT: execute the probe (T3)
             probe_result = self.t3.execute_probe(
-                check.probe_type or "adapter_status",
+                probe_type,
                 case_id=case_id,
             )
             executed_probes.add(f"probe_{probe_result.probe_type}")
@@ -303,8 +383,29 @@ class KenAgent:
                     break
                 rounds_used += 1
 
+                # --- Phase 1: Pre-execution validation (self-correction loop) ---
+                probe_type = check.probe_type or "adapter_status"
+                validation_error = self._validate_probe_execution(
+                    probe_type, case_id
+                )
+                if validation_error is not None:
+                    self.memory.increment("probes_blocked")
+                    self.memory.record_fallback(case_id, FALLBACK_F03)
+                    probe_result = ProbeResult(
+                        probe_id=f"probe_{probe_type}",
+                        probe_type=probe_type,
+                        success=False,
+                        output="",
+                        error=validation_error,
+                        safe=False,
+                        source_ids=[],
+                    )
+                    executed_probes.add(f"probe_{probe_result.probe_type}")
+                    probe_results.append(probe_result)
+                    continue
+
                 probe_result = self.t3.execute_probe(
-                    check.probe_type or "adapter_status", case_id=case_id
+                    probe_type, case_id=case_id
                 )
                 executed_probes.add(f"probe_{probe_result.probe_type}")
                 probe_results.append(probe_result)
@@ -313,7 +414,7 @@ class KenAgent:
                     continue
 
                 plan = self.t4.apply_evidence(plan, probe_result, case_id)
-                reflection = self.t4.reflect(plan, symptom, case_id)
+                reflection = self.t4.reflect(plan, symptom, case_id, region=symptom.region)
                 if reflection.recommended_action in ("resolve", "escalate"):
                     break
 
@@ -327,12 +428,60 @@ class KenAgent:
             recall_result=recall,
             user_answers=user_answers,
             uncertainty_flagged=uncertainty_flagged,
+            region=symptom.region,
         )
+
+        # --- Phase 1: Confidence <70% -> human-in-the-loop routing ---
+        # Even if T5 would resolve or guide, if confidence is below the
+        # human-route threshold (0.70) or uncertainty is flagged, route to
+        # a human instead of giving unverified guidance.
+        top_conf = (
+            reflection.top_hypothesis["confidence"]
+            if reflection and reflection.top_hypothesis
+            else 0.0
+        )
+        if (
+            resolution.verdict in (VERDICT_RESOLVED, VERDICT_GUIDED)
+            and self._requires_human_routing(top_conf, uncertainty_flagged)
+        ):
+            self.memory.increment("escalations_issued")
+            self.memory.record_fallback(case_id, FALLBACK_F04)
+            resolution = ResolutionResult(
+                verdict=VERDICT_ESCALATED,
+                rationale=(
+                    f"Human routing: top confidence {top_conf} is below the "
+                    f"human-route threshold {CONFIDENCE_HUMAN_ROUTE_THRESHOLD} "
+                    f"(uncertainty_flagged={uncertainty_flagged}). Ken will "
+                    f"not resolve or guide without human review."
+                ),
+                fixes_applied=[],
+                guidance_steps=[
+                    "Contact a qualified technician with the case summary.",
+                    "Do not attempt disassembly, firmware changes, or "
+                    "physical repairs yourself.",
+                ]
+                + (
+                    [
+                        "For India's 230 V grid, consult an electrician "
+                        "familiar with BIS/CEA wiring and voltage "
+                        "stabilizers.",
+                    ]
+                    if symptom.region == INDIA_REGION
+                    else []
+                ),
+                escalation_summary=(
+                    f"Case {case_id} routed to human: confidence {top_conf} "
+                    f"below {CONFIDENCE_HUMAN_ROUTE_THRESHOLD}. "
+                    f"Original verdict was {resolution.verdict}."
+                ),
+                source_ids=resolution.source_ids,
+            )
 
         # ---- T8: linguistic analysis with real guidance steps ----
         lingual = self.lingual.analyze(
             raw_complaint,
             guidance_steps=resolution.guidance_steps,
+            region=symptom.region,
             locale="en",
         )
 
@@ -364,6 +513,7 @@ class KenAgent:
                 "device_type": symptom.device_type,
                 "severity": symptom.severity,
                 "confidence": symptom.confidence,
+                "region": symptom.region,
                 "ml_domain": ml_domain,
                 "ml_confidence": ml_confidence,
                 "domain_overridden": domain_overridden,
@@ -494,3 +644,74 @@ class KenAgent:
         return round(
             -sum(p * math.log(p) for p in probs.values() if p > 0.0), 4
         )
+
+    # ------------------------------------------------------------------
+    # Phase 1: Pre-execution validation
+    # ------------------------------------------------------------------
+    def _validate_probe_execution(
+        self, probe_type: str, case_id: str
+    ) -> Optional[str]:
+        """
+        Validate a probe before it is allowed to execute (pre-execution
+        validation, Azure Foundry intervention point: tool call).
+
+        Returns an error string if the probe is blocked, or None if it
+        is safe to proceed.
+
+        Checks:
+        1. Kill switch must not be active.
+        2. Probe type must be in the SAFE_PROBES allowlist.
+        3. Region-scoped physical probes require case opt-in (least
+           privilege — read-only by default).
+        4. Human confirmation is required for destructive/physical actions.
+        """
+        from core.config import SAFE_PROBES
+
+        # Kill switch check
+        if self.memory.is_killed():
+            return (
+                f"Probe '{probe_type}' blocked: global kill switch active "
+                f"({self.memory.kill_switch_reason})"
+            )
+
+        # Allowlist check
+        if PRE_EXECUTION_VALIDATION_ENABLED and probe_type not in SAFE_PROBES:
+            return (
+                f"Probe '{probe_type}' blocked: not in safe probe allowlist"
+            )
+
+        # Least privilege: region-scoped physical probes require opt-in
+        if PHYSICAL_PROBE_REQUIRES_OPT_IN and probe_type in (
+            "voltage_230v_check",
+            "plug_type_check",
+            "mobile_band_check",
+            "dust_clean_check",
+        ):
+            if not self.memory.is_physical_probe_opt_in(case_id):
+                return (
+                    f"Probe '{probe_type}' blocked: physical probe requires "
+                    f"case opt-in (least privilege). User must opt in before "
+                    f"Ken performs any physical inspection."
+                )
+
+        # Human confirmation for destructive actions
+        if HUMAN_CONFIRMATION_REQUIRED and probe_type in DESTRUCTIVE_ACTIONS:
+            return (
+                f"Probe '{probe_type}' blocked: destructive action requires "
+                f"explicit human typed confirmation ('{HUMAN_CONFIRM_TOKEN}')"
+            )
+
+        return None
+
+    # ------------------------------------------------------------------
+    # Phase 1: Confidence <70% -> human-in-the-loop routing
+    # ------------------------------------------------------------------
+    def _requires_human_routing(
+        self, top_conf: float, uncertainty_flagged: bool,
+    ) -> bool:
+        """
+        Return True when the case must be routed to a human because
+        confidence is below CONFIDENCE_HUMAN_ROUTE_THRESHOLD (0.70).
+        This is the research requirement: confidence <70% -> human routing.
+        """
+        return top_conf < CONFIDENCE_HUMAN_ROUTE_THRESHOLD or uncertainty_flagged

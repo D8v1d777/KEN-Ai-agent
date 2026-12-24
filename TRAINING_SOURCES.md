@@ -51,6 +51,7 @@ Source ID format: `<category>-<org>-<slug>` (e.g., `ERRATA-IEEE-802-11`). Source
 | VEND-ASUS-SUPPORT | ASUS | Laptop/motherboard error codes, beep codes | Laptop/hardware diagnostics | REQUIRED |
 | VEND-ACER-SUPPORT | Acer | Laptop error codes, blink codes | Laptop diagnostics | REQUIRED |
 | VEND-MICROSOFT-SUPPORT | Microsoft | Windows error codes, BSOD codes, troubleshooting guides | Laptop/OS diagnostics | REQUIRED |
+| VEND-NINTENDO-SUPPORT | Nintendo | Switch error codes, Joy-Con repair guides, charging and power troubleshooting | Gaming console diagnostics | REQUIRED |
 | VEND-GOOGLE-SUPPORT | Google | Android error codes, Pixel/Nest troubleshooting | Phone/IoT diagnostics | REQUIRED |
 | VEND-CISCO-SUPPORT | Cisco | Router/switch error codes, LED patterns | Network diagnostics | REQUIRED |
 | VEND-NETGEAR-SUPPORT | Netgear | Router error codes, LED patterns | Wi-Fi/router diagnostics | REQUIRED |
@@ -62,6 +63,13 @@ Source ID format: `<category>-<org>-<slug>` (e.g., `ERRATA-IEEE-802-11`). Source
 | VEND-HP-PRINTER | HP | Printer error codes, blink codes | Peripheral diagnostics | REQUIRED |
 | VEND-EPSON-PRINTER | Epson | Printer error codes, blink codes | Peripheral diagnostics | REQUIRED |
 | VEND-CANON-PRINTER | Canon | Printer error codes, blink codes | Peripheral diagnostics | REQUIRED |
+| DOC-ARCH-LINUX | Arch Linux | Official wiki: sudo, file permissions, system administration | Linux diagnostics | OPTIONAL |
+| DOC-UBUNTU | Ubuntu / Canonical | Official Ubuntu server and desktop documentation | Linux diagnostics | OPTIONAL |
+| DOC-DEBIAN | Debian | Official Debian documentation and administrator's handbook | Linux diagnostics | OPTIONAL |
+| DOC-FEDORA | Fedora / Red Hat | Official Fedora system administrator documentation | Linux diagnostics | OPTIONAL |
+| DOC-GNU-GRUB | GNU | Official GRUB manual and boot-loader documentation | Linux boot diagnostics | OPTIONAL |
+| DOC-KERNEL-ORG | Linux kernel.org | Official kernel documentation and kernel parameters | Linux kernel/boot diagnostics | OPTIONAL |
+| DOC-DRACUT | dracut-ng / Fedora | Official dracut initramfs documentation | Linux initramfs diagnostics | OPTIONAL |
 
 ## 3. Repair communities & real fix histories (anonymized real-world resolutions)
 
@@ -99,6 +107,13 @@ Source ID format: `<category>-<org>-<slug>` (e.g., `ERRATA-IEEE-802-11`). Source
 | DATA-APPLE-DEV | Apple Developer | OS logs, error codes, human interface | Apple device diagnostics | REQUIRED |
 | DATA-WIRESHARK | Wireshark | Network capture references, protocol error references | Network diagnostics | REQUIRED |
 | DATA-NMAP | Nmap | Port scan, service detection references | Network diagnostics | REQUIRED |
+| DATA-ARCHWIKI | Arch Linux Wiki | wiki.archlinux.org — GRUB, systemd, drivers, Xorg/Wayland, SSH, permissions, pacman docs | Linux diagnostics | REQUIRED |
+| DATA-UBUNTU-DOCS | Ubuntu Documentation | ubuntu.com — apt, networking, SSH, server administration guides | Linux diagnostics | REQUIRED |
+| DATA-DEBIAN-DOCS | Debian Documentation | debian.org — dpkg, apt, logrotate, networking docs | Linux diagnostics | REQUIRED |
+| DATA-FEDORA-DOCS | Fedora Docs | docs.fedoraproject.org — dracut, initramfs, networking docs | Linux diagnostics | REQUIRED |
+| VEND-OPENSSH | OpenSSH | openssh.com — ssh, sshd, ssh-keygen manuals | SSH/remote access diagnostics | REQUIRED |
+| STD-SYSTEMD | freedesktop.org | systemd, journalctl, systemd-resolved documentation | Linux service & logging diagnostics | REQUIRED |
+| DATA-LINUXIZE | linuxize.com | Linux tutorials (GRUB rescue repair, dpkg lock fixes) | Linux diagnostics | OPTIONAL |
 
 ## 6. Agent & low-resource AI research (internet-sourced via AgentReach / YouTube / Reddit)
 
@@ -110,6 +125,14 @@ Source ID format: `<category>-<org>-<slug>` (e.g., `ERRATA-IEEE-802-11`). Source
 | RES-PIPER-TTS | Rhasspy / Piper | Offline TTS .onnx voices, multilingual | Ken voice output (opt-in) | REQUIRED |
 | RES-VOSK-STT | Vosk | Offline speech-to-text models | Ken voice input (opt-in) | REQUIRED |
 | RES-WHISPER-CPP | ggml-org / whisper.cpp | Offline speech-to-text (tiny/base) | Ken voice input alternative | OPTIONAL |
+| RES-YT-DUKE-COMPUTATIONAL-THINKING | Duke Center for Computational Thinking (YouTube) | YouTube transcript: "Key 5 - AI Agents Explained: Plan, Act, Observe Loop & Real Risks" — plan/act/observe loop, agent adapts based on feedback, observes outcomes before proceeding | Agent architecture & training | OPTIONAL |
+| RES-YT-GOOGLE-AI-EDGE | Google AI Edge / Cormac Brick (YouTube) | YouTube transcript: "From 46% to 90%: Fine-Tuning Tiny LLMs for On-Device Agents" — tiny LLMs <1B params, on-device inference, offline, Gemma Nano, MediaPipe/lighter TLM runtime | Ken's local model engine & low-RAM design | OPTIONAL |
+| RES-YT-SAMUAI-PYTHON | SAMUAI (YouTube) | YouTube transcript: "Building an Autonomous AI Agent from Scratch in Python Step by Step" — agent built from scratch in Python, agent paradigm, LLM vs chain vs agent | Ken's built-from-scratch principle | OPTIONAL |
+| RES-YT-TECHWITHTIM-AGENT-SCRATCH | Tech With Tim (YouTube) | YouTube video: "Build an AI Agent From Scratch in Python - Tutorial for Beginners" (youtube.com/watch?v=bTMPwUgLZf0, 1.1M views) — agent built from scratch in Python, plan/act/observe loop, agent architecture from scratch | Agent architecture & training | OPTIONAL |
+| RES-YT-TECHWITHTIM-PURE-PYTHON | Tech With Tim (YouTube) | YouTube video: "Building AI Agents in Pure Python - Beginner Course" (youtube.com/watch?v=c9AnqCeyxbI, 292K views) — AI agents in pure Python, no third-party model wrapper, local-first agent design | Ken's built-from-scratch principle, C-01 | OPTIONAL |
+| RES-YT-TECHWITHTIM-AGENTIC-HARNESS | Tech With Tim (YouTube) | YouTube video: "Build Your Own Agentic Harness in Python - Full Tutorial" (youtube.com/watch?v=H5o1P8RMiMw, 120K views) — agentic harness in Python, tool use, reflection loops | Agent architecture & training | OPTIONAL |
+| RES-YT-TECHWITHTIM-LOCAL-AGENT | Tech With Tim (YouTube) | YouTube video: "Build a Local AI Agent in 10 Minutes using Python" (youtube.com/watch?v=ByWCsa8DbF8, 221K views) — local AI agent in Python, on-device inference | Ken's low-RAM, offline design | OPTIONAL |
+| RES-ARXIV-OPENAI-GPT-3 | OpenAI / arXiv | "Language Models are Few-Shot Learners" (arXiv:2005.14165) — GPT-3 family pre-training on large web corpora; Ada (text-ada-001) is a member of the GPT-3 model family. Paper describes family-level training data and method only; OpenAI has not published an Ada-specific dataset, and none was located via AgentReach/web search. | Ken's training-from-scratch mandate (Ada lineage) | OPTIONAL |
 
 > Voice sources are for the opt-in offline voice skill only. They are never used for Ken's core reasoning brain.
 
@@ -119,6 +142,22 @@ Source ID format: `<category>-<org>-<slug>` (e.g., `ERRATA-IEEE-802-11`). Source
 |-----------|--------------|------------------|-----------|--------|
 | I18N-CLDR | Unicode CLDR | Locale data, plurals, date/time formats | Multi-language UI | REQUIRED |
 | I18N-VENDOR-MANUALS | Various vendors | Multilingual user manuals and support articles | Translated diagnostic content | REQUIRED |
+
+## 8. India regional (voltage, climate, mobile bands, regional standards)
+
+India-specific hardware realities differ from US/EU defaults: 230 V / 50 Hz
+supply (BIS / CEA), plug types C/D/M, hot-humid summers and monsoon
+humidity, dusty air, an unstable grid with voltage fluctuations and load
+shedding, and Indian 4G/5G bands (Jio / Airtel / Vi). Gadget diagnosis in
+India must account for these — e.g. a 110 V-only charger will fail on a
+230 V Indian outlet, and a phone without bands 3/40/41 shows "no network."
+Records here cite Indian regulatory/standards bodies plus repair guidance.
+
+| Source ID | Organization | What it provides | Relevance | Status |
+|-----------|--------------|------------------|-----------|--------|
+| REG-BIS | Bureau of Indian Standards | Indian electrical safety standards, 230 V / 50 Hz nominal supply, plug/socket standards | India power/voltage diagnostics | REQUIRED |
+| REG-TRAI | Telecom Regulatory Authority of India | Mobile network regulations, SIM/porting rules, licensed 4G/5G bands | India mobile/network diagnostics | REQUIRED |
+| REG-CEA | Central Electricity Authority | Electricity supply standards, grid stability, voltage fluctuation guidance | India power/inverter/UPS diagnostics | REQUIRED |
 
 ## Traceability rule
 

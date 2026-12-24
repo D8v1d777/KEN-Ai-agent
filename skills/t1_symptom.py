@@ -22,6 +22,9 @@ from core.config import (
     SKILL_T1,
     CONFIDENCE_THRESHOLD_RESOLVE,
     FALLBACK_F01,
+    REGIONAL_SIGNALS,
+    INDIA_REGION,
+    DEFAULT_REGION,
 )
 from storage.memory import KenMemory
 
@@ -34,6 +37,7 @@ class Symptom:
     device_type: Optional[str]
     severity: str
     confidence: float
+    region: Optional[str] = None
     initial_hypotheses: List[str] = field(default_factory=list)
     source_ids: List[str] = field(default_factory=list)
 
@@ -90,6 +94,23 @@ class T1SymptomInterpretation:
             "audio", "sound", "speaker", "microphone", "headphone",
             "no sound", "volume", "mute", "distortion",
         ],
+        "gaming": [
+            "console", "playstation", "xbox", "nintendo", "game console",
+            "nintendo switch", "joy-con", "controller", "joystick", "dock",
+            "safe mode", "rebuild database", "rest mode", "pulsing", "pulses",
+            "blue light", "light bar", "dualshock", "dualsense",
+        ],
+        "windows": [
+            "windows", "microsoft", "bsod", "blue screen", "bluescreen",
+            "stop code", "stop error", "dll", "registry", "safemode",
+            "safe mode", "system restore", "windows update", "bcd", "bootrec",
+            "winre", "recovery drive", "restore point", "stop:",
+        ],
+        "linux": [
+            "linux", "ubuntu", "debian", "fedora", "arch", "mint", "rhel",
+            "red hat", "grub", "grub rescue", "systemd", "kernel", "sudo",
+            "apt", "pacman", "dnf", "yum", "journalctl", "oom",
+        ],
     }
 
     # Severity keyword mappings
@@ -133,22 +154,83 @@ class T1SymptomInterpretation:
         # --- Domain detection ---
         domain_scores: Dict[str, int] = {}
         for domain, keywords in self.DOMAIN_KEYWORDS.items():
-            score = sum(1 for kw in keywords if kw in text)
+            # Multi-word phrases are stronger, more distinctive signals than
+            # single words (e.g. "blue light" vs generic "light"), so weight
+            # them higher; keeps domain discrimination honest (C-08).
+            score = sum(2 if " " in kw else 1 for kw in keywords if kw in text)
             if score > 0:
                 domain_scores[domain] = score
 
         if domain_scores:
-            domain = max(domain_scores, key=domain_scores.get)
+            # 1. Audio symptom words indicate an audio-domain fault even when a
+            # device is named (speaker buzz, no sound, distortion). A named
+            # device alone should not override an audio-specific complaint.
+            audio_signals = (
+                "speaker", "microphone", "headphone", "buzz", "hum", "static",
+                "crackle", "no sound", "distortion", "volume", "mute",
+            )
+            if "audio" in domain_scores and any(
+                sig in text for sig in audio_signals
+            ):
+                domain = "audio"
+            else:
+                # 2. A named device beats generic symptom domains: a dead phone
+                # is a phone issue, not a power issue; a router with no lights
+                # is a wifi issue, not a generic power issue.
+                device = self._detect_device_type(text, None)
+                device_domain = {
+                    "phone": "phone",
+                    "feature_phone": "phone",
+                    "budget_smartphone": "phone",
+                    "laptop": "laptop",
+                    "computer": "laptop",
+                    "macbook": "laptop",
+                    "console": "gaming",
+                    "tv": "tv",
+                    "television": "tv",
+                    "router": "wifi",
+                    "printer": "peripheral",
+                }
+                preferred = device_domain.get(device)
+                if preferred and preferred in domain_scores:
+                    domain = preferred
+                else:
+                    # 3. A named operating system beats generic symptom/device
+                    # domains: "windows won't boot" is a Windows issue, not a
+                    # laptop or power issue; "grub rescue" is Linux, not a
+                    # generic boot issue.
+                    os_domain = None
+                    if "windows" in text:
+                        os_domain = "windows"
+                    elif any(
+                        kw in text
+                        for kw in (
+                            "linux", "ubuntu", "debian", "fedora", "arch",
+                            "mint", "rhel", "red hat",
+                        )
+                    ):
+                        os_domain = "linux"
+                    if os_domain and os_domain in domain_scores:
+                        domain = os_domain
+                    else:
+                        domain = max(domain_scores, key=domain_scores.get)
             domain_confidence = min(0.95, 0.5 + (domain_scores[domain] * 0.1))
         else:
             domain = "networking"  # Safe default domain
             domain_confidence = 0.3
+
+        # --- Region detection (India regional support) ---
+        region = self._detect_region(text)
 
         # --- Device type detection ---
         device_type = self._detect_device_type(text, domain)
 
         # --- Severity detection ---
         severity = self._detect_severity(text)
+        # Improvement 6: India-aware severity triage — monsoon moisture and
+        # unstable-grid power faults are more consequential in India.
+        if region == INDIA_REGION:
+            severity = self._india_severity_bump(text, severity)
 
         # --- Overall confidence ---
         confidence = self._compute_confidence(
@@ -167,6 +249,7 @@ class T1SymptomInterpretation:
             device_type=device_type,
             severity=severity,
             confidence=confidence,
+            region=region,
             initial_hypotheses=initial_hypotheses,
             source_ids=source_ids,
         )
@@ -195,12 +278,20 @@ class T1SymptomInterpretation:
     def _detect_device_type(self, text: str, domain: str) -> Optional[str]:
         """Detect device type from text and domain."""
         device_patterns: Dict[str, List[str]] = {
-            "phone": ["iphone", "galaxy", "pixel", "android", "smartphone", "mobile"],
+            "phone": ["iphone", "galaxy", "pixel", "android", "smartphone", "mobile", "phone"],
             "laptop": ["laptop", "macbook", "notebook", "computer", "pc"],
             "tv": ["tv", "television", "smart tv"],
+            "console": ["playstation", "xbox", "nintendo switch", "joy-con", "console"],
             "router": ["router", "modem", "access point"],
             "printer": ["printer", "scanner"],
             "iot_device": ["smart bulb", "smart plug", "camera", "doorbell", "thermostat"],
+            # India-specific device types (population-scale devices per TRAINING_SOURCES.md)
+            "feature_phone": ["nokia", "feature phone", "keypad phone", "bar phone"],
+            "budget_smartphone": ["budget phone", "entry-level smartphone", "redmi", "realme"],
+            "inverter_ac": ["inverter ac", "inverter air conditioner", "split ac"],
+            "ceiling_fan": ["ceiling fan", "table fan", "exhaust fan"],
+            "water_purifier": ["water purifier", "ro purifier", "aquaguard"],
+            "ups_inverter": ["ups", "inverter", "home ups", "solar inverter"],
         }
         for device, keywords in device_patterns.items():
             if any(kw in text for kw in keywords):
@@ -214,6 +305,37 @@ class T1SymptomInterpretation:
                 if kw in text:
                     return severity
         return "medium"
+
+    def _india_severity_bump(self, text: str, severity: str) -> str:
+        """
+        Improvement 6: India-aware severity triage.
+
+        In India's hot-humid monsoon climate and on an unstable grid with
+        load shedding, moisture ingress and voltage faults are more
+        consequential than the same complaint in a temperate, stable-grid
+        region. Bump severity accordingly (never lowers severity).
+        """
+        order = ["low", "medium", "high", "critical"]
+        current = order.index(severity) if severity in order else 1
+        if any(k in text for k in ("monsoon", "moisture", "water", "wet", "flooded")):
+            current = max(current, order.index("high"))
+        if any(k in text for k in ("voltage fluctuat", "power cut", "load shedding", "unstable grid")):
+            current = max(current, order.index("medium"))
+        return order[current]
+
+    def _detect_region(self, text: str) -> Optional[str]:
+        """
+        Detect the user's region from the complaint text.
+
+        Returns a region code (e.g. ``in`` for India) when region-specific
+        keywords appear, otherwise the default region. This lets Ken apply
+        region-aware causes (230 V supply, plug types, climate, mobile
+        bands) instead of assuming US/EU defaults.
+        """
+        for region, signals in REGIONAL_SIGNALS.items():
+            if any(sig in text for sig in signals):
+                return region
+        return DEFAULT_REGION
 
     def _compute_confidence(
         self, domain_confidence: float, has_device: bool, severity: str
@@ -280,6 +402,27 @@ class T1SymptomInterpretation:
                 "Driver issue",
                 "Hardware speaker failure",
             ],
+            "gaming": [
+                "Power supply failure",
+                "HDMI port or cable issue",
+                "Controller sync/pairing failure",
+                "Overheating / ventilation blockage",
+                "Corrupted system software",
+            ],
+            "windows": [
+                "Missing or corrupted system DLL (Visual C++ / DirectX runtime)",
+                "System file corruption (SFC / DISM repairable)",
+                "Boot configuration or bootloader problem (BCD / BOOTMGR)",
+                "Windows Update stuck or failed update",
+                "BSOD stop code from a driver or hardware fault",
+            ],
+            "linux": [
+                "GRUB bootloader or boot configuration problem",
+                "Kernel panic or initramfs / root filesystem issue",
+                "Missing driver or firmware (GPU, Wi-Fi, display)",
+                "Package manager lock or broken packages (apt / dpkg / pacman)",
+                "Disk full, inode exhaustion, or OOM killer",
+            ],
         }
         return hypotheses_map.get(domain, ["Unknown cause - needs further diagnosis"])
 
@@ -297,5 +440,9 @@ class T1SymptomInterpretation:
             "power": ["VEND-APPLE-SUPPORT", "REG-CPSC"],
             "display": ["STD-DISPLAY", "STD-HDMI-ORG", "REPAIR-IFIXIT"],
             "audio": ["REPAIR-IFIXIT", "FORUM-TECHSPOT"],
+            "gaming": ["VEND-SONY-SUPPORT", "VEND-MICROSOFT-SUPPORT", "REPAIR-IFIXIT"],
+            "india": ["REG-BIS", "REG-TRAI", "REG-CEA", "REPAIR-IFIXIT"],
+            "windows": ["VEND-MICROSOFT-SUPPORT", "DATA-WINDOWS-DOCS"],
+            "linux": ["DATA-LINUX-KERNEL", "FORUM-RED-HAT", "DATA-ARCHWIKI", "DATA-UBUNTU-DOCS"],
         }
         return source_map.get(domain, ["REPAIR-IFIXIT"])

@@ -18,6 +18,10 @@ from typing import Any, Dict, List, Optional
 from core.config import (
     SKILL_T1, SKILL_T2, SKILL_T3, SKILL_T4, SKILL_T5, SKILL_T6,
     SKILL_V1, SKILL_V2, SKILL_L1,
+    SESSION_ISOLATION_ENABLED,
+    GLOBAL_KILL_SWITCH_ENABLED,
+    GLOBAL_KILL_SWITCH_TIMEOUT_MS,
+    LEAST_PRIVILEGE_READ_ONLY_DEFAULT,
     VERDICT_RESOLVED, VERDICT_GUIDED, VERDICT_ESCALATED,
 )
 
@@ -33,6 +37,24 @@ class KenMemory:
         self.counters: Dict[str, Any] = self._default_counters()
         self.case_records: List[Dict[str, Any]] = []
         self._session_id = str(uuid.uuid4())[:8]
+
+        # --- Phase 1: Session isolation & kill switch state ---
+        # Session isolation: flag that in-memory state must be wiped
+        # between cases so no case leaks into another.
+        self.session_isolation_enabled = SESSION_ISOLATION_ENABLED
+        self._session_wiped_count = 0
+
+        # Global kill switch: when True, all pending operations must stop.
+        # Kill switch can be triggered externally (e.g. unsafe probe detected).
+        self.kill_switch_enabled = GLOBAL_KILL_SWITCH_ENABLED
+        self.kill_switch_triggered = False
+        self.kill_switch_triggered_at: Optional[float] = None
+        self.kill_switch_reason: Optional[str] = None
+
+        # Least privilege: Ken operates read-only by default. Physical
+        # probes require explicit opt-in per case.
+        self.least_privilege_read_only = LEAST_PRIVILEGE_READ_ONLY_DEFAULT
+        self._physical_probe_opt_in: set[str] = set()  # case_ids that opted in
 
     # ------------------------------------------------------------------
     # Counter defaults (mirrors specs/FALLBACKS.md counter groups)
@@ -115,6 +137,71 @@ class KenMemory:
             if key in before and after[key] != before[key]:
                 deltas[key] = {"before": before[key], "after": after[key]}
         return deltas
+
+    # ------------------------------------------------------------------
+    # Phase 1: Session isolation
+    # ------------------------------------------------------------------
+    def wipe_session(self) -> None:
+        """
+        Wipe in-memory session state between cases (session isolation).
+
+        Resets counters to defaults and clears case records so no data
+        from a previous case leaks into the next. The session_id is
+        regenerated. Call this before starting a new user case when
+        SESSION_ISOLATION_ENABLED is True.
+        """
+        if not self.session_isolation_enabled:
+            return
+        self.counters = self._default_counters()
+        self.case_records = []
+        self._session_id = str(uuid.uuid4())[:8]
+        self._session_wiped_count += 1
+
+    # ------------------------------------------------------------------
+    # Phase 1: Global kill switch
+    # ------------------------------------------------------------------
+    def trigger_kill_switch(self, reason: str) -> None:
+        """
+        Activate the global kill switch. All pending operations must stop
+        within GLOBAL_KILL_SWITCH_TIMEOUT_MS.
+
+        Args:
+            reason: Human-readable reason for the kill switch activation.
+        """
+        if not self.kill_switch_enabled:
+            return
+        import time
+        self.kill_switch_triggered = True
+        self.kill_switch_triggered_at = time.monotonic()
+        self.kill_switch_reason = reason
+
+    def is_killed(self) -> bool:
+        """Return True if the global kill switch has been triggered."""
+        return self.kill_switch_triggered
+
+    def kill_switch_elapsed_ms(self) -> Optional[float]:
+        """Return milliseconds elapsed since kill switch activation, or None."""
+        if self.kill_switch_triggered_at is None:
+            return None
+        import time
+        return (time.monotonic() - self.kill_switch_triggered_at) * 1000.0
+
+    def reset_kill_switch(self) -> None:
+        """Reset the kill switch (only for testing / new session)."""
+        self.kill_switch_triggered = False
+        self.kill_switch_triggered_at = None
+        self.kill_switch_reason = None
+
+    # ------------------------------------------------------------------
+    # Phase 1: Least privilege
+    # ------------------------------------------------------------------
+    def physical_probe_opt_in(self, case_id: str) -> None:
+        """Record that a case has opted in to physical probes (least privilege)."""
+        self._physical_probe_opt_in.add(case_id)
+
+    def is_physical_probe_opt_in(self, case_id: str) -> bool:
+        """Return True if the case has opted in to physical probes."""
+        return case_id in self._physical_probe_opt_in
 
     # ------------------------------------------------------------------
     # Case record
