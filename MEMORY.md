@@ -5,7 +5,7 @@ It is the audit trail for anti-degradation (NF-09, C-07)
 and anti-cheat (NF-10, C-08) enforcement.
 
 ## Session
-- session_id: 24e93373
+- session_id: 4afe95e2
 - cases_recorded: 1
 
 ## Counters (current session values)
@@ -13,28 +13,28 @@ and anti-cheat (NF-10, C-08) enforcement.
 | Counter | Value | Definition |
 |---------|-------|------------|
 | symptoms_interpreted | 1 | T1 invocations |
-| interpretation_confidence_avg | 0.7 | Mean T1 confidence |
+| interpretation_confidence_avg | 0.9 | Mean T1 confidence |
 | interpretation_fallbacks | 0 | F-01 triggers |
 | plans_generated | 1 | T2 invocations |
-| plan_checks_avg | 3.0 | Mean checks per plan |
+| plan_checks_avg | 5.0 | Mean checks per plan |
 | plan_pivots | 0 | Plan pivots |
 | plan_abandoned | 0 | Plans abandoned |
-| probes_run | 1 | T3 probes executed |
-| probes_safe | 1 | Safe probes |
+| probes_run | 2 | T3 probes executed |
+| probes_safe | 2 | Safe probes |
 | probes_blocked | 0 | Blocked by safety |
 | probe_failures | 0 | Probe errors |
-| reflections_per_case | 2 | T4 reflections |
-| confidence_updates | 43 | Confidence updates |
+| reflections_per_case | 4 | T4 reflections |
+| confidence_updates | 96 | Confidence updates |
 | hypothesis_pivots | 1 | Hypothesis pivots |
-| reflection_stalls | 2 | F-04 triggers |
-| backtracks_triggered | 2 | Agentic backtracks triggered |
+| reflection_stalls | 0 | F-04 triggers |
+| backtracks_triggered | 0 | Agentic backtracks triggered |
 | self_corrections | 0 | Symptom re-interpretations |
 | uncertainty_flags | 0 | High-uncertainty cases flagged |
 | resolutions_applied | 0 | Safe fixes applied |
-| resolutions_guided | 0 | User guidance given |
+| resolutions_guided | 1 | User guidance given |
 | escalations_issued | 0 | F-05 escalations |
-| clarification_requests | 1 | User clarification requests |
-| multi_signal_cases | 1 | Multi-signal symptom cases |
+| clarification_requests | 0 | User clarification requests |
+| multi_signal_cases | 0 | Multi-signal symptom cases |
 | resolution_success_rate | 0.0 | Resolved / total cases |
 | recalls_performed | 1 | T6 lookups |
 | cache_hits | 0 | KB cache hits |
@@ -50,19 +50,21 @@ and anti-cheat (NF-10, C-08) enforcement.
 | string_misses | 0 | Missing strings |
 | fallback_to_en | 0 | F-08 English fallback |
 | cold_start_ms | 0 | Last cold-start time |
-| diagnostic_turn_median_ms | 0 | Median turn time |
+| diagnostic_turn_median_ms | 16 | Median turn time |
 | ram_baseline_mb | 0 | Baseline RAM |
 | ram_loaded_mb | 0 | Loaded RAM |
+| kb_records | 389 | Total KB records across domains |
+| kb_domains | 14 | Number of KB domains |
 
 ## Case records (append-only this session)
 
-# sim_level_060
-- symptom: smart watch won't sync with phone It happens sometimes but not always. I already restarted it once. iot related.
-- domain: iot
+# sim_level_100
+- symptom: wifi extender not syncing with router Recurring fault that comes back after power cycles. Multiple symptoms at once, no error message. Hard multi-signal wifi issue.
+- domain: wifi
 - severity: medium
-- verdict: clarification_needed
+- verdict: guided
 - fallbacks: ['F-04']
 - skills_used: ['T6', 'T3', 'T4', 'T5']
 - sources_cited: []
 - traceability_rate: 1.0
-- turn_duration_ms: 0
+- turn_duration_ms: 16
