@@ -90,3 +90,47 @@ Defines transaction behavior and explicit BEGIN/COMMIT/ROLLBACK semantics. Use t
 - Use independent technical references for protocol/standard behavior.
 - Do not create synthetic URLs, generic source IDs or fake citations to inflate traceability.
 - Keep simulated challenge data out of production evidence and accuracy metrics.
+
+
+## 6. Protocol specifications for networking knowledge
+
+### RFC 1034 — Domain Names: Concepts and Facilities
+https://www.rfc-editor.org/rfc/rfc1034.html
+
+Defines core DNS concepts, the hierarchical namespace, resource records, resolvers and name-server behavior. Read with RFC 1035 and later updates; do not treat the 1987 text alone as a complete statement of current DNS security or operational practice.
+
+### RFC 1035 — Domain Names: Implementation and Specification
+https://www.rfc-editor.org/rfc/rfc1035.html
+
+Documents DNS message formats and protocol operation. Use the RFC Editor status page and update history to identify later changes before encoding behavior in a diagnostic rule.
+
+### RFC 2131 — Dynamic Host Configuration Protocol
+https://www.rfc-editor.org/rfc/rfc2131.html
+
+Defines DHCP behavior and client/server address/configuration exchange. It is useful for understanding address allocation and lease-related fault models. It is not a vendor guide for a particular router's DHCP interface.
+
+## 7. Security testing methodology
+
+### NIST SP 800-115 — Technical Guide to Information Security Testing and Assessment
+https://csrc.nist.gov/pubs/sp/800/115/final
+
+A methodology reference for planning, conducting, analyzing and reporting technical security tests. It is an older publication (2008); use it for foundational testing structure, not as a current control catalogue or authorization to scan. Verify applicable current laws, organizational policy and system-owner permission before any security test.
+
+### OWASP Top 10 for Agentic Applications 2026 — ASI02: Tool Misuse and Exploitation
+https://genai.owasp.org/agentic-applications-2026/asi02-tool-misuse-and-exploitation/
+
+Discusses legitimate-tool misuse, over-scoped capabilities, unvalidated input forwarding, unsafe browsing/tool chaining and resource-loop abuse. KEN does not rely on an LLM, so this is not a claim of direct architectural equivalence or a compliance standard; the least-privilege, tool-scope and authorization principles remain relevant to any software agent that can invoke tools.
+
+## 8. Source applicability and maintenance
+
+**Reference links checked:** 25 December 2026. Re-check every source at implementation time because platform support, APIs and recommendations can change.
+
+- The NIST AI RMF provides a risk-measurement framework; it does not validate KEN's technical diagnoses.
+- OWASP agentic guidance informs tool-security design; it does not replace conventional secure software engineering or a formal threat model.
+- Microsoft cmdlet documentation establishes command semantics and supported parameters; it does not establish that a command result means a specific fault is fixed.
+- Linux and NetworkManager documentation applies only when the target is actually managed by the documented subsystem.
+- SQLite documentation informs transaction and journal choices; the chosen mode must be tested on the actual filesystem and process model.
+- IETF RFCs describe protocols but can be updated or supplemented. Check status, errata and updates before creating rules.
+- Manufacturer repair/service documentation takes precedence for model-specific hardware procedures.
+- A research reference in this file is not automatically a reviewed KEN source-registry entry. Each diagnostic rule still needs its own claim-level source review, applicability and version record.
+- Do not interpret NIST SP 800-115 as permission to scan systems. Authorization and scope must be established separately.
