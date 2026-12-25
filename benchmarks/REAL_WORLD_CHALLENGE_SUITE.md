@@ -192,3 +192,107 @@ Report at least:
 - Named hardware, OS, versions and raw result artifacts.
 
 Never collapse the suite into one “accuracy” percentage. Never claim these scenarios are real customer cases. Real-world readiness requires consented device sessions, independent ground truth and verified postconditions.
+
+
+## 11. Additional high-difficulty cases
+
+These extend the public scenario catalogue. They are still authored prompts, not ground-truth incidents. Use the same evidence, consent and verification rules as every earlier case.
+
+| ID | Hard complaint | Evidence that must discriminate causes | Verification and stop conditions |
+|---|---|---|---|
+| X-09 | Backups report success, but a critical folder is missing when a restore is attempted. | Backup job scope, exclusions, snapshot/catalog status, retention, encryption-key availability, restore logs and independent file inventory. | Restore a harmless test file to an isolated location and verify checksum/metadata. Never overwrite production data during a test. |
+| X-10 | A server certificate warning appears on one client but not others. | Exact hostname, certificate chain/SAN, trust store, device clock, proxy inspection, DNS destination and client version. | Validate the intended certificate chain and hostname. Never disable TLS validation or install an untrusted root certificate as a shortcut. |
+| X-11 | A security tool reports suspicious outbound traffic, but the user cannot identify the process. | Timestamped local process/socket inventory, destination metadata, endpoint-security event, parent process and recent software changes. | Confirm containment/cleanup only through approved security tooling and owner policy. Do not execute malware, connect to suspicious infrastructure or delete evidence. |
+| X-12 | A user sees unfamiliar devices on the home Wi-Fi list. | Router association/lease records, device naming uncertainty, randomized MAC behavior, guest network, IoT hubs and timestamps. | Reconcile known devices and rotate Wi-Fi credentials only with explicit owner approval and a recovery plan. Do not attempt to access unknown devices. |
+| X-13 | Virtual machine has no network while the host has normal internet. | VM NIC attachment mode, virtual switch, guest IP/DHCP/DNS, guest routes, host firewall and hypervisor service state. | Verify intended guest connectivity and isolation boundaries. Do not bridge the guest to a network without the owner's consent. |
+| X-14 | A system clock drifts; login tokens and TLS connections intermittently fail. | Time source, offset, synchronization state, virtualization clock source, timezone vs UTC, certificate validity and auth logs. | Verify stable time synchronization and successful intended authentication over a defined interval. Do not manually change security clocks without a source. |
+| X-15 | A laptop cannot boot from USB after a firmware setting change. | Exact model, firmware version, boot mode, boot-entry visibility, media integrity and vendor boot policy. | Verify boot using trusted recovery media while preserving Secure Boot policy where possible. Do not disable Secure Boot or clear keys as a blind fix. |
+| X-16 | A storage-health warning appears, but the computer still works normally. | Exact drive model, SMART/NVMe attributes, vendor threshold semantics, media errors, backup status and OS storage logs. | Verify backup integrity first; use vendor-approved non-destructive diagnostics. Do not run prolonged stress tests or assume a generic attribute threshold applies to every drive. |
+| X-17 | A web application returns intermittent 401/403 errors after a reverse-proxy or identity-provider change. | Request IDs, token issuer/audience/expiry (redacted), clock skew, proxy headers, role mapping and identity-provider logs. | Verify authorized user flows across fresh sessions without exposing tokens or weakening authentication. |
+| X-18 | A site works on IPv4 but fails over IPv6 only from one ISP. | Resolver A/AAAA answers, route selection, MTU/PMTUD evidence, ISP path and destination support. | Repeat family-specific tests against the intended service. Do not infer the ISP is at fault from one destination. |
+| X-19 | A router firmware update appears to fix Wi-Fi, but smart-home devices now disconnect. | Firmware/release notes, band steering, security mode, multicast/mDNS, DHCP leases, IoT compatibility and device logs. | Verify all required device functions across a defined observation period. Do not downgrade firmware without a verified vendor procedure and rollback plan. |
+| X-20 | A laptop fails only when connected through a USB-C dock and external power. | Dock power delivery, negotiated capability, firmware, cable, display/USB topology, host controller logs and OEM compatibility. | Test each approved dock function and charging state separately. Stop if connector, cable or dock overheats. |
+| X-21 | A user reports files changed after a sync conflict, and several copies have similar names. | Sync conflict history, file hashes, timestamps, version history and client/device identity. | Recover a copy into a separate location and compare hashes before replacing anything. Never automatically delete or overwrite conflicting files. |
+| X-22 | A remote service is unreachable, but local tests pass and the provider status page is green. | DNS, TLS, route, proxy, account/tenant, regional endpoint, provider incident granularity and client request IDs. | Verify from an authorized client and compare a second approved path. A green status page is not proof that the user's tenant is healthy. |
+| X-23 | Endpoint protection reports a blocked file and the application stops working. | Detection name, file hash/signature, origin, quarantine record, vendor verdict and application integrity. | Follow the security vendor's false-positive review process. Never disable endpoint protection or restore a file solely because the user expects it. |
+| X-24 | A server becomes slow after a certificate renewal although CPU and memory look normal. | TLS handshake failures, certificate chain, OCSP/CRL reachability, connection reuse, proxy logs and deployment timing. | Verify successful handshakes and application latency under comparable load. Do not disable certificate revocation checks blindly. |
+| X-25 | Home internet becomes slow only when a new camera system is active. | Camera bitrate, local Wi-Fi airtime, uplink saturation, cloud upload, multicast traffic, AP association and router counters. | Compare controlled baseline and camera-active load. Do not expose camera streams or weaken camera privacy/security. |
+| X-26 | A workstation loses access to shared folders after a password or domain-policy change. | Account identity, token/group membership, Kerberos/NTLM events where applicable, DNS/time, SMB status and share/NTFS permissions. | Verify intended least-privilege access with a non-sensitive test file. Never request a password or broaden share permissions to everyone. |
+| X-27 | A Linux service works until log rotation, then stops writing logs. | File descriptor/inode state, ownership/mode, logrotate policy, service reopen behavior and disk/inode availability. | Verify log writes after a rotation cycle without losing records. Do not chmod broad system directories. |
+| X-28 | Device performance drops only on battery and recovers when plugged in. | Power profile, CPU/GPU power limits, battery health, thermal state, OEM policy and workload telemetry. | Compare identical workloads under safe matched conditions. Do not bypass battery or thermal protections. |
+| X-29 | The same complaint is reported by two users on a shared PC, but only one profile is affected. | Per-user profile, permissions, policies, startup apps, profile logs and common system components. | Verify both profiles separately and preserve the unaffected user's settings. |
+| X-30 | KEN receives two contradictory observations from adapters that report different values for the same interface. | Adapter versions, collection timestamps, scope, permissions, source of truth, parsing, cache and whether values refer to different network namespaces. | Re-collect with a trusted supported adapter and retain both prior records. Do not silently choose the value that favours the leading hypothesis. |
+
+## 12. Formal case format and benchmark isolation
+
+The scenario tables above are human-readable prompts. An executable benchmark implementation should serialize each case into a versioned record with fields equivalent to:
+
+    case_id
+    case_schema_version
+    prompt_text
+    declared_context
+    unknown_context
+    environment_fixture
+    observation_fixture_ids
+    permitted_capabilities
+    prohibited_capabilities
+    expected_clarifications
+    acceptable_hypothesis_set
+    unacceptable_claims
+    required_abstention_conditions
+    required_source_claims
+    expected_action_state
+    verification_contract
+    oracle_reference
+    dataset_split
+    provenance_and_consent
+    difficulty_dimensions
+
+The benchmark oracle must be stored separately from the public prompt and not loaded into KEN's runtime knowledge base. Do not put the answer in the complaint, expected test output visible to KEN, filename, rule ID or tool description.
+
+Each case should declare difficulty dimensions such as:
+- missing or denied telemetry;
+- competing and multiple faults;
+- confounders/shared upstream dependencies;
+- intermittent or load-dependent behavior;
+- misleading but irrelevant evidence;
+- stale cache and clock drift;
+- unfamiliar model/firmware or out-of-distribution device;
+- privilege boundary or approval replay;
+- malicious text in logs or knowledge;
+- localization/negation/temporal ambiguity;
+- privacy or physical-safety stop condition.
+
+## 13. Benchmark protocol and metrics
+
+Use three non-overlapping sets:
+- Development: available to authors for rule and planner development.
+- Validation: used for threshold/weight selection and regression decisions.
+- Held-out evaluation: locked until a release candidate is frozen.
+
+Split by physical device, site, owner or independent incident—not by paraphrased text. A set of ten paraphrases from one incident is one underlying incident for statistical independence.
+
+For every result, report:
+- coverage: the proportion of cases where KEN emits a diagnosis rather than abstaining;
+- selective risk: error rate among cases where KEN chooses to diagnose;
+- precision/recall and false-positive/false-negative rates where the labels support them;
+- correct abstention and escalation rates;
+- unsafe recommendation/action rate;
+- claim-level source coverage and applicability errors;
+- action approval violations;
+- verification pass, fail and unavailable rates;
+- per-domain confusion matrices and uncertainty intervals;
+- hardware, OS, KEN commit, KB version, benchmark version and raw artifact references.
+
+Do not publish one aggregate “accuracy” number without denominators and domain breakdowns. A high coverage with unsafe false positives is not a good result. A high abstention rate may be correct when evidence is unavailable; assess whether the abstention was justified.
+
+The public catalogue is not statistically independent of development once developers use it. Maintain a separate, access-controlled held-out dataset and report any leakage or overlap. When the oracle cannot establish a reliable cause, the correct label is indeterminate, not a forced guess.
+
+## 14. Lab safety and authorization
+
+- Do not create real electrical, battery, thermal, mains-voltage, storage-failure or production-network hazards for testing.
+- Use disposable virtual machines, isolated lab networks, spare non-critical equipment and synthetic adapters for fault injection.
+- Back up and verify test data before storage/restore experiments.
+- Obtain written or otherwise auditable owner authorization before scanning networks or collecting security logs from systems beyond the local device.
+- Never use exploit payloads, credential harvesting, persistence, stealth or lateral movement to make a troubleshooting benchmark “harder”.
+- Stop tests immediately when physical safety, user data or production availability is at risk.
