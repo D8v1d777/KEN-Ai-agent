@@ -37,3 +37,23 @@ Every completion report must list:
 - Remaining limitations and unresolved risks.
 
 AGENTS.md is authoritative if any instruction here conflicts with it. Never claim production readiness based only on static analysis, mocked tests or synthetic simulations.
+
+
+## Scope and repository discipline
+
+Before using Git, file tools or repository tools, identify the user-authorized branch and file scope. Read and write only within that scope. Never inspect another branch, README, implementation module, generated artifact or adjacent file unless the task explicitly authorizes it. Do not create extra files to solve a task that is restricted to a fixed file set.
+
+For KEN, use AGENTS.md as the top-level contract. The architecture and benchmark documents are specifications, not proof of implemented functionality. If a task's acceptance criteria cannot be met inside the permitted scope, report the blocker rather than expanding scope.
+
+## Diagnostic engineering rules
+
+- Keep the case, diagnosis, action and verification state machines separate.
+- Treat user statements, machine observations, knowledge-source claims, inferences and simulated fixtures as different data classes.
+- Do not convert a command's exit code or non-empty text into a healthy/failed device conclusion without an interpretation rule.
+- A user approval must bind to one exact, canonicalized action, target and parameter set; it must expire and be single-use.
+- The execution layer must re-check authorization and policy immediately before mutation.
+- Preserve multi-fault, unknown, inconclusive and out-of-distribution cases.
+- Keep sensitive diagnostic data local and minimized by default.
+- Do not use the public challenge catalogue as the sole gold-standard test set.
+
+Completion reports must state the exact branch and files touched, actual commands/tests run, test environment, failures/skips, measured vs unmeasured claims, and unresolved risks. Never say a test passed unless its result was actually observed.
