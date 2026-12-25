@@ -284,3 +284,76 @@ In addition to the tests already listed, include:
 - Process crash between approval consumption, action dispatch and result persistence.
 - Read-only replay proving no adapter or action can run.
 - Malicious text in KB/source/logs attempting to alter policy or issue commands.
+
+
+## 17. Typed event and case schema requirements
+
+Implement schemas with explicit types and versioning. The following field meanings are mandatory even if the storage representation differs:
+
+- Identifiers: opaque UUID/ULID or equivalent, not user-controlled filenames.
+- Timestamps: UTC wall-clock time plus monotonic sequence/elapsed metadata.
+- Enumerations: validate against a closed set; reject unknown states rather than silently coerce them.
+- Measurements: numeric value, unit, scale, valid range, method and quality; never store a bare number without a unit where units apply.
+- Device scope: device/OS/model/revision and exact target; unknown fields remain null/unknown.
+- Provenance: origin, adapter/parser version, source or artifact reference and collection context.
+- Schema version: every persisted event and import includes a version; migrations are explicit and reversible where possible.
+
+Do not deserialize untrusted Python objects, execute document macros, resolve arbitrary links embedded in logs, or trust file extensions. Parse imports as data in a restricted process with file-size, nesting, time and memory limits.
+
+## 18. Observation collection and freshness policy
+
+An observation may be technically valid but not useful to the current diagnosis. Evaluate:
+- identity match: does this result belong to the target device/case?
+- scope match: does it cover the failing app/interface/network path?
+- time relevance: is it recent enough for the current claim?
+- measurement validity: is the value within the parser's expected domain?
+- method limitations: does this probe support the conclusion being drawn?
+- independence: is it derived from another observation already counted?
+
+When DNS is checked through a resolver cache, for example, do not describe it as an authoritative answer unless the test actually queried the authoritative server. When ICMP fails, do not infer the host is offline; ICMP may be filtered. When an application-level check succeeds, do not infer every application protocol works.
+
+A negative result means only that the specific test did not observe the tested condition within its scope and time window. It does not prove the condition is impossible.
+
+## 19. Action safety invariants
+
+The policy engine must be separate from the planner and executor. The planner may recommend a capability; it cannot grant permission.
+
+For every action:
+1. Resolve the requested action to a registered capability and schema.
+2. Validate target ownership/authorization and scope.
+3. Validate current state and preconditions.
+4. Generate a human-readable preview and canonical action digest.
+5. Obtain a one-time approval tied to that digest and an expiry.
+6. Revalidate all conditions immediately before dispatch.
+7. Record execution start/result and reconcile uncertain outcomes after crashes.
+8. Run the declared verifier.
+9. Record the final outcome without upgrading user confirmation to machine verification.
+
+If the process crashes after dispatch but before recording the result, mark execution state as uncertain and reconcile from the device/audit trail. Never blindly retry a potentially non-idempotent action.
+
+## 20. Reporting and alert severity
+
+Separate:
+- diagnostic confidence/support;
+- severity of potential impact;
+- urgency/time sensitivity;
+- safety risk;
+- certainty that the observed condition exists.
+
+A low-confidence hypothesis may still have high safety urgency (for example, a suspected swollen battery). Conversely, a high-confidence cosmetic issue may have low urgency. Do not collapse these into one score or use confidence to decide whether a hazard warning is shown.
+
+A report should distinguish a current verified hazard from a user-reported hazard and should give a conservative stop instruction when the potential consequence is serious.
+
+## 21. Measurement and statistical reporting
+
+For held-out evaluation, report sample counts and uncertainty. Use exact binomial intervals or a clearly specified alternative for proportion metrics when sample sizes are modest. Avoid precision that the sample cannot support.
+
+For probability calibration:
+- Brier score and log loss require probability forecasts with known outcomes.
+- Reliability diagrams must show bin counts and the binning policy.
+- Expected calibration error is sensitive to bin choice and sample size; never present it alone.
+- Report calibration by domain and, where feasible, device family and fault class.
+- Compare against simple baselines such as always-abstain, majority class and a transparent rule baseline.
+- Use paired comparisons when evaluating two KEN versions on the same independent cases.
+
+Do not use benchmark scores as a substitute for safety review or field monitoring.
