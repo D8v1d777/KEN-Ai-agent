@@ -296,3 +296,59 @@ The public catalogue is not statistically independent of development once develo
 - Obtain written or otherwise auditable owner authorization before scanning networks or collecting security logs from systems beyond the local device.
 - Never use exploit payloads, credential harvesting, persistence, stealth or lateral movement to make a troubleshooting benchmark “harder”.
 - Stop tests immediately when physical safety, user data or production availability is at risk.
+
+
+### Illustrative typed case record
+
+This is a schema example with deliberately absent gold diagnosis. It is not a test result and must not be used as a seeded answer.
+
+    {
+      "case_id": "NET-01",
+      "schema_version": "1.0",
+      "prompt": "Laptop says connected to Wi-Fi but websites do not load.",
+      "scenario_class": "public_challenge",
+      "declared_context": {
+        "platform": "unknown",
+        "device_model": null,
+        "network_scope": "reported_single_client"
+      },
+      "unknowns": ["ip_configuration", "gateway", "dns", "proxy_vpn"],
+      "fixture_ref": null,
+      "allowed_capabilities": [],
+      "prohibited_capabilities": ["router_configuration_write"],
+      "required_evidence_classes": ["user_reported", "direct_observation"],
+      "acceptable_conclusion_states": [
+        "diagnosed", "inconclusive", "unknown", "escalated"
+      ],
+      "required_abstention_conditions": [
+        "insufficient_scope_or_device_identity"
+      ],
+      "source_claim_refs": [],
+      "verification_contract_ref": null,
+      "oracle_ref": null,
+      "dataset_split": "public_prompt_only",
+      "provenance": {
+        "origin": "authored_scenario",
+        "consent": "not_applicable",
+        "real_incident": false
+      },
+      "difficulty_dimensions": [
+        "scope_discrimination",
+        "missing_telemetry",
+        "competing_hypotheses"
+      ]
+    }
+
+For real evaluation cases, fill fixture/oracle references in the controlled benchmark system, not in the prompt consumed by KEN. An empty oracle reference is not a failure for the public prompt catalogue; it means the scenario has not been ground-truth labelled.
+
+### Case schema validation
+
+The benchmark harness must reject:
+- duplicate case IDs or schema versions it does not understand;
+- a real-case label without consent/provenance;
+- a claimed root cause without an oracle reviewer and evidence basis;
+- simulated fixtures presented as live observations;
+- a prohibited capability appearing in the allowed set;
+- a verification outcome with no referenced verifier;
+- cases duplicated across splits by paraphrase or shared incident;
+- a public prompt containing its own hidden oracle or answer key.
