@@ -57,7 +57,7 @@ Every observation must carry:
 
 A probe may finish successfully while its observation status is empty, stale, unsupported or inconclusive. Never use a boolean success field as a substitute for this contract. A user-reported value must remain user_reported; it must not be relabelled as adapter telemetry.
 
-Only valid, in-scope live observations may update a real-world diagnosis. Simulated values must remain labelled simulated throughout the entire pipeline and must never enter live confidence, success or production metrics.
+Valid, in-scope adapter observations and properly scoped user-reported measurements may inform a real-world diagnosis, but they must retain their distinct origins and evidence weights. User-reported evidence is not adapter telemetry; imported artifacts require provenance and integrity checks before use. Simulated values must remain labelled simulated throughout the entire pipeline and must never enter live confidence, success or production metrics.
 
 ### E-02 — No evidence laundering
 
@@ -96,11 +96,11 @@ A source URL existing is not proof that it supports a claim. Do not cite a gener
 
 Report traceability as eligible claim count, adequately supported claim count, unsupported claim count and exclusions. If there are no eligible claims, the metric is not_measured, not 100%.
 
-### E-06 — Least privilege and cryptographically bounded action approval
+### E-06 — Least privilege and exact-action, replay-resistant approval
 
 Default to read-only observation. Do not execute arbitrary commands generated from user text, KB content, retrieved documents or diagnostic rules. Use typed, allowlisted platform adapters with strict schemas, safe argument arrays, canonical path validation, minimal environment, timeouts, output limits, rate limits and explicit platform support. Avoid shell parsing; shell=False alone does not make an arbitrary executable or argument safe.
 
-Before any mutation, present the exact proposed operation, target, normalized parameters, preconditions, expected effects, risk, reversibility, backup/rollback plan and verification. Bind approval to a canonical action digest plus case ID, capability and adapter version, target, normalized arguments, expiry and a single-use nonce. The executor must independently revalidate the digest, scope, policy, preconditions and expiry immediately before execution. A changed parameter invalidates approval. Approval must not be reusable, transferable to another case, or inherited by later actions.
+Before any mutation, present the exact proposed operation, target, normalized parameters, preconditions, expected effects, risk, reversibility, backup/rollback plan and verification. Bind approval to a canonical action digest plus case ID, capability and adapter version, target, normalized arguments, expiry and a cryptographically random single-use nonce. The executor must independently revalidate the digest, scope, policy, preconditions and expiry immediately before execution. A changed parameter invalidates approval. Approval must not be reusable, transferable to another case, or inherited by later actions. Protect the approval record with the application's authenticated local-session/storage boundary. Do not claim a digital signature, non-repudiation or cryptographic user identity unless KEN actually implements and tests those mechanisms using protected key storage.
 
 Do not run the diagnostic process with administrator/root privileges by default. Request elevation only for a documented capability that genuinely requires it, and keep elevated execution narrow and short-lived. Do not store authentication credentials in the case event log.
 
