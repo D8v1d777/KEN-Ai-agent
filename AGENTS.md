@@ -44,15 +44,18 @@ If the code and documentation disagree, report the discrepancy and treat the imp
 A successful function call is not automatically a successful observation. A placeholder, instruction to the user, empty output, cached value, permission error, unsupported-platform result, test fixture or fabricated response must never be presented as a live measurement.
 
 Every observation must carry:
-- A unique observation ID and case ID.
-- Adapter and capability identifier plus version.
-- UTC collection timestamp and target identity/scope.
-- Platform/device context when known.
-- Exact parameters, with secrets redacted.
-- Collection status: observed, unavailable, denied, timed_out, unsupported, parse_error, stale, or simulated.
-- Raw result or a content hash plus a protected artifact reference.
-- Parsed value, unit and parser status when applicable.
-- Source IDs and known limitations.
+- A unique observation ID, case ID and event sequence.
+- Adapter, capability and parser identifiers plus versions.
+- UTC wall-clock timestamp and monotonic elapsed-time/order metadata.
+- Target identity and exact scope; platform, version and device context when known.
+- Normalized parameters, with secrets and unnecessary identifiers redacted.
+- Invocation status separately from observation status.
+- Observation status: observed, user_reported, user_action_required, unavailable, denied, permission_required, timed_out, unsupported, not_applicable, empty, stale, parse_error, corrupted, cancelled or simulated.
+- Typed normalized value, unit, validity range and parser status where applicable.
+- Raw artifact reference or content hash only when retention is justified and authorized.
+- Provenance, freshness, quality grade, limitations and related source/rule IDs.
+
+A probe may finish successfully while its observation status is empty, stale, unsupported or inconclusive. Never use a boolean success field as a substitute for this contract. A user-reported value must remain user_reported; it must not be relabelled as adapter telemetry.
 
 Only valid, in-scope live observations may update a real-world diagnosis. Simulated values must remain labelled simulated throughout the entire pipeline and must never enter live confidence, success or production metrics.
 
@@ -70,39 +73,38 @@ A hypothesis update must cite the relevant observation IDs and a documented rela
 
 Keep missing, stale, contradictory, irrelevant and low-quality evidence visible. Calibrate probability estimates on held-out labelled cases before using probabilistic language. If the system cannot justify a probability, it must say “support level” or “heuristic score”, not “probability”.
 
-### E-04 — Diagnosis, recommendation, execution and verification are different
+### E-04 — Use separate case, diagnosis, action and outcome state machines
 
-Required lifecycle states:
+Do not represent the whole troubleshooting lifecycle with one overloaded status field. At minimum keep these dimensions distinct:
 
-1. suspected — candidate hypotheses exist.
-2. supported — evidence supports a hypothesis but does not meet the diagnostic acceptance rule.
-3. diagnosed — the domain-specific evidence rule is satisfied.
-4. recommended — a sourced procedure has been proposed; no action has run.
-5. awaiting_approval — an exact action preview is waiting for user approval.
-6. approved — the exact action, target and normalized parameters were approved.
-7. executed — the action was actually invoked and its outcome recorded.
-8. verified — a post-action test demonstrates the target condition is corrected.
-9. user_confirmed — the user reports improvement; no machine verification is implied.
-10. improved_unverified — some signal improved but the original symptom was not fully retested.
-11. unresolved / not_verified / blocked / escalated — the outcome is not proven or action cannot safely continue.
+- **Case state:** open, waiting_for_user, paused, completed, archived.
+- **Diagnostic state:** unassessed, suspected, supported, diagnosed, inconclusive, unknown, escalated.
+- **Action state:** not_proposed, recommended, awaiting_approval, approved, rejected, expired, executing, executed, failed, rollback_started, rolled_back, blocked.
+- **Verification outcome:** not_attempted, pending, verified, user_confirmed, improved_unverified, failed, not_verifiable, escalated.
 
-A recommended action is never “applied”. A successful command is not proof of recovery. A user confirmation must not be labelled machine-verified.
+A transition must be explicit, validated and recorded as an event. A diagnosis can be recorded without a repair recommendation; a recommendation can exist without execution; and an action may execute but fail verification.
 
-### E-05 — Provenance is per claim
+A recommended action is never “applied”. A successful command is not proof of recovery. User confirmation is a distinct outcome and must never be labelled machine-verified. Never move an action directly from recommended/approved to verified.
 
-Every technical fact, diagnostic rule, known issue, command, threshold and repair procedure must map to reviewed source records that support that specific claim.
+### E-05 — Keep observation provenance and knowledge provenance separate
 
-A source record needs a stable ID, publisher, exact URL, title, revision/date where known, retrieval date, applicable device/model/OS/firmware scope, supported claims, review status and reviewer. Never invent source IDs or claim a document was inspected when it was not.
+A live observation is supported by its collection event, adapter, target scope, timestamp, parser and raw/normalized artifact—not by an external documentation citation. A technical interpretation, threshold, causal rule or repair procedure needs a reviewed source claim or independently validated rule.
 
-A single unrelated citation does not make an entire answer traceable. If a fact is unsupported, label it unknown or omit it. Do not fabricate a source to satisfy a metric.
+Every knowledge claim must map to source records that support that specific claim and applicable device/model/OS/firmware range. A source record needs a stable ID, publisher, exact URL, title, revision/date where known, retrieval date, inspected section/page, supported claim, applicability, review state and reviewer.
 
-### E-06 — Least privilege and exact-action approval
+A source URL existing is not proof that it supports a claim. Do not cite a general protocol reference as a model-specific repair instruction. Preserve source conflicts and superseded versions. If provenance is missing, mark the knowledge claim unverified; do not invent an identifier or inflate a metric.
 
-Default to read-only observation. Do not execute arbitrary commands generated from user text, KB content, model/rule output or web pages. Use typed, allowlisted platform adapters with strict input schemas, argument arrays rather than shell-string concatenation, timeouts, output limits, rate limits and explicit platform support.
+Report traceability as eligible claim count, adequately supported claim count, unsupported claim count and exclusions. If there are no eligible claims, the metric is not_measured, not 100%.
 
-Before any mutation, show the exact proposed change, target, normalized parameters, preconditions, expected effects, risks, reversibility, backup/rollback plan and verification. Require explicit approval for that exact action. Approval for one command does not approve another.
+### E-06 — Least privilege and cryptographically bounded action approval
 
-Never autonomously format, repartition, flash, factory-reset, write firmware, delete user data, change credentials, disable security protections or modify production network configuration. Suspected electrical danger, smoke, burning smell, battery swelling, leakage, liquid ingress or other physical risk requires stopping remote intervention and escalating to qualified assistance.
+Default to read-only observation. Do not execute arbitrary commands generated from user text, KB content, retrieved documents or diagnostic rules. Use typed, allowlisted platform adapters with strict schemas, safe argument arrays, canonical path validation, minimal environment, timeouts, output limits, rate limits and explicit platform support. Avoid shell parsing; shell=False alone does not make an arbitrary executable or argument safe.
+
+Before any mutation, present the exact proposed operation, target, normalized parameters, preconditions, expected effects, risk, reversibility, backup/rollback plan and verification. Bind approval to a canonical action digest plus case ID, capability and adapter version, target, normalized arguments, expiry and a single-use nonce. The executor must independently revalidate the digest, scope, policy, preconditions and expiry immediately before execution. A changed parameter invalidates approval. Approval must not be reusable, transferable to another case, or inherited by later actions.
+
+Do not run the diagnostic process with administrator/root privileges by default. Request elevation only for a documented capability that genuinely requires it, and keep elevated execution narrow and short-lived. Do not store authentication credentials in the case event log.
+
+Never autonomously format, repartition, flash, factory-reset, write firmware, delete user data, change credentials, weaken security protections or modify production network configuration. Stop remote intervention and escalate for smoke, burning smell, swelling/leaking batteries, liquid ingress, exposed mains voltage, electric shock, unusual heat or other physical danger. Never instruct an unqualified user to probe live electrical equipment.
 
 ### E-07 — Bound every loop and operation
 
@@ -110,7 +112,9 @@ Set explicit maximum diagnostic turns, probe counts, timeouts, retries, output s
 
 ### E-08 — Durable, isolated and privacy-aware state
 
-Use a transactional structured store for cases, observations, sources, approvals, action events and verification. Session reset must not erase durable history or global safety state. Each case must be isolated. Do not persist passwords, tokens, private keys, personal files, packet payloads or unrelated user data. Define retention, export, backup and deletion controls.
+Use a transactional structured store for cases, observations, sources, approvals, action events and verification. Session reset must not erase durable history or global safety state. Each case must be isolated by user and case ID. Do not persist passwords, tokens, private keys, recovery keys, full packet payloads, personal files or unrelated user data. Redact usernames, IP/MAC addresses, SSIDs, serial numbers, paths and account identifiers when they are not required for diagnosis. Prefer local processing and local retention; no diagnostic artifact may be uploaded or sent to a third party without explicit disclosure and consent.
+
+Define data minimization, retention, export, backup, deletion, encryption-at-rest expectations and access controls. Avoid keeping raw logs when a redacted structured extraction is sufficient. A content hash does not make a sensitive artifact safe to retain.
 
 ### E-09 — Platform-specific support only
 
@@ -171,3 +175,30 @@ Reject changes that:
 A capability is complete only when implementation, source provenance, tests, failure behavior, safety controls, declared platform support, measurements, user-visible limitations and documentation agree.
 
 When evidence is insufficient, KEN must state what it knows, what it does not know, which observation would distinguish competing hypotheses, and when a technician is required. Honest uncertainty is a valid outcome. Fabricated certainty is a release-blocking defect.
+
+
+## 8. Threat model and additional security controls
+
+Treat user text, terminal output, filenames, logs, imported archives, web pages, source documents, historical cases and knowledge records as untrusted data. A deterministic agent can still be compromised by command injection, path traversal, parser abuse, unsafe deserialization, poisoned knowledge, privilege inheritance or over-scoped tools.
+
+Required threat controls:
+
+- **Command and argument injection:** fixed capability registry; typed input; safe argument arrays; no user-supplied command strings; test shell metacharacters, leading-dash arguments, Unicode confusables and malformed encodings.
+- **Target expansion:** network probes default to the local device and configured gateway. Any additional host/range requires explicit scope, ownership/authorization attestation, rate limit and expiry. Never scan public/third-party ranges by default.
+- **Knowledge poisoning:** imported sources are inert data until reviewed; knowledge cannot contain executable fragments, alter permissions or widen capability scope.
+- **Approval replay or substitution:** action digest, one-use nonce, expiry and execution-time revalidation are mandatory.
+- **Privilege abuse:** avoid root/admin operation; use narrowly scoped elevation and independent policy checks.
+- **Data exfiltration:** network egress is off by default except for declared, user-consented checks; no raw diagnostic upload by default.
+- **Parser and resource denial of service:** bounded input size, decompression ratio, archive entry count, nesting depth, regex complexity, execution time, memory and output bytes. Do not deserialize untrusted pickle or equivalent executable object formats.
+- **Path and archive attacks:** canonicalize paths, reject traversal and unsafe symlink/hardlink behavior, write only to approved directories, use atomic temporary files.
+- **Dependency and update compromise:** lock dependencies, review provenance and licenses, pin workflow actions to reviewed immutable commit SHAs where practical, verify release artifacts and provide rollback.
+- **Privacy leakage:** redact secrets before storage/display; test with synthetic canary secrets; define retention and deletion; do not log environment variables wholesale.
+- **Physical safety:** classify electrical, battery, heat, liquid and mechanical hazards as stop conditions rather than merely lowering a score.
+
+For defensive cybersecurity diagnostics, KEN may collect authorized local security state and explain indicators. It must not exploit findings, persist in another system, evade detection, harvest credentials, or conduct lateral discovery. Any scan must remain inside the explicitly authorized scope.
+
+## 9. Scope, conflict and branch discipline
+
+When a task specifies a branch, files, directories or a read/write boundary, obey that boundary exactly. Do not inspect or modify other branches or files merely because they appear relevant. If information outside the permitted scope is essential, state the limitation and ask for authorization rather than silently broadening access.
+
+These repository instructions do not override the user's direct task constraints, platform-level security controls or required approval gates.
