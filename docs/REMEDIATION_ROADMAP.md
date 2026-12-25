@@ -1,12 +1,22 @@
 # KEN — P0/P1/P2 Engineering Remediation Roadmap
 
-This roadmap turns the master-branch audit into reviewable engineering work. It is not a claim that any item is implemented. Do not expand feature breadth until the P0 truth and safety contracts pass.
+This roadmap turns the previously identified engineering risks into reviewable work. Those findings are historical audit inputs, not proof that the current main-branch implementation has been re-inspected or reproduced. Before changing any implementation module, revalidate each finding against the exact target commit and write a failing test. This document is a target plan, not a claim that any item is implemented. Do not expand feature breadth until the P0 truth and safety contracts pass.
 
 ## Release position
 
 The current codebase must be treated as an experimental prototype. Do not release or market it as an autonomous repair agent until P0 gates pass. KEN remains a from-scratch, offline-oriented technical diagnostic agent; a quantized LLM is not required.
 
 ## P0 — Make diagnosis truthful and safe
+
+### P0.0 — Establish an implementation baseline
+
+- Record the exact commit, file tree, runtime, dependencies and supported platforms before code remediation.
+- Map each audit finding to the current source path and a reproducible failing test.
+- Mark findings as confirmed, not reproduced, already fixed, or obsolete.
+- Do not carry forward a historical claim merely because it appears in this roadmap.
+- Record a baseline test run before changes; do not label missing tests as passing.
+
+Acceptance: every remediation task is linked to a current implementation location, failing test or explicitly documented evidence gap.
 
 ### P0.1 — Introduce typed observations
 
@@ -170,3 +180,57 @@ Do not perform this as a giant rewrite. Each step should be a small reviewable c
 - [ ] False-positive and false-negative rates are measured on held-out cases.
 - [ ] Performance/resources are measured on named hardware.
 - [ ] User-facing capability claims match the tested support matrix.
+
+
+## Additional cross-cutting requirements
+
+### Security and authorization
+
+- Produce a threat model before any new adapter, network scan, log importer, updater or repair executor.
+- Bind every action approval to exact case/action/target/parameters, adapter version, expiry and one-use nonce; revalidate immediately before execution.
+- Require explicit authorization for network targets beyond the local host and configured gateway. Do not build unrestricted port scanning into automatic diagnosis.
+- Keep diagnostic data local by default; redact before persistence; define retention and deletion.
+- Add path traversal, symlink, archive bomb, command injection, approval replay and secret-leakage tests.
+- Do not run KEN as administrator/root by default.
+
+### Knowledge governance
+
+- Use versioned rule records with draft/reviewed/validated/active/deprecated/withdrawn status.
+- Keep source claims, runtime observations and case-derived feedback as separate records.
+- Store positive, negative, inconclusive and disqualifying outcomes.
+- Require independent review for safety-critical repair procedures.
+- Preserve source conflicts and superseded applicability ranges.
+- Historical cases and user satisfaction feedback must not automatically train or modify active rules.
+
+### Benchmark governance
+
+- Treat the 90+ public scenarios as an open challenge catalogue, not the hidden gold standard.
+- Keep a separate controlled oracle and held-out test set.
+- Split test data by independent device/incident, not by paraphrase.
+- Track abstention coverage and selective risk, false repair recommendations, incorrect abstentions and verified recovery separately.
+- Never create hazardous physical faults to test KEN; use disposable lab devices, virtual machines and synthetic adapters.
+- Maintain a real-world collection protocol with user consent, redaction and independent ground-truth review.
+
+### Product and deployment constraints
+
+- Keep core diagnostic operation local-first and usable without a cloud account.
+- Make network-dependent checks clearly optional and report unavailable when offline.
+- Do not require a GPU, large vector database, background daemon or third-party LLM to deliver core troubleshooting.
+- On constrained hardware, load only required domain data, bound caches and background activity, and measure peak RSS/CPU/disk on actual targets.
+- Voice, packet capture, OCR, imported archives and continuous scans must remain opt-in, optional and resource-bounded.
+
+## Revised implementation order
+
+1. Establish current source baseline and reproduce audit findings.
+2. Define typed case, observation, evidence, action-approval and verification contracts.
+3. Convert probes and remove placeholder-success behavior.
+4. Correct hypothesis updates and diagnostic state transitions.
+5. Fix resolution lifecycle and independent verification.
+6. Implement claim-level source registry and knowledge review lifecycle.
+7. Add independent benchmark oracle process and adversarial tests.
+8. Add transactional persistence, migration and crash recovery.
+9. Implement the first two real platform adapters (Windows and Linux) for a narrow domain each.
+10. Build the causal model and risk-aware test planner using validated cases.
+11. Expand device coverage only where evidence and verification adapters exist.
+
+Each step is a separate reviewable change. Do not combine a storage migration, inference rewrite, adapter expansion and UI redesign into one oversized change.
