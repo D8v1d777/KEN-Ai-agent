@@ -1,8 +1,8 @@
 # These files define the product contract and release gates.
 # Require owner review for changes to them in branch protection settings.
- /AGENTS.md @D8v1d777
- /CLAUDE.md @D8v1d777
- /.github/ @D8v1d777
- /docs/ @D8v1d777
- /benchmarks/ @D8v1d777
- /tools/check_project_contract.py @D8v1d777
+/AGENTS.md @D8v1d777
+/CLAUDE.md @D8v1d777
+/.github/ @D8v1d777
+/docs/ @D8v1d777
+/benchmarks/ @D8v1d777
+/tools/check_project_contract.py @D8v1d777
