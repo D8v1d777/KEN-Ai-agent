@@ -204,7 +204,7 @@ Do not perform this as a giant rewrite. Each step should be a small reviewable c
 
 ### Benchmark governance
 
-- Treat the 90+ public scenarios as an open challenge catalogue, not the hidden gold standard.
+- Treat the 112 public scenarios as an open challenge catalogue, not the hidden gold standard.
 - Keep a separate controlled oracle and held-out test set.
 - Split test data by independent device/incident, not by paraphrase.
 - Track abstention coverage and selective risk, false repair recommendations, incorrect abstentions and verified recovery separately.
