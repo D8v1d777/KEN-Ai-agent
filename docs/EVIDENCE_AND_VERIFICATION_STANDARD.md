@@ -23,8 +23,8 @@ Every probe must return separate fields for:
 - observation status;
 - normalized measurement and unit;
 - raw output/artifact reference or content hash;
-- collection time;
-- target identity and scope;
+- UTC collection time plus monotonic event ordering;
+- target identity and exact scope;
 - platform, version and capability support;
 - permission/privilege context;
 - adapter and parser versions;
@@ -193,3 +193,94 @@ Every accuracy, confidence, success, traceability, latency or resource metric mu
 - Raw artifacts and code revision.
 
 A perfect traceability score on synthetic cases is not proof of diagnostic accuracy. A high “resolved” percentage is harmful if achieved through false positives.
+
+
+## 11. Approval token and execution-time authorization
+
+A user approval is not a generic boolean. It is a narrowly scoped authorization record bound to:
+- case_id and action_id;
+- capability ID and adapter version;
+- canonical target identity and normalized parameters;
+- a deterministic digest of the exact action preview;
+- the risk and rollback summary the user saw;
+- approver identity/context and approval timestamp;
+- expiry time and unique one-use nonce;
+- policy version and precondition snapshot.
+
+The execution layer must recompute the digest and revalidate target scope, current state, policy, preconditions and expiry immediately before mutation. Any changed parameter, target, binary, adapter version or precondition invalidates the approval. Mark the nonce consumed transactionally before dispatch to prevent replay after a crash; reconcile uncertain execution state before allowing a retry.
+
+A UI confirmation, CLI yes/no response, stored preference or approval of a previous action is not sufficient for a different action. A failed or expired approval must not be silently renewed.
+
+## 12. Observation quality, freshness and clock integrity
+
+Track at least:
+- origin: adapter, user, imported artifact, external reference or simulator;
+- integrity: validated, partially validated, malformed or untrusted;
+- freshness: captured time, maximum allowed age and stale status;
+- scope match: exact, partial or unknown;
+- completeness: complete, partial or empty;
+- repeatability and known measurement error;
+- collection privileges and permission limitations.
+
+Use UTC wall-clock timestamps for human-readable chronology and a monotonic clock for ordering/durations within one process. Wall clocks can be wrong or adjusted; do not use them alone to infer event order. Record clock uncertainty where material.
+
+A cached observation is not automatically invalid, but it must be labelled cached and accepted only under a documented freshness policy for that specific diagnostic. Do not reuse a previous user's or device's observation without an explicit identity and scope match.
+
+## 13. Privacy and artifact handling
+
+Diagnostic output can expose usernames, email addresses, hostnames, IP/MAC addresses, SSIDs/BSSIDs, serial numbers, file paths, installed software, process arguments, account state and security posture.
+
+- Collect only fields needed for the current diagnostic question.
+- Redact secrets before they enter logs or persistent storage, not merely when displayed.
+- Do not collect full packet payloads, browser history, private files or environment variables by default.
+- Keep raw artifacts local and short-lived unless the user explicitly opts into retention.
+- Restrict artifact directories and avoid following symlinks outside the approved root.
+- Apply size limits, safe archive extraction and parser timeouts.
+- Provide clear user export/deletion controls and document retention.
+- A hash is an integrity aid, not encryption or access control.
+- Test redaction with synthetic canary secrets across success, exception and crash paths.
+
+## 14. Benchmark design and ground-truth integrity
+
+The public challenge catalogue is a prompt/discriminator catalogue, not a gold-labelled dataset. It must not contain assumed correct answers or serve as the only evaluation split.
+
+For a scored benchmark:
+- Maintain a separate, access-controlled oracle with ground-truth cause, evidence basis, allowed conclusions, unacceptable actions and expected verification. Do not include the oracle in prompts or production KB.
+- Use a development set for rule authoring, a validation set for tuning, and a held-out test set for final evaluation. Split by physical device/site or independent incident, not merely by paraphrased prompt, to prevent leakage.
+- Deduplicate near-identical incidents and record provenance/consent/license.
+- Have an independent technician/adjudicator label outcomes; resolve disagreement or keep the case unresolved.
+- Treat root cause labels as confirmed, probable, multiple, unknown or indeterminate. Do not force a single root cause.
+- Report abstention coverage and selective risk alongside diagnostic metrics.
+- Publish per-domain precision/recall, false-positive rate, false-negative rate and uncertainty intervals where sample sizes permit.
+- Record benchmark version and code/knowledge commit so results are reproducible.
+- Never promote benchmark cases into active KB knowledge solely because KEN answered them correctly.
+
+Synthetic fault injection is valuable only in isolated VMs, lab devices or disposable test environments. Never create a dangerous real electrical, battery, thermal, storage or network condition merely to obtain a test case.
+
+## 15. Verification strength and intermittent conditions
+
+Classify verification:
+- V1 — Direct machine measurement of the original failure condition after action.
+- V2 — Independent machine test of the relevant postcondition, but not the exact original symptom.
+- V3 — User-confirmed outcome with explicit wording and timestamp.
+- V4 — Partial improvement or proxy metric only.
+- V0 — No valid verification performed.
+
+Only V1 can normally support a machine-verified recovery claim. V2 must be reported as indirect verification with its limitation. V3 is user_confirmed, V4 is improved_unverified and V0 is not_verified. A domain-specific standard may impose stricter requirements.
+
+For intermittent faults, define a recurrence/stability window before the action and verification. One clean check immediately after a restart is not sufficient when the symptom historically recurs after hours or under load.
+
+## 16. Required negative and adversarial tests
+
+In addition to the tests already listed, include:
+- Approval replay, expired approval and parameter substitution.
+- Target-scope expansion and DNS/IP rebinding where network probes resolve names.
+- Symlink/path traversal and archive extraction traversal.
+- Oversized, deeply nested and malformed logs/archives.
+- Secret leakage in exceptions, crash reports and debug logs.
+- Correlated observations and duplicate artifacts.
+- Clock rollback, timezone changes and stale timestamps.
+- Two simultaneous cases/users with crossed event IDs.
+- Process crash between approval consumption, action dispatch and result persistence.
+- Read-only replay proving no adapter or action can run.
+- Malicious text in KB/source/logs attempting to alter policy or issue commands.
