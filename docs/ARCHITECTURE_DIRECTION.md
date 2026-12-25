@@ -355,3 +355,49 @@ Do not decide in advance that KEN needs a graph database, vector database, backg
 - measured benefit on a representative workload.
 
 SQLite plus normalized tables and explicit graph-edge records may be enough for the initial product. Choose the smallest architecture that meets measured requirements.
+
+
+## 19. Knowledge-source precedence and conflict policy
+
+Use an explicit source policy rather than a single generic reliability score.
+
+Preferred sources, subject to version and applicability:
+1. Exact manufacturer service manual, safety bulletin, model-specific support article or official firmware release note.
+2. Official operating-system, chipset, driver or platform documentation.
+3. Published protocol/standards specifications and their updates/errata.
+4. Maintainer documentation for the relevant distribution, driver, application or hardware interface.
+5. Peer-reviewed research and recognized technical handbooks.
+6. Qualified technician reports with reproducible evidence and independent review.
+
+Forums, social posts, videos, marketing copy and unverified user reports may suggest questions or hypotheses but cannot alone authorize a safety-critical procedure or establish a model-specific repair.
+
+When sources conflict, check model/revision/region/firmware applicability first. Preserve both claims, determine whether one supersedes the other, and place the affected rule in needs_review if the conflict changes safety or diagnostic meaning. Never choose a source merely because it gives KEN a more confident answer.
+
+Source reliability, source relevance and observation reliability are separate concepts. An authoritative standard may be reliable about protocol behavior but irrelevant to a specific consumer-router firmware defect.
+
+## 20. Human factors and diagnostic interaction
+
+A technically correct plan can still fail if KEN overwhelms or misleads the user. The interaction layer must:
+- Ask one high-value clarification at a time where possible.
+- Explain why a check is needed, what it will inspect and whether it changes anything.
+- Clearly distinguish a user-visible check from an automatically collected measurement.
+- Avoid jargon unless it is explained.
+- Give a safe stop instruction before a risky observation.
+- Never pressure the user to continue when they report discomfort, danger or uncertainty.
+- Preserve the user's original words and language while keeping normalized fields internally.
+- Support explicit cancel, pause, resume and delete-case operations.
+- Never ask the user to disclose passwords, recovery codes, private keys or full payment/account credentials.
+
+Usability testing should measure task completion, user comprehension, unnecessary steps, abandonment, unsafe misunderstandings and false reassurance—not merely response speed.
+
+## 21. Domain maturity and capability labels
+
+Use published capability states:
+- planned;
+- implemented but untested;
+- tested in simulation;
+- tested on named hardware/OS;
+- supported with stated limits;
+- deprecated or withdrawn.
+
+A platform/domain must not be advertised as supported based on a shared generic interface or a mocked adapter. For every released capability, publish tested model/OS coverage, permissions, known failure modes and the date/commit of validation.
