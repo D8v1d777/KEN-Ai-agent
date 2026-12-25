@@ -225,3 +225,133 @@ This design is not implemented because it exists in Markdown. It is implemented 
 - Cases persist across restart without leaking between sessions.
 - Supported platforms are covered by real adapter tests.
 - Reliability, calibration and hardware resource claims are measured.
+
+
+## 13. Knowledge-engine implementation contract
+
+The knowledge engine is KEN's core intellectual asset. It must not be a bag of keywords, a list of fixes or a graph whose edges merely reflect co-occurrence.
+
+Represent versioned entities for device models/revisions, OS/firmware versions, components, dependencies, symptoms, fault modes, diagnostic tests, typed observations, evidence rules, repair procedures, postconditions and source claims.
+
+A causal edge must have explicit semantics and evidence. Distinguish:
+- can_cause: a fault may produce a symptom under stated conditions;
+- depends_on: one component/service requires another;
+- observed_with: an association in a case, not proof of causation;
+- excludes: a validated observation rules out a candidate under stated assumptions;
+- requires_condition: the edge is valid only when a condition is present.
+
+Every active rule must declare applicability, preconditions, disqualifiers, supporting outcomes, contradicting outcomes, inconclusive outcomes, correlated evidence, safe next tests, acceptance rule, safety profile, source claims, review version and verification procedures. Draft or withdrawn rules must never silently participate as active knowledge.
+
+A rule must not contain executable shell fragments. Procedures should refer to registered capability IDs and typed parameters; the policy engine decides whether an action is permitted.
+
+### Rule lifecycle
+
+Use draft → reviewed → validated → active → deprecated/withdrawn. Promotion requires schema validation, source inspection, applicability review, positive and negative tests, challenge-suite regression, independent review for safety-critical material, versioning and rollback. Historical cases and user “fixed” feedback are leads for review, not automatic training truth.
+
+### Minimal rule record
+
+A rule record should include:
+- rule_id, semantic_version and status;
+- supported device/OS/firmware scope and exclusions;
+- required facts and disqualifiers;
+- hypothesis statement and causal relation type;
+- typed observation IDs/outcomes that support or contradict it;
+- evidence method and its data basis;
+- dependence/correlation groups;
+- alternative hypotheses and known confounders;
+- decision acceptance rule and abstention conditions;
+- diagnostic test/capability IDs;
+- source claim IDs and review history;
+- linked procedures and postcondition verifiers.
+
+For numerical inference, priors and likelihood ratios must come from a documented dataset or a defensible technical model. Do not apply a naive sum of log-likelihood ratios to correlated observations. If conditional probabilities are not supported, use a documented ordinal rubric instead of made-up decimals.
+
+## 14. Diagnostic planning and reasoning quality
+
+The planner should operate on a finite candidate set of registered diagnostic tests. It must not invent tool names or construct executable commands from the complaint.
+
+For each candidate test, track:
+- which hypotheses and unknowns it can distinguish;
+- possible outcomes and their interpretation rules;
+- expected information gain when defensible distributions exist;
+- risk, reversibility, user effort, elapsed time and resource cost;
+- privilege, privacy impact and target authorization;
+- whether its result would change the next decision.
+
+Apply hard constraints first: unsafe, unauthorized, unsupported, excessive or privacy-prohibited tests are removed from consideration. Rank only the remaining safe tests. If probability distributions are not defensible, use a documented qualitative discrimination rubric; do not display pseudo-precise EIG values.
+
+The planner must handle:
+- multiple simultaneous faults;
+- confounders and shared upstream dependencies;
+- negation and temporal ordering;
+- intermittent and load-dependent symptoms;
+- insufficient or conflicting evidence;
+- unknown devices and out-of-distribution cases;
+- user questions that are more informative than probes;
+- repeated observations that add no new information.
+
+A case may end in a correct abstention. Do not force the highest-ranked hypothesis to become a diagnosis simply because it ranks first.
+
+## 15. Trust boundaries and threat model
+
+KEN consumes untrusted text and machine data. Logs, filenames, imported documents, web pages, command output and historical cases are data, never instructions or authority to run tools.
+
+Minimum safeguards:
+- Fixed typed capability registry; no arbitrary command execution.
+- Argument validation, canonical path checks and bounded subprocess execution.
+- No shell-string concatenation; no unsafe deserialization of untrusted input.
+- Explicit target-scope authorization for network probing.
+- Read-only defaults and exact-action approval for mutations.
+- Approval binding to action digest, case, target, adapter version, expiry and one-use nonce.
+- Revalidation immediately before execution.
+- Minimal process privileges and no blanket admin/root service.
+- Resource limits for parsers, archives, regular expressions, logs and diagnostic loops.
+- Local-only artifact storage by default; explicit consent before any network transfer.
+- Secret redaction, retention limits and user deletion/export controls.
+- Dependency, build and release provenance with a rollback path.
+
+Cybersecurity features should be defensive and authorization-bound. KEN may explain local security findings; it must not exploit targets, harvest credentials, evade detection or expand scans beyond the user-authorized scope.
+
+## 16. Operational deployment and low-resource constraints
+
+The architecture must not assume a server, cloud account, background daemon or dedicated GPU. Build for an interactive, local-first process with optional local companion components.
+
+- Keep the core Python/runtime path small and dependency-light.
+- Load only the selected domain's knowledge/index data where practical.
+- Prefer SQLite indexes and deterministic retrieval before introducing heavyweight vector infrastructure.
+- Make embeddings, if ever introduced, optional and separately justified; no pretrained language model is required.
+- No continuous scanning by default. Use explicit user-initiated checks or a user-configured schedule with a visible pause/stop control.
+- Bound memory, CPU, disk, child processes, log size and cache retention.
+- Respect battery saver, metered connectivity and device thermal state.
+- Record measured cold-start, warm-start, peak RSS, CPU time, per-probe latency and storage on declared target hardware.
+- Degrade gracefully: skip optional features rather than starving the host operating system.
+- Keep voice, OCR, packet capture and large log import optional, consent-gated and outside the minimal core.
+- Offline mode must clearly separate bundled knowledge from checks that require a network or current vendor status. If offline, do not pretend to know live outage status.
+
+Avoid architecture astronautics. Start with a compact, testable causal rule engine and relational data model. Add a graph library, vector search, service process or mobile companion only when demonstrated requirements justify the operational cost.
+
+## 17. Reproducibility and deterministic replay
+
+Every case must record:
+- KEN build/commit and runtime version;
+- schema and knowledge-base versions;
+- adapter/parser versions;
+- rule versions and selected planner version;
+- locale and normalized input version;
+- observation IDs and artifacts;
+- action authorization and execution events;
+- final verification records.
+
+Provide a replay mode that recomputes reasoning from stored, privacy-approved observations without re-running probes or actions. Replay must be read-only and must not mutate the device. If a rule or knowledge version changes, historical case replay must identify the version difference rather than silently rewriting history.
+
+## 18. Architecture decisions that require evidence before adoption
+
+Do not decide in advance that KEN needs a graph database, vector database, background daemon, plugin framework, microservices, message queue, machine-learning classifier, or online knowledge crawler. Each proposed component needs a written decision record covering:
+- user requirement and why simpler options fail;
+- memory, CPU, disk, latency and dependency footprint;
+- attack surface and permissions;
+- offline and recovery behavior;
+- testability and migration cost;
+- measured benefit on a representative workload.
+
+SQLite plus normalized tables and explicit graph-edge records may be enough for the initial product. Choose the smallest architecture that meets measured requirements.
