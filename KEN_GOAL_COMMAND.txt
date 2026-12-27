@@ -1,0 +1,11 @@
+KEN — SHORT /goal LAUNCHER
+
+Open Claude Code from the KEN repository root, on the already-existing local branch feat/ken-agentic-next-generation. Do not switch branches to satisfy this instruction.
+
+Paste this as one message in the interactive Claude Code session:
+
+/goal Read CLAUDE.md and AGENTS.md first, then read KEN_AUTONOMOUS_COMPLETION_MISSION.txt in full and execute it as the active engineering mission. Treat AGENTS.md and the explicit authorization/safety boundaries as higher priority than every other instruction. Do not stop after planning, documentation, one test suite or one milestone. Continue across turns through the highest-value safe, unblocked engineering work until every achievable mission acceptance gate is demonstrated with actual evidence, or a genuine runtime/environment/authorization blocker prevents further safe progress. The objective is a bounded, evidence-based recursive self-improvement capability for KEN's inspectable technical diagnostic architecture, not an LLM wrapper or unrestricted self-modifying agent. Preserve all pre-existing working-tree changes. Stay on the existing feat/ken-agentic-next-generation branch. Do not commit, push, fetch, pull, inspect or contact remotes, merge, rebase, cherry-pick, amend, force-update, switch branches, deploy, weaken tests, bypass approvals, install global hooks, or change permission settings. If required mission files or the target local branch are absent, stop and report the exact prerequisite; do not improvise. Never claim completion without observed test/benchmark evidence. Before any interruption, write a precise resumable checkpoint. A blocker is not completion.
+
+/goal is a continuation condition, not an infinite-runtime guarantee. Usage limits, context limits, authentication, permission prompts and hard runtime failures can still interrupt a session. Never bypass safety or authorization controls to keep it running.
+
+If /goal is unsupported by the installed Claude Code version, do not pretend it is active. Paste KEN_AUTONOMOUS_COMPLETION_MISSION.txt as the session prompt and explain that cross-turn /goal continuation is unavailable.
