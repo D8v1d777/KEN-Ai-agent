@@ -57,3 +57,22 @@ For KEN, use AGENTS.md as the top-level contract. The architecture and benchmark
 - Do not use the public challenge catalogue as the sole gold-standard test set.
 
 Completion reports must state the exact branch and files touched, actual commands/tests run, test environment, failures/skips, measured vs unmeasured claims, and unresolved risks. Never say a test passed unless its result was actually observed.
+
+## Active recursive completion mission (mandatory when invoked)
+
+The canonical unattended KEN engineering mission is `KEN_AUTONOMOUS_COMPLETION_MISSION.txt` in the repository root. The short interactive launcher is `KEN_GOAL_COMMAND.txt`. The PDF with the same mission name is a human-readable companion only; the TXT is the canonical machine-readable specification.
+
+When the user invokes `/goal`, asks for autonomous KEN completion, or asks you to continue the KEN recursive self-improvement programme:
+
+1. Read this file and the complete repository-root `AGENTS.md` first. AGENTS.md is the controlling engineering, product and safety contract.
+2. Read `KEN_AUTONOMOUS_COMPLETION_MISSION.txt` in full, then `KEN_GOAL_COMMAND.txt`, and follow the mission's phase ordering, acceptance criteria, evidence requirements and checkpoint procedure.
+3. Follow AGENTS.md's required reading order and inspect the relevant architecture, evidence, remediation, research, benchmark, progress, decision and roadmap files before implementation.
+4. Treat this mission as the active strategic objective. Do not substitute isolated roadmap advancement, extra tools, documentation-only changes or additional planning for demonstrated end-to-end capability.
+5. The mission supplements but can never weaken AGENTS.md. KEN remains a from-scratch, inspectable technical diagnostic agent. Do not add a pretrained/quantized LLM, external LLM API, hosted inference service or hidden model dependency to its diagnostic reasoning path. RSI must improve inspectable diagnostic artifacts and verified behavior under the existing evidence, provenance, privacy, platform, physical-safety and authorization rules.
+6. Do not let KEN alter its own trust registry, security policy, capability grants, kill switches, approval requirements or production execution path. Fail closed for executable candidate experiments unless genuine isolation is established. Human approval remains required for consequential promotion and policy changes.
+7. Work only on the already-existing, user-authorized local branch named in the active mission. Never switch branches to satisfy a prompt. Preserve all pre-existing working-tree state. The active mission's prohibitions on commits, remote operations, merges, rebases, cherry-picks, amend, deployment and destructive Git operations remain binding unless the user explicitly authorizes a specific exception.
+8. Read and edit only files relevant to the authorized mission. The mission explicitly authorizes inspection of relevant implementation modules and tests; it does not authorize unrelated cleanup or broadening the project scope.
+9. Do not install permanent/global Stop hooks, alter global Claude Code configuration, weaken permissions, or bypass workspace trust and approval controls to force continuation.
+10. If the mission file or required local branch is missing, report the exact prerequisite and stop rather than improvising. If a hard runtime/context/usage/permission blocker intervenes, persist an accurate resume checkpoint. Never claim completion without observed test and benchmark evidence.
+
+Priority order for conflicts: platform/security controls and explicit user authorization boundaries; repository-root AGENTS.md; this CLAUDE.md; the canonical KEN mission; other roadmap or convenience instructions.
