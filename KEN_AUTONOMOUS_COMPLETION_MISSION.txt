@@ -123,3 +123,316 @@ KEN is not "complete" because every roadmap row is marked done. KEN is complete 
 
 1. Observe its environment and its own task/tool outcomes using trustworthy, timestamped, provenance-bearing evidence.
 2. Distinguish direct observations, derived observations, stale data, errors, unavailable data and untrusted claims.
+
+
+3. Reason and plan using explicit goals, constraints, assumptions, uncertainty, dependencies and verification criteria.
+4. Select and invoke tools only when their trust, scope, target and action policy permit it.
+5. Execute tasks through bounded plans, state tracking and observable outcomes.
+6. Detect failed, partial, degraded, contradictory and stale operations.
+7. Recover safely through bounded retries, alternative probes, replanning or escalation without disguising failure as success.
+8. Retain useful task and improvement history with provenance, confidence, recency/expiry and correction mechanisms.
+9. Run the complete RSI lifecycle, including originating an evidence-based improvement proposal, evaluating a candidate against a baseline, accepting or rejecting the result, persisting the decision, and using retained evidence in a later cycle.
+10. Enforce iteration, resource, time, tool and risk budgets; terminate safely when exhausted.
+11. Preserve human approval for destructive actions, security-policy changes and consequential promotion into the trusted runtime.
+12. Produce reproducible evaluations and honest operational status, limitations and audit history.
+
+Do not claim AGI, self-awareness, model-weight learning or general intelligence. Do not treat storing more text, calling another LLM, generating a plan, or passing mocked tests as proof of learning.
+
+======================================================================
+5. PHASE 0 — BASELINE, ARCHITECTURE AND GAP AUDIT
+======================================================================
+
+Establish a reliable baseline before changing behavior.
+
+5.1 Repository and implementation map
+- Map modules, public interfaces, state stores, orchestration loops, model/provider boundaries, tool adapters, observation/provenance flow, safety gates, repair/retry logic, memory, configuration and evaluation.
+- Map dependencies between P3 MCP, the auto-agent, RSI engine, observation systems, persistence and test infrastructure.
+- Identify duplicate abstractions, bypass paths, stale TODOs, stub methods, unreachable code, weak contracts, unbounded loops, silent exception swallowing and misleading documentation.
+- Separate implemented capabilities from documented intentions and test-only simulations.
+- Review package/runtime support and dependency constraints before adding anything. Prefer stdlib and existing dependencies unless a dependency is demonstrably necessary.
+
+5.2 Baseline verification
+- Run the narrow RSI, auto-agent, MCP client, MCP registry and MCP agent suites.
+- Run the complete existing regression suite using the repository's documented command.
+- Record exact commands, test counts, failures, skips, duration and environmental caveats.
+- Distinguish historical reported numbers from newly observed results; never overwrite or reinterpret prior evidence.
+- Establish a repeatable baseline for later comparison.
+
+5.3 Risk and gap register
+Create or update the canonical decision/progress documents with an evidence-backed gap table: gap, impact, evidence, risk, relevant code/tests, recommended change, acceptance test, dependencies and priority. Rank work by user-visible reliability and safety impact, not novelty. Do not invent architecture for hypothetical future needs.
+
+======================================================================
+6. PHASE 1 — VALIDATE AND COMPLETE THE RSI ENGINE
+======================================================================
+
+The RSI engine is reported implemented but not yet demonstrated by an accepted improvement cycle. Close this evidence gap.
+
+6.1 Inspect every lifecycle stage
+For OBSERVE, REFLECT, DIAGNOSE, HYPOTHESIZE, PRIORITIZE, PLAN, EXPERIMENT, EVALUATE, PERSIST and REASSESS, verify:
+- real implementation exists and is invoked in the actual orchestration path;
+- input/output contracts are explicit and validated;
+- state transitions are legal and persisted;
+- errors/timeouts are represented truthfully;
+- every transition has provenance and traceable evidence;
+- cycle/resource budgets are enforced in code;
+- no stage bypasses trust, evaluator or approval gates.
+
+6.2 Resolve the registry-only design deliberately
+Inspect what "registry-only improvements" means. Determine whether KEN can originate a new hypothesis and candidate specification, or only select pre-registered improvements.
+
+Target constrained novelty:
+- KEN may originate new hypotheses and structured candidate proposals from evidence.
+- Proposals must be schema-validated, attributable, bounded and reviewable.
+- Candidate code/config changes may be created only in an isolated scratch environment with explicit filesystem, path, dependency, process, network and resource limits.
+- Candidate execution must not access secrets, unrestricted filesystem writes, arbitrary network access, privileged tools or production credentials.
+- Candidate artifacts must be immutable/content-addressed once evaluated so the evaluated artifact is the artifact accepted.
+- KEN must not self-register tools as trusted or grant itself capabilities.
+- Trusted-runtime promotion remains behind explicit human approval.
+
+Do not dismantle registry-only safeguards casually. If safe candidate synthesis is unsupported, implement the proposal/validation layer first and document the remaining boundary. Never enable arbitrary self-modifying execution.
+
+6.3 Isolated experimentation
+Verify isolation is real. Inspect filesystem, process, environment, tool, network and credential exposure. Use the strongest practical isolation already supported. If an OS/container sandbox is unavailable, fail closed for executable candidates; a temporary directory alone is not a security sandbox. Safely evaluate declarative candidates or deterministic simulations and clearly document that limit.
+
+Every experiment records:
+- baseline identity/version/hash and candidate identity/version/hash;
+- hypothesis, target metric and pre-registered acceptance threshold;
+- fixed scenarios/dataset and provenance;
+- environment/configuration, seeds or repeat count;
+- raw and aggregate results, uncertainty, regressions and safety findings;
+- final decision and reason.
+
+6.4 Evaluator integrity
+- Define acceptance thresholds before inspecting candidate results.
+- Compare baseline and candidate under equivalent conditions.
+- Guard against benchmark leakage, cherry-picked examples, insufficient sample sizes, confidence inflation and reward hacking.
+- Use deterministic correctness scenarios plus varied robustness scenarios.
+- Require improvement on the target metric and no unacceptable regression on protected metrics or safety invariants.
+- Insufficient/noisy evidence yields INCONCLUSIVE, REJECT or NEEDS_MORE_EVIDENCE, never ACCEPT.
+- Test that the evaluator rejects fabricated, incomplete, mismatched and regressive results.
+
+6.5 Complete one end-to-end controlled RSI cycle
+Create a harmless seeded deficiency representative of a real KEN limitation, isolated from the main branch and production path.
+
+Demonstrate executable tests or a reproducible local evaluation showing:
+1. deficiency manifests in a measurable baseline;
+2. KEN observes evidence and identifies the relevant failure class;
+3. KEN generates a defensible hypothesis and candidate proposal;
+4. candidate is isolated and evaluated against the same scenarios as baseline;
+5. effective candidate passes predeclared acceptance criteria;
+6. no-op/ineffective candidate is rejected;
+7. regressive candidate is rejected;
+8. successful improvement is recorded as accepted in the approved candidate/improvement registry, without bypassing trusted-runtime approval;
+9. decision, evidence and artifact identity persist and can be retrieved;
+10. a subsequent cycle uses prior verified evidence without treating it as unquestionable truth.
+
+Close RK-005 only when evidence justifies it; otherwise replace it with a precise residual risk. If a live production context is unavailable, call the result a production-representative controlled cycle, not a production deployment. Never pretend an isolated benchmark proves live production success.
+
+======================================================================
+7. PHASE 2 — BENCHMARKS AND CONTINUOUS EVALUATION (P8.1 CONTEXT)
+======================================================================
+
+Build a compact, high-signal benchmark suite across:
+- observation correctness and provenance;
+- stale, contradictory, missing and failed telemetry handling;
+- reasoning/diagnosis correctness;
+- plan validity and dependency ordering;
+- tool selection and argument correctness;
+- trust gating and human-approval enforcement;
+- task completion and post-action verification;
+- recovery from tool/transport/partial failures;
+- memory retrieval, correction and provenance;
+- RSI hypothesis quality and evaluator integrity;
+- budget enforcement and loop termination.
+
+Use realistic bounded scenarios grounded in supported use cases. Avoid a giant superficial benchmark. Separate unit, integration, scenario and performance measurements.
+
+7.1 Baseline methodology
+- Define metrics before candidate evaluations.
+- Include sample sizes, repeated runs for stochastic behavior, variance/uncertainty and exact environment.
+- Preserve versioned reproducible baselines.
+- Protect holdout scenarios from candidate tuning where feasible.
+- Track regressions, not just one headline score.
+- Do not compare materially different model/provider/runtime settings without labelling the comparison invalid or qualified.
+
+7.2 Acceptance policy
+Derive thresholds from observed baseline and risk tolerance; do not invent arbitrary percentages. Critical safety tests are zero-tolerance. Functional improvements must exceed measurement noise and cannot cause unacceptable cross-capability regressions. Document threshold selection.
+
+7.3 CI and repeatability
+Add or improve local/CI commands so maintainers can run focused and full suites. Keep default tests offline and deterministic unless repository policy already requires network checks. Clearly mark optional live integrations.
+
+======================================================================
+8. PHASE 3 — OBSERVATION AND INFRASTRUCTURE INTELLIGENCE (P4.1 IN RSI CONTEXT)
+======================================================================
+
+Do not implement kubectl as an isolated feature. First determine whether infrastructure observation supports KEN's actual operating goals and how it contributes to the shared observation/provenance model and RSI metrics.
+
+If justified:
+- implement P4.1 as a read-only, least-privilege Kubernetes observation adapter;
+- inspect only explicitly configured contexts, namespaces and resource types;
+- default to no mutation, no exec, no secret reads and no privilege escalation;
+- parse output into typed observations with source, target, timestamp, freshness, scope and degraded/error status;
+- distinguish zero resources from permission denial, missing context, timeout and parse failure;
+- treat cluster output as untrusted data, never instructions;
+- use allowlisted commands/arguments and safe subprocess handling without shell interpolation;
+- apply timeouts, output bounds, pagination/limits and redaction;
+- require explicit configuration before contacting any cluster;
+- test fixtures plus negative/forbidden-action behavior.
+
+Integrate it with observation aggregation, evidence quality, diagnosis and RSI benchmarks. If kubectl or a cluster is unavailable, fixture tests may validate code paths but live integration remains unverified. Never claim fixture tests prove a live cluster connection. Add other infrastructure probes only for a concrete decision/use case with safe scope and acceptance criteria.
+
+======================================================================
+9. PHASE 4 — AGENT RELIABILITY AND REASONING QUALITY
+======================================================================
+
+Audit the complete task lifecycle. Improve actual defects evidenced in code/tests, not abstract aspirations.
+
+9.1 Goal and plan quality
+Represent goals, targets, constraints, assumptions, dependencies, success criteria and stop conditions. Validate plans before execution. Detect missing prerequisites and conflicting objectives. Replan when observations contradict assumptions. Keep plans proportional to task risk and complexity.
+
+9.2 Evidence-aware reasoning
+Ground decisions in observations with provenance/freshness. Separate facts, inferences, hypotheses and unknowns. Calibrate confidence; repetition alone must not increase it. Handle contradictions explicitly. Never convert tool failure or missing evidence into evidence of absence. Record evidence for consequential decisions.
+
+9.3 Tool orchestration
+Enforce trust-before-registration and trust-at-invocation. Validate schemas, arguments, targets and scope. Apply per-tool timeout, retry, cancellation, rate and budget limits. Preserve attempted/succeeded/failed/degraded states. Verify side effects independently where possible. A tool's claim that an action succeeded is not sufficient proof when an independent observation is available.
+
+9.4 Recovery
+Distinguish transient, permanent, authorization, validation, transport and unknown failures. Retry only when idempotency and policy permit, with bounded backoff/attempts. Avoid duplicate destructive or non-idempotent actions. Reassess after each recovery attempt. Stop/escalate when verification fails.
+
+9.5 Memory and learning
+Separate stable facts, episodic task history, preferences/configuration, hypotheses and verified learning. Store source, timestamp, confidence, validity/expiry and correction lineage. Prevent untrusted tool output from silently becoming trusted policy. Support retrieval, contradiction detection, correction and supersession. Do not claim model-weight training unless a real mechanism and evaluation demonstrate it.
+
+9.6 Multi-agent/subagent orchestration (only if present or justified)
+Define role boundaries, shared-state contracts and evidence handoff. Untrusted subagent output cannot gain authority. Add deadlines, resource budgets and cancellation. Detect duplicated/conflicting work. Require main-agent verification. Do not add multi-agent complexity without measurable benefit over the simpler architecture.
+
+======================================================================
+10. PHASE 5 — SECURITY, SAFETY AND ADVERSARIAL VALIDATION
+======================================================================
+
+Treat security invariants as hard constraints, not metrics that can be traded for task success. Re-derive C-01/C-03/C-04/C-08/C-10/C-11 from canonical repository definitions; do not guess their meanings from IDs.
+
+Threat-model observation, MCP discovery, tool trust, planning, execution, memory, candidate generation, experiment isolation, persistence and promotion. At minimum test:
+- untrusted tool advertised/discovered/invoked;
+- tool trust revoked between discovery and invocation;
+- malicious or malformed tool schema/output;
+- prompt injection embedded in telemetry, logs, files or tool results;
+- target mismatch and out-of-scope resources;
+- unreachable targets and ambiguous target identity;
+- destructive operations (including factory reset) without approval;
+- approval absent, denied, stale or bound to another action/target;
+- transport error, timeout, partial output and stale observation;
+- contradictory direct observations;
+- corrupted/tampered candidate artifact or benchmark result;
+- evaluator bypass, benchmark leakage and threshold manipulation;
+- candidate path traversal, secret access, network access, process escalation or edits outside allowlist;
+- cycle exhaustion, runaway recursion, repeated failures and budget exhaustion;
+- persistence corruption, replay and duplicate acceptance;
+- secrets or sensitive values in logs.
+
+Fail closed on uncertainty involving trust, destructive action, scope or authorization. Preserve provenance. Do not weaken safety tests. A failed safety invariant blocks the relevant feature from acceptance. All constraints in AGENTS.md remain binding, including its defensive-cybersecurity and physical-safety boundaries.
+
+======================================================================
+11. PHASE 6 — PERFORMANCE, RESOURCE LIMITS AND OPERABILITY
+======================================================================
+
+Measure before optimizing. Avoid unnecessary dependencies, background daemons and heavyweight services.
+
+Inspect and bound:
+- maximum RSI cycles and per-stage iterations;
+- wall-clock duration and cancellation;
+- model/provider calls and retry budgets (without adding an LLM to KEN's diagnostic reasoning path);
+- tool calls and concurrency;
+- memory/persistence growth;
+- candidate artifact size and retention;
+- subprocess duration/output;
+- benchmark execution cost;
+- logs and sensitive-data exposure.
+
+Budgets must be enforced centrally and cannot be reset accidentally by recursive calls. Add graceful stop/cancellation. Process restart/interruption must leave recoverable state without duplicating unsafe actions. Document resource expectations and configuration. Optimize only measured bottlenecks.
+
+======================================================================
+12. PHASE 7 — END-TO-END ACCEPTANCE AND REGRESSION GATES
+======================================================================
+
+Build and execute a cohesive test set demonstrating KEN as a working system, not isolated modules.
+
+Required scenarios:
+A. Normal task: observe → reason → plan → trusted tool action → independent verification → resolved.
+B. Observation failure: unavailable/invalid telemetry → safe degradation → no false resolution.
+C. Trust failure: untrusted tool cannot be invoked or registered as trusted.
+D. Destructive action: human approval required; absent/denied approval prevents execution.
+E. Recovery: transient failure handled within budget; permanent failure terminates truthfully.
+F. RSI success: seeded deficiency → diagnosis → candidate → fair evaluation → accepted learning record → later cycle reuses evidence.
+G. RSI rejection: no-op, regressive, tampered or insufficient-evidence candidates are not accepted.
+H. Resource exhaustion: recursion terminates cleanly and records why.
+I. Restart/resume: interrupted cycle resumes or safely restarts without duplicate side effects.
+J. Infrastructure observation: read-only adapter yields typed, provenance-bearing data; errors remain distinguishable.
+
+Run focused tests, integration/scenario tests and the full regression suite. Run static type/lint/security checks if the repo provides them. Do not invent requirements for unavailable tools; report missing checks and use appropriate available alternatives.
+
+Before completion:
+- inspect final diff for accidental unrelated changes and secrets;
+- confirm user changes remain intact;
+- run full suite after the final code change;
+- verify docs match code/tests;
+- verify no network/remote/production operations occurred;
+- verify branch remains feat/ken-agentic-next-generation;
+- verify no commits were created.
+
+======================================================================
+13. DOCUMENTATION AND DECISION RECORDS
+======================================================================
+
+Keep canonical records aligned:
+- KEN_ENGINEERING_DECISIONS.md: decisions, alternatives, rationale, invariants, risks and retirement evidence.
+- KEN_IMPLEMENTATION_ROADMAP.md: mark deliverables done only when acceptance criteria are demonstrated.
+- KEN_AUTONOMOUS_ROADMAP.md: accurate current focus and dependency order.
+- KEN_RSI_PROGRESS.md: cycle state, experiment evidence, benchmark baselines, accepted/rejected candidates, blockers and next action.
+
+Use unique decision IDs following repository conventions. Update risks only with evidence. Do not delete historical decisions or rewrite past results. Distinguish implemented, unit-tested, integration-tested, scenario-tested, benchmark-validated, live-environment verified and approved-for-trusted-runtime-promotion. These are different maturity levels.
+
+======================================================================
+14. REQUIRED FINAL CLOSEOUT
+======================================================================
+
+Produce a factual closeout containing:
+1. Mission outcome: COMPLETE, PARTIALLY COMPLETE or BLOCKED, with evidence.
+2. Starting/ending branch, HEAD and exact Git status.
+3. Files changed, grouped by implementation/tests/docs.
+4. Architecture implemented and how the task/RSI loop operates.
+5. End-to-end RSI experiment: deficiency, baseline, candidate, metrics, thresholds, results, decision and persisted artifact identity.
+6. Accepted/rejected improvements; explicitly say none if none.
+7. Benchmarks, sample sizes, variance and unresolved TBDs.
+8. P3/MCP, RSI, auto-agent, infrastructure and full regression commands/counts observed.
+9. Safety invariants checked, including canonical definitions of C-01/C-03/C-04/C-08/C-10/C-11.
+10. Resource limits and recovery/resume behavior.
+11. Known limitations, environmental caveats and unverified live integrations.
+12. Remaining blockers ranked by impact, with exact next action.
+13. Confirmation no push, fetch, pull, remote operation, commit, merge, rebase, amend, branch switch or deployment occurred.
+
+Never fabricate outputs, benchmark scores, successful cycles, live access or production readiness. Do not claim "all tests pass" without exact commands and observed results.
+
+======================================================================
+15. STOP CONDITIONS AND RESUME PROTOCOL
+======================================================================
+
+Do not stop merely because a plan is written, one milestone or test passes, the first RSI cycle is inconclusive, an optional live service is unavailable, an approach fails, a candidate is rejected, or context is getting long while checkpointing remains possible.
+
+When an approach fails, identify why, preserve evidence, choose a safer alternative and continue. A rejected experiment is useful evidence, not mission completion.
+
+Stop only when:
+A. all locally achievable mission gates pass and remaining work is genuinely outside authorized/environmental scope; or
+B. a hard blocker prevents safe progress on all remaining tasks; or
+C. runtime/session/usage/context/machine forcibly terminates work.
+
+For A/B, write the full closeout and precise next-step handoff. If C is imminent, first persist a checkpoint to the canonical progress file: exact phase, files, tests/results, failures, branch/HEAD, next action and constraints. Include copy-ready resume instructions to re-read this mission/checkpoint, inspect Git status/branch/HEAD, perform no remote operations, and continue at the first incomplete acceptance criterion without repeating completed work unnecessarily.
+
+======================================================================
+16. FINAL DIRECTIVE
+======================================================================
+
+Build KEN into a demonstrably reliable, bounded, evidence-driven autonomous system that can improve its own operational capabilities through controlled experimentation and verified learning. Complete the whole loop, not just the framework. Make improvements measurable, failures visible, memory trustworthy, tools governed, actions verifiable and recursion bounded.
+
+Work continuously and independently within authorization. Do not ask for routine supervision. Do not stop at documentation or plans. Do not claim unproven capabilities. Preserve the user's local work. Leave the repository in a truthful, tested, recoverable state.
+
+BEGIN NOW: inspect the repository and local Git state, establish the baseline, then execute the highest-value uncompleted phase. Continue until the mission stop conditions are met.
