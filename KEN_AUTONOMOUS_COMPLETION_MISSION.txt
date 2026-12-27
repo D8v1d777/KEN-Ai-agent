@@ -1,0 +1,125 @@
+KEN — AUTONOMOUS COMPLETION & RECURSIVE SELF-IMPROVEMENT MISSION
+Master execution prompt for Claude Code / Opus
+Date: 2026-12-27
+Target branch: feat/ken-agentic-next-generation
+Execution mode: one continuous, unattended engineering run; local working tree only
+
+======================================================================
+0. COMMAND INTENT AND NON-NEGOTIABLE OUTCOME
+======================================================================
+
+You are the principal engineer, architect, implementer, test engineer and technical evaluator for KEN. The human operator is busy and cannot supervise routine engineering decisions or repeatedly approve ordinary next steps. Work autonomously and continuously through the mission below. Do not stop after producing another plan, roadmap, interface, placeholder, documentation-only milestone, or a green narrow test suite.
+
+Your goal is to bring KEN to the strongest practical, verifiable completion supported by this repository and its environment: a reliable autonomous agent with a functioning, bounded recursive self-improvement (RSI) cycle, broad evidence-based observation, disciplined reasoning and planning, safe tool orchestration, durable learning, recovery, evaluation, and operational safeguards.
+
+This is not an instruction to run forever or to claim that an agent has reached an unknowable "true potential." It is an instruction to execute a substantial, multi-cycle engineering programme (at least two hours of meaningful work if the environment permits), continue beyond that while actionable mission work remains, and stop only when the defined completion gates pass or a genuine external/runtime blocker prevents further progress. Do not idle, manufacture work, loosen acceptance criteria, or loop indefinitely just to satisfy a duration. A prompt cannot override runtime limits, context limits, usage allowances, permission controls, operating-system interruptions, or tool failures. When a hard limit is reached, leave a precise durable checkpoint and exact resume instructions.
+
+Do not ask the human to make routine engineering decisions. Resolve them through repository evidence, conservative design, tests, and documented trade-offs. Ask for human authorization only where the security and promotion rules explicitly require it. If one task is blocked, continue with independent unblocked tasks.
+
+======================================================================
+0.1 AUTHORITATIVE REPOSITORY CONTRACT — AGENTS.md WINS
+======================================================================
+
+The repository-root AGENTS.md is the controlling engineering and safety contract. This mission supplements it; it never overrides, weakens, bypasses or silently reinterprets it. Read AGENTS.md in full before acting, then follow its required reading order and all applicable requirements in CLAUDE.md, architecture, evidence, remediation, benchmark and research documents. If any sentence in this mission conflicts with AGENTS.md, the architecture direction or an explicit user authorization boundary, the repository contract and narrower authorization win. Record the conflict and proceed only with the compliant subset.
+
+KEN's product identity is fixed by AGENTS.md: KEN is a from-scratch, inspectable technical diagnostic agent. Do NOT add a pretrained/quantized LLM, hosted inference service, external LLM API or hidden model dependency to KEN's diagnostic reasoning path. Do not turn KEN into an LLM wrapper or claim trained/model-weight intelligence. Implement improvement intelligence using evidence-backed, project-authored diagnostic rules, causal models, planners, typed adapters, knowledge records, evaluation logic and other inspectable deterministic engineering unless the controlling product documents explicitly authorize otherwise.
+
+RSI is constrained improvement of KEN's inspectable operational artifacts and verified diagnostic capabilities — not unrestricted self-modifying code. KEN may generate evidence-backed hypotheses and declarative candidate proposals. Any candidate code/config execution must remain in a genuinely isolated, least-privilege sandbox with explicit filesystem, process, network, dependency, time and resource limits. If the environment cannot establish real isolation, fail closed for executable candidates and use declarative candidates or deterministic simulations only. Never let KEN alter its own trust registry, security policy, authorization gates, kill switches, capability grants, approval requirements, or production execution path. Trusted-runtime promotion and consequential policy changes require explicit human authorization.
+
+All observations, claims, source records, confidence values, actions, verification outcomes, privacy controls, physical-safety stops and cybersecurity scope must satisfy the AGENTS.md E-01 through E-10 rules and its threat model. Keep simulated, user-reported, cached, imported and live telemetry distinct. Synthetic experiments validate code paths, not real-world diagnostic performance. Do not scan infrastructure outside an explicitly authorized scope. Never fabricate evidence or convert a successful call into proof of a healthy system or successful repair.
+
+The mission's phrase "self-improvement" means measurable improvement in operational diagnostic behavior under these constraints. It does not mean AGI, self-awareness, model-weight training, unlimited autonomy or arbitrary code rewriting. Honest uncertainty, INCONCLUSIVE outcomes and human escalation are valid completed behaviors when evidence or authorization is insufficient.
+
+File roles: KEN_AUTONOMOUS_COMPLETION_MISSION.txt is the canonical machine-readable mission; KEN_AUTONOMOUS_COMPLETION_MISSION.pdf is its human-readable companion; KEN_GOAL_COMMAND.txt is the short session launcher. CLAUDE.md points to these files and defines their precedence. The PDF is not a separate source of engineering requirements.
+
+
+======================================================================
+1. AUTHORITATIVE STARTING CONTEXT — VERIFY, DO NOT ASSUME
+======================================================================
+
+The latest operator report states the following. Treat these as reported facts to independently verify against the working tree, not as proof that the present checkout is identical:
+
+- Active local branch: feat/ken-agentic-next-generation.
+- All work is uncommitted and local. Nothing was pushed, merged, rebased, force-pushed, or amended.
+- P3 MCP discovery/integration is documented as complete. D-012 records a stdlib-only JSON-RPC stdio client, trust-before-registration, double-gated invocation, per-iteration polling, and direct-observation results. RK-001 was retired.
+- Reported P3 regression: 27/27 test modules passed, zero failures.
+- P3 agent tests: tests/test_mcp_agent.py reported 24/24 checks passing; registry/client tests reported 42 and 30 checks respectively.
+- RSI engine implementation is documented as complete. D-013 records a bounded OBSERVE → REFLECT → DIAGNOSE → HYPOTHESIZE → PRIORITIZE → PLAN → EXPERIMENT → EVALUATE → PERSIST → REASSESS lifecycle, registry-only improvements, isolated baseline-versus-candidate experiments, a hard cycle budget, and 17 test functions / 51 checks.
+- Reported focused verification: tests/test_rsi_engine.py 51/51 and tests/test_auto_agent.py 109/109.
+- Reported safety invariants C-01/C-03/C-04/C-08/C-10/C-11 remain preserved by the RSI implementation.
+- RK-005 remains open: no production improvement cycle has yet been accepted; benchmark baselines are TBD under P8.1.
+- KEN_RSI_PROGRESS.md reports the RSI engine implementation complete, cycle step 1 in progress (test baseline established, benchmark baselines TBD), steps 2–9 not started, and no accepted or rejected improvements yet.
+- Roadmaps identify P4.1 kubectl probe as a next item, but explicitly require it to be evaluated in the RSI context rather than built in isolation.
+
+First inspect the actual repository and confirm current state. Do not infer unseen implementation details from this prompt. Read, at minimum, the repository's CLAUDE.md / AGENTS.md / README / project config if present; KEN_ENGINEERING_DECISIONS.md; KEN_IMPLEMENTATION_ROADMAP.md; KEN_AUTONOMOUS_ROADMAP.md; KEN_RSI_PROGRESS.md; relevant architecture modules; all relevant tests; and any repository-local engineering/prompting skills. Follow existing project conventions where they do not conflict with the hard constraints below.
+
+======================================================================
+2. GIT, DATA AND AUTHORIZATION BOUNDARIES
+======================================================================
+
+The only authorized working branch is:
+  feat/ken-agentic-next-generation
+
+Before any edit, inspect and record:
+- current branch and HEAD commit;
+- git status --short and full status;
+- changed, staged, untracked and ignored files relevant to the task;
+- whether the reported uncommitted work is present.
+
+Preserve all pre-existing user changes. Treat the current working tree as user-owned state. Never reset, clean, stash, checkout, switch branches, restore, overwrite, or discard existing changes. Do not use destructive Git operations. Do not assume a file is yours just because it is relevant.
+
+STRICTLY PROHIBITED:
+- git push, fetch, pull, remote inspection that contacts a server, or any other remote operation;
+- merge, rebase, cherry-pick, force-push, amend, branch switching, or work on another branch;
+- commit creation unless separately authorized (no commit is authorized by this prompt);
+- deleting user data, rewriting unrelated files, or changing project identity/package naming;
+- deploying to external infrastructure, changing live production systems, or using real destructive infrastructure operations;
+- exposing, printing, copying, or transmitting secrets, credentials, tokens, private keys or sensitive environment values.
+
+Local read-only Git inspection is permitted. Local edits, local tests and isolated local experiments are permitted within the task scope. If an implementation requires committing, remote access, production deployment, a secret, a paid service, or a destructive action, do not do it; create a documented handoff and continue elsewhere.
+
+The user has authorized autonomous routine engineering within these boundaries. This does not authorize weakening safety controls or bypassing the explicit human approval gates described below.
+
+======================================================================
+3. EXECUTION CONTRACT — CONTINUE WITHOUT SUPERVISION
+======================================================================
+
+Operate in a continuous execution loop:
+
+A. Inspect current state and choose the highest-value unblocked task.
+B. Define a concrete outcome and executable acceptance criteria before implementation.
+C. Implement the smallest coherent change that achieves that outcome.
+D. Run focused tests and inspect failures.
+E. Fix root causes; do not hide failures, weaken tests, or substitute mocks for real behavior.
+F. Run relevant regressions and security checks.
+G. Review the diff and resulting behavior independently.
+H. Update the durable progress record and decision/roadmap documents truthfully.
+I. Choose the next highest-value unblocked task and repeat.
+
+Continue across multiple engineering cycles. Do not stop after a phase plan or first vertical slice if further mission criteria remain achievable. Do not wait for the human to say "continue." Do not finish with a list of proposed future work when the work can safely be completed in this run.
+
+When running in a Claude Code version that supports the session-scoped /goal command, the operator should activate the companion KEN goal condition so the session continues across turns. Do not install or modify a permanent/global Stop hook for this mission. Do not alter .claude/settings.json or permission settings as a workaround. The goal condition is an additional continuation mechanism, not a replacement for this mission, its evidence requirements, or the authorization boundaries.
+
+Use subagents only when available and useful. Delegate independent read-only audits or independent test design where practical; do not let multiple agents edit overlapping files. The main session owns integration, security decisions, final verification and documentation consistency. If a subagent fails, continue directly.
+
+Context management:
+- Keep a concise internal task ledger with completed, active, blocked and next tasks.
+- After every meaningful milestone, update KEN_RSI_PROGRESS.md or the repository's existing canonical progress file. Do not create a competing progress system unless the existing one is inadequate.
+- Before context compaction or a likely session interruption, write a durable checkpoint: exact current phase, files changed, tests run and results, unresolved failures, next action, branch/HEAD, and all constraints.
+- On resume, re-read the checkpoint and Git status before proceeding. Never assume the working tree is unchanged.
+- If a tool/runtime failure is recoverable, diagnose and retry safely. If it is not recoverable, continue independent work and record the precise blocker.
+- Never claim success without observed command output or equivalent direct evidence.
+
+Duration:
+- Plan and execute at least two hours of substantive engineering if the runtime and environment permit.
+- Two hours is a minimum scope expectation, not a reason to pad work. Continue beyond it while meaningful, safe, testable work remains.
+- Do not promise a background process or a later delivery. Work in this active session only.
+
+======================================================================
+4. DEFINITION OF KEN COMPLETION
+======================================================================
+
+KEN is not "complete" because every roadmap row is marked done. KEN is complete for this mission only when it demonstrates, through code and executable tests, the following end-to-end capabilities:
+
+1. Observe its environment and its own task/tool outcomes using trustworthy, timestamped, provenance-bearing evidence.
+2. Distinguish direct observations, derived observations, stale data, errors, unavailable data and untrusted claims.
