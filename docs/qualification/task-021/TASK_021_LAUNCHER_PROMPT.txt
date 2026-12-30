@@ -1,0 +1,37 @@
+TASK 021 LAUNCHER — ACQUIRE SPECIFICATION, THEN EXECUTE OFFLINE
+
+You are working on the existing local KEN project at:
+C:\Users\Administrator\ken
+
+Do not assume a Task 021 packet is already present. First acquire the authoritative task packet from the dedicated documentation branch, but keep it completely separate from the KEN working tree.
+
+ONLINE ACQUISITION (only if network access is available):
+1. Check whether C:\Users\Administrator\ken-task-021-spec already exists. Never delete, reset, overwrite, or reuse a non-empty directory without inspecting it. If it already exists and is not the expected packet clone, choose a new unused sibling directory such as ken-task-021-spec-2.
+2. Clone only the documentation branch into a separate staging directory:
+   git clone --single-branch --branch docs/task-021-windows-adapter-qualification https://github.com/D8v1d777/KEN-Ai-agent.git C:\Users\Administrator\ken-task-021-spec
+3. Verify the clone is on docs/task-021-windows-adapter-qualification and that these files exist under docs\qualification\task-021\:
+   - TASK_021_README.md
+   - TASK_021_SPEC.md
+   - TASK_021_EXECUTION_PROMPT.md
+   - TASK_021_ACCEPTANCE_MATRIX.md
+   - TASK_021_EVIDENCE_REPORT_TEMPLATE.md
+4. Read those five files completely. The expected documentation branch commit at publication is abc642cb2b8ef59264b3feda93f08e4095438de8. If branch HEAD differs, inspect and report the difference; do not silently substitute another task definition.
+5. Do not copy the documentation clone over the KEN project, do not use it as the source-code workspace, and do not switch the KEN working branch.
+
+OFFLINE EXECUTION:
+1. Once the task packet is acquired and inspected, network access is not required for Task 021. Disconnect the machine if the operator requires an offline run.
+2. If the system is already offline and the packet has not been transferred locally, stop with BLOCKED. Do not pretend Git clone/fetch can work offline. Ask for the ZIP packet to be transferred from an online machine.
+3. Use the local packet directory only as the task specification source. Use C:\Users\Administrator\ken as the existing KEN implementation workspace.
+4. Follow TASK_021_EXECUTION_PROMPT.md and TASK_021_SPEC.md exactly. The local KEN AGENTS.md is controlling; CLAUDE.md is supplemental.
+
+NON-NEGOTIABLE SCOPE AND HONESTY:
+- Task 021 is one live, read-only integration qualification for one existing Windows adapter capability. It is not a broad rewrite or feature-development mission.
+- Read all controlling documents and inspect the actual current adapter source before deciding which capability exists. Never invent function names, APIs, capabilities, expected output, or code.
+- Preserve the local branch feat/ken-agentic-next-generation, HEAD, all existing modified/untracked files, and stash state.
+- No branch switching, staging, committing, pushing, fetching, pulling, merging, rebasing, worktrees, reset, clean, stash, restore, or destructive operations in the KEN workspace.
+- No mocks, fixtures, simulations, monkeypatches, canned output, placeholder code, or synthetic observations may count as live evidence.
+- Do not add dependencies, require admin, access secrets, mutate Windows settings, or require Internet/cloud for the selected probe.
+- If the actual Windows host or a suitable existing read-only capability is unavailable, report BLOCKED. Do not create a new capability to force a pass.
+- Record every command actually executed, exit code, source reference, test result and evidence classification. Missing evidence is NOT TESTED or BLOCKED.
+- Do not claim zero defects or production readiness.
+- Stop after Task 021's evidence report. Do not start Task 022.
