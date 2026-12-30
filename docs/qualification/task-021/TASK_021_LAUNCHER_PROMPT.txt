@@ -1,0 +1,60 @@
+TASK 021 LAUNCHER — FETCH TASK DOCUMENTATION FROM MAIN, WORK ON FEATURE BRANCH
+
+KEN workspace:
+C:\Users\Administrator\ken
+
+Required local implementation branch:
+feat/ken-agentic-next-generation
+
+Task packet path on GitHub main:
+docs/qualification/task-021/
+
+Repository:
+D8v1d777/KEN-Ai-agent
+
+IMPORTANT: The operator explicitly authorizes exactly one remote operation to retrieve this task packet: git fetch --no-tags origin main. This is not permission to clone, pull, merge, switch branches, or fetch anything else.
+
+PHASE 0 — LOCAL PRESERVATION
+1. Begin in C:\Users\Administrator\ken.
+2. Record current branch, HEAD, full status, staged/modified/untracked file lists, and stash list.
+3. Confirm branch is feat/ken-agentic-next-generation. If not, stop. Do not switch.
+4. Verify the configured remote named origin points to D8v1d777/KEN-Ai-agent. Validate it without printing embedded credentials, tokens or secrets. If it is not this repository, stop.
+
+PHASE 1 — ONE AUTHORIZED FETCH
+1. Run exactly:
+   git fetch --no-tags origin main
+2. If denied, blocked, or failed, stop with BLOCKED. Do not retry, use clone, curl, wget, browser automation, scripts, alternate remotes, partial-fetch tricks, or smaller requests. Ask the operator to provide the packet locally.
+3. Verify current branch, HEAD, index, working tree, stash and branch refs have not changed. Only FETCH_HEAD may be updated by this authorized operation.
+4. Verify these seven documents exist in FETCH_HEAD:
+   docs/qualification/task-021/TASK_021_README.md
+   docs/qualification/task-021/TASK_021_SPEC.md
+   docs/qualification/task-021/TASK_021_EXECUTION_PROMPT.md
+   docs/qualification/task-021/TASK_021_LAUNCHER_PROMPT.txt
+   docs/qualification/task-021/TASK_021_ACCEPTANCE_MATRIX.md
+   docs/qualification/task-021/TASK_021_EVIDENCE_REPORT_TEMPLATE.md
+   docs/qualification/task-021/TASK_021_SHA256SUMS.txt
+5. Extract only the task directory to a separate staging folder outside KEN, e.g.:
+   C:\Users\Administrator\ken-task-021-spec
+   Check the destination first. Never overwrite or delete an existing directory. If occupied, inspect and choose a new unused directory.
+6. Use git archive --format=zip against FETCH_HEAD to extract only docs/qualification/task-021/. Do not checkout or merge main.
+7. Verify SHA-256 values using Get-FileHash -Algorithm SHA256. Stop if any mismatch.
+8. Read all task documents completely.
+
+PHASE 2 — EXECUTE IN THE EXISTING FEATURE WORKSPACE
+1. Keep the source workspace at C:\Users\Administrator\ken on feat/ken-agentic-next-generation.
+2. Local AGENTS.md controls safety; CLAUDE.md is supplemental.
+3. Follow TASK_021_SPEC.md and TASK_021_EXECUTION_PROMPT.md exactly.
+4. Begin with read-only inspection and source baseline.
+5. Qualify exactly one existing read-only Windows adapter capability on the actual Windows host.
+6. No invented functions, APIs, probes, fixtures or fake telemetry.
+7. No administrator elevation, external network, cloud, host mutation, new dependencies or unrelated refactors.
+8. Preserve all previous local changes and stash.
+9. The only authorized network operation remains the single fetch in Phase 1. No more remote operations.
+10. Stop after the evidence report. Do not start Task 022.
+
+HONESTY REQUIREMENT
+- Do not manufacture code, test output, observations, measured values or success claims.
+- Never label mocks/fixtures/simulations as live integration.
+- Missing evidence is NOT TESTED or BLOCKED.
+- If the environment cannot run a real Windows probe, report BLOCKED rather than inventing a solution.
+- Never declare KEN production-ready from this one task.
