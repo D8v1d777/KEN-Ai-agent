@@ -14,7 +14,7 @@ The authoritative packet is in docs/qualification/task-015/ on main. Acquire onl
 6. Do not fetch another ref. Do not pull, clone, checkout, switch branches, merge, cherry-pick, rebase, push or create a worktree.
 7. Confirm current branch and HEAD are unchanged after fetch. The fetch is for reading the task packet only.
 8. Extract only docs/qualification/task-015/ from FETCH_HEAD into a separate staging directory outside the KEN working tree. Do not extract task documents into the KEN source tree.
-9. Read all six packet documents completely. Verify they are from the fetched main commit. If a required file is missing or content is inconsistent, stop BLOCKED.
+9. Read all seven files in docs/qualification/task-015 completely: README, specification, execution plan, acceptance matrix, this execution prompt, evidence report template and launcher prompt. Verify they are from the fetched main commit. If a required file is missing or content is inconsistent, stop BLOCKED.
 
 If the one authorized fetch is blocked or fails, stop and request a local packet transfer. Do not retry using curl, wget, scripts, alternate remotes, clones, browser automation, another ref, or a workaround.
 
