@@ -2,21 +2,29 @@
 
 You are executing Task 015 — Machine-Readable Task Progress and Lifecycle Reporting.
 
-The authoritative packet is in docs/qualification/task-015/ on main. Acquire only this folder, then do all KEN implementation work on the existing local feature branch.
+The authoritative packet is stored in `docs/qualification/task-015/` on the repository's `main` branch. Use the existing local KEN checkout; do not create a second full clone. The operator has explicitly authorized one narrowly scoped, read-only fetch of `origin/main` solely to read this packet. This is a one-time exception for Task 015 packet retrieval only; it does not authorize any other remote operation.
 
-## 1. Acquire the task packet
+## 1. Acquire the task packet from main without creating local copies
 
 1. Start in the existing KEN repository. Do not clone another copy.
-2. Before any network operation, record branch, full HEAD, status, staged/unstaged changes, untracked files and stash list.
-3. Verify the active branch is exactly feat/ken-agentic-next-generation. If not, stop.
-4. Verify the configured origin points to D8v1d777/KEN-Ai-agent without printing embedded credentials.
-5. Exactly one remote read is authorized for packet acquisition: git fetch --no-tags origin main.
+2. Before any network operation, record the repository root, branch, full HEAD, porcelain status, staged/unstaged changes, untracked files and stash list.
+3. Verify the active branch is exactly `feat/ken-agentic-next-generation`. If it is not, stop.
+4. Verify the configured origin points to `D8v1d777/KEN-Ai-agent` without printing embedded credentials.
+5. The operator has authorized exactly one remote read: `git fetch --no-tags origin main`.
 6. Do not fetch another ref. Do not pull, clone, checkout, switch branches, merge, cherry-pick, rebase, push or create a worktree.
-7. Confirm current branch and HEAD are unchanged after fetch. The fetch is for reading the task packet only.
-8. Extract only docs/qualification/task-015/ from FETCH_HEAD into a separate staging directory outside the KEN working tree. Do not extract task documents into the KEN source tree.
-9. Read all seven files in docs/qualification/task-015 completely: README, specification, execution plan, acceptance matrix, this execution prompt, evidence report template and launcher prompt. Verify they are from the fetched main commit. If a required file is missing or content is inconsistent, stop BLOCKED.
+7. Confirm the current branch and full HEAD are unchanged after the fetch. The fetch is only to make the Task 015 packet available locally in Git's object database.
+8. Do not extract the packet to a staging directory and do not create duplicate copies. Verify the seven expected paths with `git ls-tree -r --name-only FETCH_HEAD -- docs/qualification/task-015`. Read each file directly from the fetched commit using `git show FETCH_HEAD:docs/qualification/task-015/<exact-filename>`.
+9. Read all seven files completely:
+   - `TASK_015_README.md`
+   - `TASK_015_SPEC.md`
+   - `TASK_015_EXECUTION_PLAN.md`
+   - `TASK_015_ACCEPTANCE_MATRIX.md`
+   - `TASK_015_EXECUTION_PROMPT.md`
+   - `TASK_015_EVIDENCE_REPORT_TEMPLATE.md`
+   - `TASK_015_LAUNCHER_PROMPT.txt`
+10. Verify the files came from the fetched `FETCH_HEAD` commit and that all seven are present and readable. If any is missing, unreadable, truncated or inconsistent, stop and report BLOCKED. Do not substitute a remembered or locally guessed version.
 
-If the one authorized fetch is blocked or fails, stop and request a local packet transfer. Do not retry using curl, wget, scripts, alternate remotes, clones, browser automation, another ref, or a workaround.
+If the one authorized fetch is blocked or fails, stop and report the exact failure. Do not retry with a clone, pull, another remote, curl, wget, browser automation or another workaround.
 
 ## 2. Critical corrections and anti-fabrication rules
 
@@ -43,14 +51,16 @@ AGENTS.md is the top-level engineering and safety contract. Do not weaken:
 - privacy and least privilege;
 - bounded execution and failure integrity.
 
+The single packet fetch described in §1 is the only operator-authorized exception to the previous no-remote-operation restriction. It does not authorize source publication, Git history changes, branch changes or any additional network access. Do not edit AGENTS.md or CLAUDE.md to make this exception permanent.
+
 This task does not authorize changes to trust registries, security policy, approval requirements, repair behavior, kill switches or production execution safeguards.
 
 ## 4. Preserve the workspace
 
-The only allowed Git/network operation is the single packet fetch in section 1. Do not:
+The only allowed Git/network operation is the single packet fetch in §1. Do not:
 - switch branches or checkout files;
 - stage, commit, push, pull, merge, cherry-pick or rebase;
-- create a worktree;
+- create a worktree or a second clone;
 - reset, clean, stash, restore, discard or amend;
 - modify the stash;
 - alter remotes or Git configuration.
