@@ -1,37 +1,29 @@
 # KEN Task 021 — Windows Adapter Live Integration Qualification
 
-**Status:** Newly authored task specification; it did not previously exist.
+**Status:** Newly authored specification; it did not previously exist as a numbered task in the repository.
 **Purpose:** Qualify one already-implemented, read-only Windows adapter capability on the actual Windows host.
-**Mode:** Local/offline-capable after the packet has been acquired.
+**Mode:** Local/offline-capable after packet transfer.
 **Scope:** One existing adapter capability; no feature expansion.
 
 ## Packet files
 
-- TASK_021_SPEC.md — controlling task requirements and acceptance criteria.
+- TASK_021_SPEC.md — controlling requirements and acceptance criteria.
 - TASK_021_EXECUTION_PROMPT.md — Claude Code execution instructions.
-- TASK_021_ACCEPTANCE_MATRIX.md — evidence and result classifications.
+- TASK_021_LAUNCHER_PROMPT.txt — local-only packet setup and launch instructions.
+- TASK_021_ACCEPTANCE_MATRIX.md — evidence classifications and pass criteria.
 - TASK_021_EVIDENCE_REPORT_TEMPLATE.md — final report structure.
+- TASK_021_SHA256SUMS.txt — integrity manifest for the packet files (not self-checksummed).
 
-The local KEN workspace's AGENTS.md and CLAUDE.md remain controlling. This task packet cannot weaken either.
+The local KEN repository's AGENTS.md and CLAUDE.md remain controlling.
 
-## Repository and branch
+## Local/offline setup
 
-Repository: https://github.com/D8v1d777/KEN-Ai-agent
+Do not clone or fetch this task branch. The operator supplies a ZIP packet directly.
 
-Branch: docs/task-021-windows-adapter-qualification
+1. Download the supplied ZIP while connected to the file-transfer channel.
+2. Extract it to a separate directory, preferably C:\Users\Administrator\ken-task-021-spec.
+3. Use C:\Users\Administrator\ken-task-021-spec\TASK_021 as the task source.
+4. Verify each file using Get-FileHash -Algorithm SHA256 and TASK_021_SHA256SUMS.txt.
+5. The machine can then be disconnected. Task 021 does not require network access.
 
-Files: docs/qualification/task-021/
-
-This is a documentation-only branch. It is not the user's local implementation branch. Do not use it as the KEN code workspace or switch the local KEN branch to it.
-
-## Obtain for offline use
-
-Cloning/fetching requires a network connection. It is impossible to fetch from GitHub while entirely offline. While connected, clone the packet into a separate staging directory:
-
-    git clone --single-branch --branch docs/task-021-windows-adapter-qualification https://github.com/D8v1d777/KEN-Ai-agent.git C:\Users\Administrator\ken-task-021-spec
-
-Then work offline using docs\qualification\task-021\ from that staging clone, or transfer the ZIP bundle supplied with this task packet. Never clone over, reset, replace, or switch the existing KEN workspace.
-
-## Honesty requirement
-
-Never invent code, observations, command output, hardware measurements, test counts, source references, or pass results. If the real Windows host or a required capability is unavailable, report BLOCKED or NOT TESTED. Mocks, fixtures, simulations, canned outputs, and placeholders cannot count as live integration evidence.
+Never extract over, replace, reset, or switch the KEN implementation workspace at C:\Users\Administrator\ken.
