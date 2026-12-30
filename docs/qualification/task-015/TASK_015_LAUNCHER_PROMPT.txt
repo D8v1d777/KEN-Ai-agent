@@ -1,9 +1,12 @@
-Execute Task 015 — Machine-Readable Task Progress and Lifecycle Reporting.
+TASK 015 — RUN FROM MAIN STORAGE
 
-Read docs/qualification/task-015/TASK_015_README.md, TASK_015_SPEC.md, TASK_015_EXECUTION_PLAN.md, TASK_015_ACCEPTANCE_MATRIX.md, TASK_015_EXECUTION_PROMPT.md and TASK_015_EVIDENCE_REPORT_TEMPLATE.md completely.
+Main is the authoritative storage location for the seven Task 015 documents:
+https://github.com/D8v1d777/KEN-Ai-agent/tree/main/docs/qualification/task-015/
 
-Use the exact execution boundaries in TASK_015_EXECUTION_PROMPT.md. First preserve and verify the existing local feature branch and working tree, then perform Stage 015-A read-only source forensics and baseline. Do not invent local paths, APIs, task history, event schemas or test results. If an older local Task 015 artifact conflicts with this newly approved specification, stop and report the exact conflict before implementation.
+Do not ask the operator to download or manually copy these files. Do not make a second full clone: use the existing local KEN checkout at C:\Users\Administrator\ken so its feature-branch changes and untracked files remain intact.
 
-Proceed through 015-B to 015-F only when each gate's actual evidence passes. Use the real task runner and real event producer/serializer/consumer path. Never manually fabricate a success event stream or treat model narration as runtime evidence. Preserve existing user changes and Git state. Do not commit, push, merge or start another task.
+The operator has explicitly authorized exactly one remote read for this packet: git fetch --no-tags origin main. This is a one-time exception for packet retrieval only. Do not pull, clone, switch branches, checkout files, push, merge, rebase, commit, create a worktree, reset, clean, stash or perform any other remote operation.
 
-Complete the evidence report and stop.
+After verifying the local branch is feat/ken-agentic-next-generation and capturing the full Git state, run the single authorized fetch. Verify all seven files under docs/qualification/task-015 in FETCH_HEAD. Read them directly using git show FETCH_HEAD:docs/qualification/task-015/<filename>; do not extract or create duplicate files. If the fetch or any file read fails, stop BLOCKED and report the exact reason.
+
+Then follow TASK_015_EXECUTION_PROMPT.md exactly. Begin with Stage 015-A read-only forensic work. Preserve all existing local changes and the stash. Do not edit source or begin 015-B until 015-A is reviewed and its gate passes. Evidence before claims; never invent paths, tests, event records or results.
