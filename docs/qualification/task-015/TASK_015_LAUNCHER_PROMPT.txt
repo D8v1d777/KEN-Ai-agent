@@ -1,0 +1,9 @@
+Execute Task 015 — Machine-Readable Task Progress and Lifecycle Reporting.
+
+Read docs/qualification/task-015/TASK_015_README.md, TASK_015_SPEC.md, TASK_015_EXECUTION_PLAN.md, TASK_015_ACCEPTANCE_MATRIX.md, TASK_015_EXECUTION_PROMPT.md and TASK_015_EVIDENCE_REPORT_TEMPLATE.md completely.
+
+Use the exact execution boundaries in TASK_015_EXECUTION_PROMPT.md. First preserve and verify the existing local feature branch and working tree, then perform Stage 015-A read-only source forensics and baseline. Do not invent local paths, APIs, task history, event schemas or test results. If an older local Task 015 artifact conflicts with this newly approved specification, stop and report the exact conflict before implementation.
+
+Proceed through 015-B to 015-F only when each gate's actual evidence passes. Use the real task runner and real event producer/serializer/consumer path. Never manually fabricate a success event stream or treat model narration as runtime evidence. Preserve existing user changes and Git state. Do not commit, push, merge or start another task.
+
+Complete the evidence report and stop.
