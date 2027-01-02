@@ -16,7 +16,7 @@ The connected GitHub main branch was inspected at the 2027-01-02 baseline commit
 
 The implementation checkout is expected at:
 
-C:\\Users\\Administrator\\ken
+C:\Users\Administrator\ken
 
 Before cloning, editing, running project commands or delegating any work:
 
@@ -52,7 +52,10 @@ if ($LASTEXITCODE -ne 0) {
 }
 $specHead = git -C $specDir rev-parse HEAD
 $specBranch = git -C $specDir branch --show-current
+$specRemote = git -C $specDir remote get-url origin
 $specStatus = git -C $specDir status --short
+if ($specBranch -ne 'main') { throw "Expected main, found $specBranch" }
+if ($specRemote -ne 'https://github.com/D8v1d777/KEN-Ai-agent.git') { throw "Unexpected specification origin: $specRemote" }
 Write-Host "SPEC_DIR=$specDir"
 Write-Host "SPEC_BRANCH=$specBranch"
 Write-Host "SPEC_HEAD=$specHead"
@@ -82,7 +85,7 @@ git log -1 --oneline
 Get-ChildItem -Force
 ```
 
-Verify whether the reported branch and HEAD still exist locally. Preserve all existing staged, unstaged, untracked and ignored user work. Do not switch branch, reset, clean, stash, restore or overwrite files. If the current checkout is absent or does not contain the reported implementation, stop implementation and report what is actually present. The docs-only main clone is not a substitute for source code.
+Verify whether the reported branch and HEAD still exist locally. Preserve all existing staged, unstaged, untracked and ignored user work. Do not switch branch, reset, clean, stash, restore or overwrite files. If the current checkout is absent or does not contain the reported implementation, stop implementation and report what is actually present. The specification clone is not a substitute for the local implementation source tree.
 
 ## 4. Mandatory reading order
 
@@ -179,7 +182,6 @@ When the preferred task path fails:
 - A fallback must not bypass pairing, OS permission, target authorization, authentication, TLS verification, privacy controls, physical-safety stops or human approval.
 - If the fallback is only a simulation or user-guided instruction, keep the evidence labelled simulated or user-reported; do not upgrade it to live telemetry.
 - If both routes fail, continue unrelated safe tasks and leave the failed task blocked with an exact prerequisite.
-- Never bypass pairing, permission, target authorization, human approval, TLS validation, tests or safety controls.
 - Never invent a test result or substitute simulated telemetry for live data.
 
 Examples:
@@ -261,8 +263,8 @@ If any gate fails, report `NOT RELEASE READY`, keep working on independent tasks
 
 - Work only in the already-existing, user-authorized implementation branch verified at startup.
 - Preserve all pre-existing changes.
-- The temporary main clone is read-only reference material after cloning.
-- Do not copy docs-only main over the implementation checkout.
+- The temporary specification clone is read-only reference material after cloning.
+- Do not copy the specification clone over the implementation checkout.
 - Do not switch branches, reset, clean, stash, restore or overwrite user changes.
 - Do not commit, push, merge, rebase, amend, deploy or create a release artifact unless the repository contract and a specific later authorization permit it.
 - No remote operations other than the explicitly requested isolated clone of this specification bundle.
