@@ -7,11 +7,11 @@
 
 Wi-Fi, Bluetooth, NFC, Thread, Zigbee, Matter, infrared and proprietary RF are not one interchangeable protocol. Radios, application protocols, pairing models, operating-system permissions, device firmware, vendor APIs and exposed data differ. A device may have a radio but expose no diagnostic interface. Some capabilities require a gateway, controller, coordinator, transceiver or vendor credential. Others are intentionally inaccessible.
 
-KEN must therefore implement a **capability-based adapter architecture**, publish a per-device support matrix and return \`unsupported\` when an actual interface is absent. Do not promise discovery or inspection of every nearby device. This is consistent with NIST's device identification, data protection, logical interface access and authorized configuration capabilities.
+KEN must therefore implement a **capability-based adapter architecture**, publish a per-device support matrix and return `unsupported` when an actual interface is absent. Do not promise discovery or inspection of every nearby device. This is consistent with NIST's device identification, data protection, logical interface access and authorized configuration capabilities.
 
 ## 2. Scope and authorization
 
-Each session begins with a user-selected target or an explicitly scoped local environment. Default scope is the local host and, where relevant, the configured gateway. Any additional target requires the user to identify it and attest that they own or are authorized to diagnose it. Scope expires with the case/session unless renewed.
+Each session begins with a user-selected target or an explicitly scoped local environment. Default scope is the local host. Gateway inspection requires an explicit gateway selection; service discovery on a local link requires the user to approve the exact local-link scope and discovery duration. Any additional target requires the user to identify it and attest that they own or are authorized to diagnose it. Scope expires with the case/session unless renewed. Discovery must be visible, time-bounded, rate-limited and cancellable; never build background neighborhood surveillance.
 
 Prohibited: scanning public or unrelated networks; passive collection of unrelated device data; credential guessing; bypassing pairing or authentication; spoofing devices; stealth access; extracting private keys; packet interception for third-party traffic; changing configuration without exact approval; automatic firmware updates; factory resets; lock/alarm bypass; or exploiting device vulnerabilities.
 
@@ -21,7 +21,7 @@ The goal is interoperable diagnostics, not covert surveillance or remote access 
 
 Every adapter must publish a versioned manifest:
 
-- \`adapter_id\`, version, vendor/protocol and protocol version.
+- `adapter_id`, version, vendor/protocol and protocol version.
 - Supported OS, runtime, hardware/radio and device families.
 - Discovery method and exact target-scope rules.
 - Required OS permissions, user consent and pairing state.
@@ -53,11 +53,11 @@ Wi-Fi is a link/network access technology, not a universal device-inspection API
 
 ### 4.2 Bluetooth Classic / Bluetooth Low Energy
 
-Bluetooth security is built from pairing, bonding, device authentication, encryption and message integrity. BLE GATT is a structured service/characteristic interface; not every device exposes useful or readable characteristics.
+Bluetooth security distinguishes pairing, bonding, device authentication, encryption and message integrity. BLE GATT is a structured service/characteristic interface; not every device exposes useful or readable characteristics. Advertisement data may contain rotating or privacy-sensitive identifiers; minimize collection, do not build persistent nearby-device profiles, and do not assume an advertised device is owned by the user.
 
 **First release target:** user-triggered discovery of a selected device and read-only access to explicitly documented, readable GATT characteristics after the required permission/pairing/authentication. Do not attempt to bypass pairing or enumerate/write unknown characteristics.
 
-On Android 12+, the relevant platform permissions include \`BLUETOOTH_SCAN\`, \`BLUETOOTH_ADVERTISE\` when advertising is needed and \`BLUETOOTH_CONNECT\` when connecting to paired devices. Use the Android Companion Device Manager where appropriate. Ask for permission only when the selected feature needs it.
+For apps targeting Android 12 (API level 31) or higher, Android documents `BLUETOOTH_SCAN` for discovery, `BLUETOOTH_ADVERTISE` only when making the phone discoverable, and `BLUETOOTH_CONNECT` when communicating with paired devices. Location permission requirements depend on whether scan results are used to derive physical location and on the platform/version. Use the Android Companion Device Manager where appropriate. Declare and request only the permissions the selected capability actually needs; confirm current platform guidance before implementation.
 
 **Fallback:** Android/Windows Bluetooth settings, vendor app diagnostics or a user-exported sanitized device report. If the device does not expose a supported service, say so plainly.
 
@@ -71,9 +71,9 @@ NFC commonly exchanges short-range application data. NFC Forum NDEF provides a s
 
 ### 4.4 Matter
 
-Matter is an IP-based application-layer smart-home standard using existing networking technologies including BLE for setup and Wi-Fi, Thread or Ethernet for connectivity. Commissioning and access are governed by a fabric/security model. A generic Wi-Fi or BLE scanner is not a substitute for a Matter controller.
+Matter is an IP-based application-layer smart-home standard with versioned commissioning and transport behavior. The Connectivity Standards Alliance announced Matter 1.6 in June 2026, including NFC-based commissioning additions; earlier versions and device capabilities differ. Commissioning and access are governed by a fabric/security model. A generic Wi-Fi, BLE or NFC scanner is not a substitute for a maintained Matter controller. Pin the exact specification, SDK and device version at implementation time rather than assuming one commissioning path applies to every Matter device.
 
-**Later-stage target:** integrate a maintained Matter controller/SDK, operate only on devices commissioned to a fabric the user administers, expose typed read-only clusters first and require explicit consent for supported control actions. Pin protocol/SDK versions and test multi-admin, fabric membership, offline and permission-denied cases.
+**Later-stage target:** integrate a maintained Matter controller/SDK, operate only on devices commissioned to a fabric the user administers, expose typed read-only clusters first and require explicit consent for supported control actions. Pin and record the protocol/SDK/device versions; test multi-admin, fabric membership, NFC/BLE commissioning where supported, offline and permission-denied cases.
 
 **Fallback:** use the user's existing Matter controller/hub or manufacturer app to export device status. Do not attempt commissioning without the owner.
 
@@ -106,18 +106,22 @@ Use stable internal case-scoped identifiers rather than globally profiling nearb
 
 Each adapter must implement a typed failure map:
 
-- Missing radio/driver → \`unsupported\`; offer vendor OS settings or a guided user observation.
-- Permission denied → \`permission_required\`; offer a single explanation and allow cancellation.
-- Pairing/authentication failure → \`authentication_required\`; use owner-controlled pairing UI or vendor documentation.
-- No public API/service → \`no_supported_interface\`; ask for a sanitized official export.
-- Device offline → \`unavailable\`; suggest a safe power/network status check, not repeated active probes.
-- Unknown protocol/model → \`unknown_device\`; collect only user-provided model details and stop device interrogation.
-- SDK/simulator unavailable → deterministic fixture path, tagged \`simulated\`.
+- Missing radio/driver → `unsupported`; offer vendor OS settings or a guided user observation.
+- Permission denied → `permission_required`; offer a single explanation and allow cancellation.
+- Pairing/authentication failure → `authentication_required`; use owner-controlled pairing UI or vendor documentation.
+- No public API/service → `no_supported_interface`; ask for a sanitized official export.
+- Device offline → `unavailable`; suggest a safe power/network status check, not repeated active probes.
+- Unknown protocol/model → `unknown_device`; collect only user-provided model details and stop device interrogation.
+- SDK/simulator unavailable → deterministic fixture path, tagged `simulated`.
 - Unexpected write/side effect → stop, persist event and invoke the documented rollback/incident path where safe.
 
 No fallback may bypass user authorization, device authentication or platform permission controls.
 
 ## 8. Test matrix
+
+The first integration target is read-only. A successful connection is not a passed diagnostic check: the adapter must return a typed, scoped observation with provenance and independently interpretable status. An adapter must not silently broaden its scope when the selected device or service is missing.
+
+For each real-device smoke test, record the specific hardware model/revision, firmware, host OS/build, adapter and SDK versions, permissions, selected scope, test procedure, expected outcome, observed outcome and data redactions. A test on one model does not qualify an entire protocol family.
 
 For each adapter test:
 - supported protocol/version and known unsupported versions;
