@@ -2,6 +2,8 @@
 
 ## Delivery and release handoff
 
+**Claude Code launcher:** [KEN_DELIVERY_START_HERE.txt](KEN_DELIVERY_START_HERE.txt)
+
 The canonical delivery-stage specification is in [docs/delivery/README.md](docs/delivery/README.md).
 
 Read these documents in order:
