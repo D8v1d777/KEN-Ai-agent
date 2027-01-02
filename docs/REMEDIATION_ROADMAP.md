@@ -1,3 +1,7 @@
+> **Delivery-stage pointer (2027-01-02):** The canonical release programme is now [docs/delivery/RELEASE_DELIVERY_ROADMAP.md](delivery/RELEASE_DELIVERY_ROADMAP.md). This P0/P1/P2 file remains the technical remediation reference. The delivery pack is a specification and handoff—not proof of implementation or release readiness. Current release decision: **NOT RELEASE READY / NOT VERIFIED** until the actual local implementation checkout passes the defined gates.
+
+---
+
 # KEN — P0/P1/P2 Engineering Remediation Roadmap
 
 This roadmap turns the previously identified engineering risks into reviewable work. Those findings are historical audit inputs, not proof that the current main-branch implementation has been re-inspected or reproduced. Before changing any implementation module, revalidate each finding against the exact target commit and write a failing test. This document is a target plan, not a claim that any item is implemented. Do not expand feature breadth until the P0 truth and safety contracts pass.
