@@ -49,7 +49,7 @@ Get-Content -Raw (Join-Path $specDir 'docs/delivery/README.md')
 
 5. Follow CLAUDE_DELIVERY_EXECUTION_MISSION.md strictly, subject to the local AGENTS.md and explicit authorization boundaries. The specification clone is read-only reference material. Do all actual implementation work only in the already-existing local implementation checkout after verifying its branch, HEAD, full Git status and source tree.
 
-6. Do not assume the local branch or reported HEAD still exists. Do not treat a docs-only main clone as the runnable implementation. If the local implementation checkout cannot be verified, stop implementation and produce an evidence-based blocker report.
+6. Do not assume the local branch or reported HEAD still exists. Do not treat the specification clone as the runnable implementation. If the local implementation checkout cannot be verified, stop implementation and produce an evidence-based blocker report.
 
 7. Follow DELIVERY_EXECUTION_PROTOCOL.md for task status, Definition of Ready/Done, task justification evidence, completion evidence, fallback and stop conditions. A source or formula is a design basis, not proof that a feature exists. Never invent tests, source support, benchmark results, live telemetry or completion.
 
