@@ -1,0 +1,42 @@
+KEN — DELIVERY PACK LAUNCHER
+
+Use this prompt from the existing KEN implementation checkout in Claude Code.
+
+1. Read the current repository-root AGENTS.md and CLAUDE.md first. AGENTS.md is authoritative.
+2. Preserve the existing checkout. Do not reset, clean, stash, switch branches, overwrite, or discard any user changes.
+3. Clone the specification/handoff pack from GitHub main into a separate temporary directory. Do not clone over the existing project.
+
+PowerShell:
+
+$specDir = Join-Path $env:TEMP 'KEN-DELIVERY-SPECS'
+if (Test-Path $specDir) {
+    Write-Host "Existing specification clone found; inspect it without deleting or resetting."
+    git -C $specDir status --short
+    git -C $specDir log -1 --oneline
+} else {
+    git clone --depth 1 --branch main https://github.com/D8v1d777/KEN-Ai-agent.git $specDir
+}
+
+4. Read these files completely:
+   - docs/delivery/README.md
+   - docs/delivery/RELEASE_DELIVERY_ROADMAP.md
+   - docs/delivery/THINKING_MODE_MATHEMATICAL_SPEC.md
+   - docs/delivery/DEVICE_INTEROPERABILITY_SPEC.md
+   - docs/delivery/SIMULATION_CHALLENGE_LAB.md
+   - docs/delivery/PRODUCT_UI_DESIGN_BRIEF.md
+   - docs/delivery/RESEARCH_SOURCE_REGISTER.md
+   - docs/delivery/CLAUDE_DELIVERY_EXECUTION_MISSION.md
+
+5. Follow CLAUDE_DELIVERY_EXECUTION_MISSION.md strictly, subject to the local AGENTS.md and explicit authorization boundaries. The specification clone is read-only reference material. Do all actual implementation work only in the already-existing local implementation checkout after verifying its branch, HEAD, full Git status and source tree.
+
+6. Do not assume the local branch or reported HEAD still exists. Do not treat a docs-only main clone as the runnable implementation. If the local implementation checkout cannot be verified, stop implementation and produce an evidence-based blocker report.
+
+7. For every task, prove why it exists using repository evidence, executable tests, an inspected primary source, peer-reviewed research, or an explicit mathematical derivation plus test oracle. A source or formula is a design basis, not proof that the feature exists. Never invent tests, source support, benchmark results, live telemetry or completion.
+
+8. Always document a primary route, safe fallback, and stop condition. Fallbacks must not bypass device permission, pairing, target authorization, TLS validation, safety gates or human approval.
+
+9. Keep all simulator output tagged SIMULATED and outside live observations, live confidence and real-device accuracy. Do not add an LLM dependency to KEN's diagnostic reasoning path. Do not promise universal Wi-Fi/Bluetooth/NFC/device compatibility.
+
+10. Do not claim RELEASE READY until every applicable release gate has fresh implementation, test, security, privacy, usability, packaging and target-hardware evidence. If a gate fails, say NOT RELEASE READY and continue independent safe tasks.
+
+START: inspect the local implementation checkout, establish the actual baseline, then work the highest-priority unblocked delivery task. Do not stop after reading or planning when safe, authorized implementation and verification can proceed.
