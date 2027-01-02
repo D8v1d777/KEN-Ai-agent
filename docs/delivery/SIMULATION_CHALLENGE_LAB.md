@@ -6,7 +6,7 @@
 
 ---
 
-## 1. Preferred browser environments
+## 1. Preferred no-login and local environments
 
 | Environment | Access/account status from available documentation | Best use | Limits / verification required |
 |---|---|---|---|
