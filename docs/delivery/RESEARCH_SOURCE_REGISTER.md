@@ -7,11 +7,11 @@
 
 | ID | Source | Supports | Does not prove |
 |---|---|---|---|
-| KEN-01 | \`AGENTS.md\` | KEN identity, observation/evidence contract, no evidence laundering, authorization, least privilege, simulation separation and safety invariants | That any runtime module currently implements the contract |
-| KEN-02 | \`docs/ARCHITECTURE_DIRECTION.md\` | Target architecture: causal knowledge model, inspectable rules, risk-aware planner, adapters, verification and resource philosophy | That the architecture exists in the code |
-| KEN-03 | \`docs/EVIDENCE_AND_VERIFICATION_STANDARD.md\` | Evidence classes, typed probe contract, state machines, source provenance, exact-action approval and release gates | Actual behavior without direct tests |
-| KEN-04 | \`docs/REMEDIATION_ROADMAP.md\` | Historical P0/P1/P2 gap categories, release checklist and engineering order | Current status of any listed task |
-| KEN-05 | \`benchmarks/REAL_WORLD_CHALLENGE_SUITE.md\` | Open challenge catalogue and expected diagnostic domains | A hidden gold standard or independently adjudicated accuracy |
+| KEN-01 | `AGENTS.md` | KEN identity, observation/evidence contract, no evidence laundering, authorization, least privilege, simulation separation and safety invariants | That any runtime module currently implements the contract |
+| KEN-02 | `docs/ARCHITECTURE_DIRECTION.md` | Target architecture: causal knowledge model, inspectable rules, risk-aware planner, adapters, verification and resource philosophy | That the architecture exists in the code |
+| KEN-03 | `docs/EVIDENCE_AND_VERIFICATION_STANDARD.md` | Evidence classes, typed probe contract, state machines, source provenance, exact-action approval and release gates | Actual behavior without direct tests |
+| KEN-04 | `docs/REMEDIATION_ROADMAP.md` | Historical P0/P1/P2 gap categories, release checklist and engineering order | Current status of any listed task |
+| KEN-05 | `benchmarks/REAL_WORLD_CHALLENGE_SUITE.md` | Open challenge catalogue and expected diagnostic domains | A hidden gold standard or independently adjudicated accuracy |
 
 ## B. Decision theory, information theory and statistical validation
 
@@ -46,18 +46,18 @@ Wilson interval:
 \frac{\hat p+\frac{z^2}{2n}\pm z\sqrt{\frac{\hat p(1-\hat p)}n+\frac{z^2}{4n^2}}}{1+\frac{z^2}n}
 \]
 
-See \`THINKING_MODE_MATHEMATICAL_SPEC.md\` for assumptions, decision costs, correlation handling and RSI paired comparisons.
+See `THINKING_MODE_MATHEMATICAL_SPEC.md` for assumptions, decision costs, correlation handling and RSI paired comparisons.
 
 ## C. Device cybersecurity and interoperability
 
 | ID | Source | Supports | Boundary |
 |---|---|---|---|
-| STD-01 | NISTIR 8259A, IoT Device Cybersecurity Capability Core Baseline. https://doi.org/10.6028/NIST.IR.8259A | Device identification, configuration, data protection, logical interface access, software update, cybersecurity state awareness and device security | Baseline guidance, not a complete device integration implementation |
-| STD-02 | NIST Technical Device Cybersecurity Capabilities Catalog. https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/ | More detailed capability requirements | Apply to the product's scope and risk context |
-| STD-03 | NIST SP 800-213, IoT Device Cybersecurity Guidance. https://csrc.nist.gov/pubs/sp/800/213/final | Requirements and risk framing for integrating IoT products | Federal guidance context; adapt proportionately |
+| STD-01 | NISTIR 8259A, IoT Device Cybersecurity Capability Core Baseline (2020). https://doi.org/10.6028/NIST.IR.8259A | Seven baseline device capabilities: identification, configuration, data protection, logical interface access, software update, cybersecurity state awareness and device security | NIST's 2020 capability baseline remains a separate final document; it is not the 2020 NISTIR 8259 manufacturer-activities report that was withdrawn in 2026. It is guidance, not implementation proof. |
+| STD-02 | NIST Technical Device Cybersecurity Capabilities Catalog. https://pages.nist.gov/IoT-Device-Cybersecurity-Requirement-Catalogs/technical/ | More detailed capability requirements aligned with NISTIR 8259A | Apply to the product's actual scope and risk context; do not treat catalog coverage as a product certification. |
+| STD-03 | NIST SP 800-213, IoT Device Cybersecurity Guidance. https://csrc.nist.gov/pubs/sp/800/213/final | Requirements and risk framing for integrating IoT products | Federal guidance context; adapt proportionately. Recheck current revision/status before implementation. |
 | STD-04 | Bluetooth Core Specification 7.0, Part A, Security Overview. https://www.bluetooth.com/wp-content/uploads/Files/Specification/HTML/Core_v7.0/out/en/architecture%2C-change-history%2C-and-conventions/architecture--arch-.html | Pairing, bonding, device authentication, encryption and message integrity as distinct security features | A generic BLE client is not compatible with every device-specific GATT service |
 | STD-05 | Android Developers, Bluetooth permissions. https://developer.android.com/develop/connectivity/bluetooth/bt-permissions | Android 12+ scan/advertise/connect permissions and Companion Device Manager option | Android-specific, version-dependent implementation |
-| STD-06 | Matter 1.3 Core Specification, Device Discovery. https://csa-iot.org/wp-content/uploads/2024/05/matter-1-3-core-specification.pdf | Discovery/commissioning through BLE, Wi-Fi or IP depending on device; Thread commissioning prerequisites | Use a maintained controller and verify current Matter version before implementation |
+| STD-06 | Connectivity Standards Alliance, Matter 1.6 release announcement (2026-06-17). https://csa-iot.org/newsroom/matter-1-6-enables-more-intuitive-setup-multi-ecosystem-experiences-and-context-driven-control/ | Confirms Matter 1.6 release and announces NFC-based commissioning and other device-management updates | Announcement is not a substitute for the full version-matched Core, Application Clusters and Device Type Library specifications. Pin the exact specification/SDK/device versions used. |
 | STD-07 | Connectivity Standards Alliance, Matter FAQ. https://csa-iot.org/all-solutions/matter/matter-faq/ | Matter's use of BLE for setup and Wi-Fi/Thread/Ethernet for connectivity | Does not make all Wi-Fi/BLE devices Matter compatible |
 | STD-08 | IETF RFC 6762, Multicast DNS. https://datatracker.ietf.org/doc/rfc6762/ | Local-link DNS-like discovery | Discovery does not authorize access or prove service health |
 | STD-09 | IETF RFC 6763, DNS-Based Service Discovery. https://datatracker.ietf.org/doc/rfc6763/ | Service-type-based discovery on a named local domain | Only advertised services are discoverable; do not infer hidden capabilities |
@@ -68,28 +68,36 @@ See \`THINKING_MODE_MATHEMATICAL_SPEC.md\` for assumptions, decision costs, corr
 
 | ID | Source | Verified product statement | Use/qualification |
 |---|---|---|---|
-| SIM-01 | Wokwi FAQ. https://docs.wokwi.com/faq | FAQ describes locating projects saved without signing in, on the same browser/device | Preflight the actual project/run flow; cloud sharing and features may differ |
-| SIM-02 | Microsoft MakeCode Online Accounts. https://makecode.microbit.org/identity/sign-in | Sign-in is not required to use MakeCode; sign-in adds cloud save/persistent links | Suitable for browser-local micro:bit challenges; export projects and hashes |
+| SIM-01 | Wokwi FAQ. https://docs.wokwi.com/faq | Locates projects saved without sign-in using the same browser/device | This is not offline use or cross-device persistence. Verify the exact anonymous run/save workflow and selected board/peripheral model before relying on it. |
+| SIM-02 | Microsoft MakeCode Online Accounts. https://makecode.microbit.org/identity/sign-in | Sign-in is not required to use MakeCode; sign-in adds cloud synchronization and persistent sharing links | Browser service availability is still required; export projects locally and hash them. |
 | SIM-03 | Falstad CircuitJS. https://www.falstad.com/circuit/ | Direct interactive browser circuit simulator and sample circuits | Circuit-level only; not a universal firmware/radio simulator |
 | SIM-04 | Renode project. https://github.com/renode/renode | Open-source virtual development framework for multi-node embedded systems; supports multiple CPU architectures and peripherals | Local installation and supported board models must be checked |
-| SIM-05 | Electrubit Lab. https://lab.electrubit.com/ | Publisher advertises no-account online electronics/microcontroller simulation | Candidate only; verify actual access, terms, privacy and model fidelity before relying on it |
-| SIM-06 | Mokxi. https://mokxi.com/ | Publisher advertises no-account online microcontroller/electronics simulation | Candidate only; independently verify support and privacy first |
+| SIM-05 | Electrubit Lab. https://lab.electrubit.com/ | Publisher advertises no-account online electronics/microcontroller simulation | UNQUALIFIED candidate. Do not make it a required dependency until current access, model fidelity, privacy, license and terms are independently checked. |
+| SIM-06 | Mokxi. https://mokxi.com/ | Publisher advertises no-account online microcontroller/electronics simulation | UNQUALIFIED candidate. Do not make it a required dependency until current access, model fidelity, privacy, license and terms are independently checked. |
 
-## E. Conversation design and accessibility
+| SIM-07 | Wokwi Terms of Service. https://wokwi.com/legal/terms | The service is available to registered and non-registered users | Accountless availability does not imply offline operation, durable cross-device saving, unrestricted features or free use of every plan feature. |\n\n## E. Conversation design and accessibility
 
 | ID | Source | Supports | Boundary |
 |---|---|---|---|
-| UX-01 | Google, “What is conversation design?” https://developers.google.com/assistant/conversation-design/what-is-conversation-design | Conversational interaction combines voice, visual, interaction, motion and UX writing disciplines | Use as interaction reference, not a template to clone |
+| UX-01 | Google, “What is conversation design?” https://developers.google.com/assistant/conversation-design/what-is-conversation-design | Conversational interaction combines voice, visual, interaction, motion and UX writing disciplines | Use as a pattern reference, not a template to clone, current SDK guarantee or instruction to depend on Google Assistant runtime services. |
 | UX-02 | Google, Visual Components Overview. https://developers.google.com/assistant/conversation-design/visual-components-overview | Visuals supplement prompts; cards, lists, carousels and tables have distinct use cases | Do not place irrelevant visuals on every turn |
 | UX-03 | Google, Carousel. https://developers.google.com/assistant/conversation-design/carousel | Choice cards should have unique titles, consistent fields and accessible alt text; selection should be optional | Carousels are for image-differentiated options, not default navigation |
 | UX-04 | Google, Suggestions. https://developers.google.com/assistant/conversation-design/suggestions | Suggestion chips can guide screen-based turns; voice-only interactions need spoken choices | Suggestions must remain optional |
 | UX-05 | Google Assistant Snapshot (2020). https://blog.google/products-and-platforms/products/assistant/get-snapshot-your-day-google-assistant/ | Summary cards for important tasks and helpful recommendations | Historical product example; adapt the pattern, not proprietary assets |
-| UX-06 | W3C WCAG 2.2. https://www.w3.org/TR/WCAG22/ | Contrast, use of colour, input and other accessibility criteria | Full conformance requires a complete audit of the actual UI |
+| UX-06 | W3C WCAG 2.2. https://www.w3.org/TR/WCAG22/ | Current W3C Recommendation baseline for contrast, keyboard, target size, focus and other accessibility criteria | Full conformance requires a complete audit of the actual UI and applicable conformance requirements. |
+
+
+### Source-version corrections checked on 2027-01-02
+
+- NIST IR 8259 Rev. 1 is the current manufacturer-activities publication (April 20, 2026) and supersedes NIST IR 8259 from 2020. NISTIR 8259A is a distinct core device capability baseline and remains listed as final.
+- Matter 1.6 was announced by the Connectivity Standards Alliance on June 17, 2026. Its announcement notes NFC-based commissioning additions. Implementation must still use the exact full specifications and SDK matching the target product/device.
+- Android Bluetooth permission requirements differ by target API level. The Android 12+ permission split applies to apps targeting API level 31 or higher; do not apply it blindly to every platform version.
+- Wokwi's official terms allow registered and non-registered users; its FAQ specifies that unsigned-in projects are located using the same browser/device. MakeCode says sign-in is not required, while cloud sync and persistent share links are account features.
 
 ## F. Evidence policy
 
 For every knowledge claim, keep the stable source ID, exact title, publisher, URL, publication/revision date, access date, exact inspected section, supported claim, applicability, limitations, review state and reviewer.
 
-When a source page changes or a standard is updated, recheck it before implementation. Do not silently upgrade a protocol version in the documentation. Keep older versions recorded for compatibility and regression purposes.
+When a source page changes or a standard is updated, recheck it before implementation. Matter 1.6 was announced in June 2026; NISTIR 8259 Rev. 1 was published on April 20, 2026 and supersedes the earlier NISTIR 8259 manufacturer-activities report. NISTIR 8259A is a separate capability-baseline document and remains listed by NIST as final. Do not silently upgrade a protocol/standard version in implementation. Keep the exact version used in source claims, adapter manifests and test reports.
 
 **No reference in this register is a completion certificate for KEN.**
