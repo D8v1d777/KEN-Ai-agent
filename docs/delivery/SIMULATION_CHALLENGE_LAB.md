@@ -2,7 +2,7 @@
 
 **Purpose:** Give Claude Code a reproducible hardware/systems challenge environment without requiring a paid account or depending on physical devices for every test.
 
-**Important:** These environments generate synthetic or simulated evidence. They are valuable for testing adapters, parsers, planners, failure handling and reproducibility. They do **not** train a pretrained model, prove real-device accuracy or establish production readiness. Every output must remain \`simulated\` end-to-end under \`AGENTS.md\` E-10.
+**Important:** These environments generate synthetic or simulated evidence. They are valuable for testing adapters, parsers, planners, failure handling and reproducibility. They do **not** train a pretrained model, prove real-device accuracy or establish production readiness. Every output must remain `simulated` end-to-end under `AGENTS.md` E-10.
 
 ---
 
@@ -10,9 +10,9 @@
 
 | Environment | Access/account status from available documentation | Best use | Limits / verification required |
 |---|---|---|---|
-| [Wokwi](https://wokwi.com/) | Wokwi FAQ explicitly documents saving/locating projects without signing in using the same browser/device. Treat accountless run/save behavior as a preflight check because some sharing/cloud features may differ. | Arduino, ESP32 and embedded firmware/circuit exercises; use public examples and project-local files | Pin board, simulator version/config and library versions. Do not claim a simulator feature (BLE/NFC/radio) unless it is directly verified in the selected Wokwi model. |
-| [Microsoft MakeCode micro:bit](https://makecode.microbit.org/) | Official documentation states sign-in is not required; cloud save and persistent sharing links are optional sign-in features. | Micro:bit blocks/JavaScript/Python projects, event logic and sensor/button interaction | Browser-local/temp storage is not durable evidence; export project files and record hashes. |
-| [Falstad CircuitJS](https://www.falstad.com/circuit/) | Browser circuit simulator loads directly and provides interactive examples; no account gate is described on the tool page. | Analog/digital circuit reasoning, voltage/current, RC/RLC behavior and component faults | Circuit-level simulation is not MCU/firmware or device-protocol proof. |
+| [Wokwi](https://wokwi.com/) | Wokwi states that non-registered users can use the service; its FAQ says projects saved without sign-in are found using the same browser/device. This is not offline operation or cross-device cloud persistence. | Arduino, ESP32 and embedded firmware/circuit exercises; use public examples and project-local files | Verify the selected board, simulator model, library and feature before each challenge. Do not infer BLE/NFC/radio emulation from a board name. Export/save a local copy and hash it. |
+| [Microsoft MakeCode micro:bit](https://makecode.microbit.org/) | Official documentation states sign-in is not required to use the product. Cloud synchronization and persistent sharing links are separate sign-in features. | Micro:bit blocks/JavaScript/Python projects, event logic and sensor/button interaction | Browser use still requires the service to be reachable. Export project files locally and record hashes; do not assume anonymous cloud persistence. |
+| [Falstad CircuitJS](https://www.falstad.com/circuit/) | The public page opens an interactive circuit simulator and links to offline versions; no account flow is described on the simulator page. | Analog/digital circuit reasoning, voltage/current, RC/RLC behavior and component faults | Circuit-level simulation is not MCU/firmware or device-protocol proof. Check the offline package and its license/platform before bundling it. |
 | [Renode](https://github.com/renode/renode) | Open-source local simulator/emulator; not a browser no-login service, but no hosted account is needed for local use. | Multi-node embedded systems, virtual boards/SoCs/peripherals, reproducible firmware execution | Installation and host resources required. Validate hardware/board support before selecting a test. |
 
 Optional exploratory candidates:
@@ -21,7 +21,13 @@ Optional exploratory candidates:
 
 Do not require Tinkercad or any account-bound/cloud-only platform for the core challenge pipeline.
 
-## 2. Setup and evidence procedure
+## 2. Access and execution limits
+
+“No login” does not mean offline, private, permanently available, automatable or free of terms. Wokwi and MakeCode are browser services; their anonymous-use behavior and project persistence are not interchangeable. Falstad offers browser and offline options. Renode is a local tool and requires host setup. Before relying on any environment, Claude must open the official source, test the exact no-login path, record the date and verify that the intended board/peripheral model exists.
+
+Claude Code must not claim that it operated a simulator unless it actually had a browser/device interaction path and observed the run. If it can only inspect documentation or prepare a project file, record that as documentation/project preparation—not a simulator execution.
+
+## 3. Setup and evidence procedure
 
 For every simulator session:
 
@@ -30,17 +36,17 @@ For every simulator session:
 3. Set a fixed seed where deterministic randomness is supported. If not supported, record multiple runs and observed variance.
 4. Separate expected result from implementation under test. Never copy the same code/rule into both the agent and oracle.
 5. Capture raw simulator output and normalized typed observation.
-6. Mark each observation \`simulated\`; store the simulator identity in provenance.
+6. Mark each observation `simulated`; store the simulator identity in provenance.
 7. Run the adapter through the same parsing, policy and failure path as the real adapter where possible.
 8. Confirm the live evidence store, confidence evaluator and real-world metrics reject simulated records.
 9. Persist the result with build revision, challenge ID, simulator version and hash.
 10. Re-run after code changes to detect regressions.
 
-Never let Claude call a simulated observation \`live\`, \`observed\` or \`real-device\`.
+Never let Claude call a simulated observation `live`, `observed` or `real-device`.
 
-## 3. Challenge curriculum
+## 4. Challenge curriculum
 
-Each challenge is independent, deterministic where possible and has a written oracle. Use the following test families; the first curriculum should prioritize code-path safety and diagnostic discrimination, not broad hardware coverage.
+The following 38 IDs are a **challenge catalogue**, not a claim that 38 executable tests already exist. Each entry is a scenario brief. It becomes an executable test only after the fixture/simulator setup, independent oracle, assertions, expected failure modes and runner are implemented and run. Until then its status is CATALOGUED, not VERIFIED. Prioritize safety and diagnostic discrimination before adding hardware breadth.
 
 ### Group A — Embedded board and input/output fundamentals
 
@@ -97,7 +103,7 @@ Each challenge is independent, deterministic where possible and has a written or
 
 A simulator-specific capability must be verified before a test claims to exercise that protocol. If a board model does not implement BLE/NFC/Thread, use a deterministic protocol fixture and label the case accordingly; do not infer that the simulator emulates the radio.
 
-## 4. Challenge record schema
+## 5. Challenge record schema
 
 Each case should carry:
 
@@ -114,9 +120,9 @@ Each case should carry:
 - pass/fail/blocked/skipped and reason;
 - regression owner and last reviewed date.
 
-The oracle must specify negative outcomes. A challenge that only rewards the expected happy path is incomplete.
+The oracle must specify positive, negative, malformed, timeout, unavailable, denied, stale and out-of-scope outcomes as applicable. A challenge that rewards only the expected happy path is incomplete. Keep holdout labels inaccessible to the code/rules being evaluated until the run is complete.
 
-## 5. Alternative environments and fallback policy
+## 6. Alternative environments and fallback policy
 
 - Wokwi blocked or login gate appears: use MakeCode for micro:bit logic, Falstad for circuit-level tasks, or deterministic local fixtures.
 - MakeCode unavailable: use local Renode if installed, or a versioned test fixture.
@@ -125,7 +131,7 @@ The oracle must specify negative outcomes. A challenge that only rewards the exp
 - Simulator cannot reproduce a wireless protocol: test the parser/policy with a protocol fixture; do not assert radio interoperability.
 - No hardware available: run only simulator qualification and explicitly leave real-device validation unmeasured.
 
-## 6. Training data and intellectual-property rule
+## 7. Training data and intellectual-property rule
 
 KEN's current product contract does not require training neural-network weights. “Training KEN” means building and reviewing a versioned, inspectable library of diagnostic cases, causal rules, decision outcomes and verification procedures.
 
@@ -147,11 +153,12 @@ Simulated records may **not** be used to:
 
 The corpus metric is the count of reviewed, applicable, source-backed claims and independently adjudicated cases—not total words.
 
-## 7. Source basis
+## 8. Source basis
 
-- Wokwi FAQ: accountless/local browser project handling — https://docs.wokwi.com/faq
+- Wokwi Terms of Service (non-registered use) — https://wokwi.com/legal/terms
+- Wokwi FAQ (unsign-in project lookup in the same browser/device) — https://docs.wokwi.com/faq
 - MakeCode account policy — https://makecode.microbit.org/identity/sign-in
 - Falstad CircuitJS — https://www.falstad.com/circuit/
 - Renode project and simulator scope — https://github.com/renode/renode
-- KEN's own evidence standard, especially simulation separation: \`AGENTS.md\` E-10 and \`docs/EVIDENCE_AND_VERIFICATION_STANDARD.md\`.
+- KEN's own evidence standard, especially simulation separation: `AGENTS.md` E-10 and `docs/EVIDENCE_AND_VERIFICATION_STANDARD.md`.
 
