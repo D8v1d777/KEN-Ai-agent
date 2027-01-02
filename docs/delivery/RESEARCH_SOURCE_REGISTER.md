@@ -63,6 +63,7 @@ See `THINKING_MODE_MATHEMATICAL_SPEC.md` for assumptions, decision costs, correl
 | STD-09 | IETF RFC 6763, DNS-Based Service Discovery. https://datatracker.ietf.org/doc/rfc6763/ | Service-type-based discovery on a named local domain | Only advertised services are discoverable; do not infer hidden capabilities |
 | STD-10 | NFC Forum, NDEF Technical Specification. https://nfc-forum.org/build/specifications/data-exchange-format-ndef-technical-specification/ | Standard message/record format for NFC application data | NDEF does not disclose arbitrary device internals or authorize commands |
 | STD-11 | OWASP Internet of Things Top 10. https://owasp.github.io/www-project-internet-of-things/ | Weak credentials, insecure network services and ecosystem-interface risks | Awareness catalogue; pair with current vendor/security standards |
+| STD-12 | NISTIR 8259 Rev. 1, Foundational Cybersecurity Activities for IoT Product Manufacturers (2026-04-20). https://doi.org/10.6028/NIST.IR.8259r1 | Current NIST manufacturer-activities guidance spanning pre-market and post-market IoT product lifecycle | Supersedes NISTIR 8259 (2020), not the separate NISTIR 8259A capability baseline. Recheck implementation applicability and any later revision. |
 
 ## D. Simulation and development environments
 
