@@ -26,7 +26,7 @@ Therefore:
 
 - This `main` branch is being used as a **specification and handoff store**, as requested.
 - It is **not verified as a runnable clone of the current local KEN implementation**.
-- Do not replace the existing local working tree with this docs-only clone.
+- Do not replace the existing local working tree with this specification clone.
 - Claude Code must keep the existing local implementation checkout, verify its branch/HEAD/status, and use a separate clone of this `main` branch only to read the delivery packet.
 - The release state remains **NOT RELEASE READY / NOT YET VERIFIED** until the implementation checkout passes the release gates in the roadmap.
 
