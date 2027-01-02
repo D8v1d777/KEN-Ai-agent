@@ -11,7 +11,7 @@ This specification uses established ideas from information theory, Bayesian deci
 
 Let:
 
-- \(H=\{h_1,\ldots,h_m\}\) be the finite set of registered fault hypotheses for a case.
+- \(H=\{h_1,\ldots,h_m,h_{\bot}\}\) be the finite set of registered fault hypotheses plus an explicit unknown/out-of-distribution hypothesis \(h_{\bot}\).
 - \(E=\{e_1,\ldots,e_n\}\) be the eligible evidence records.
 - \(T=\{t_1,\ldots,t_k\}\) be registered diagnostic tests/capabilities.
 - \(D\) be the possible diagnostic decisions: continue testing, ask a user question, recommend a sourced procedure, abstain, or escalate.
@@ -31,7 +31,7 @@ P(h\mid e,E)=\frac{P(e\mid h,E)P(h\mid E)}
 
 Use the full conditional form where evidence is dependent. A simplified product of likelihoods is permitted only when conditional-independence assumptions are defensible and recorded. Never count two values derived from the same underlying sensor/log line as two independent observations.
 
-When priors or likelihoods are not supported by a labelled dataset, an inspected engineering model or a defensible physical model, KEN must use an ordinal support rubric (for example: supports / neutral / contradicts / not applicable) rather than output fake probabilities.
+When priors or likelihoods are not supported by a labelled dataset, an inspected engineering model or a defensible physical model, KEN must use an ordinal support rubric (supports / contradicts / inconclusive / not applicable) rather than output fake probabilities. If the posterior denominator is zero or the observation is impossible under every registered hypothesis, return a model/evidence inconsistency and preserve the unknown state; do not divide by zero or silently renormalize fabricated values.
 
 ## 2. Uncertainty measure
 
@@ -76,8 +76,7 @@ For the remaining candidates, define:
 \[
 \begin{aligned}
 J(t\mid E,s)= {} &
-\alpha\,\widetilde{\operatorname{EIG}}(t\mid E)
-+\beta\,\widetilde{\operatorname{VOI}}(t\mid E,s)\\
+\widetilde{\operatorname{VOI}}(t\mid E,s)\\
 &-\lambda_r \widetilde{R}(t,s)
 -\lambda_u \widetilde{U}(t,s)
 -\lambda_\tau \widetilde{\Tau}(t,s)
@@ -88,14 +87,15 @@ J(t\mid E,s)= {} &
 
 where all terms are normalized on documented scales before weights are applied:
 
-- \(\widetilde{\operatorname{EIG}}\): expected entropy reduction, when calibrated probabilities exist.
 - \(\widetilde{\operatorname{VOI}}\): expected improvement in the quality of the eventual decision.
 - \(\widetilde{R}\): safety/security risk.
 - \(\widetilde{U}\): user effort and disruption.
 - \(\widetilde{\Tau}\): elapsed time.
 - \(\widetilde{C}\): CPU, memory, storage and monetary/resource cost.
 - \(\widetilde{P}\): privacy exposure/data sensitivity.
-- \(\alpha,\beta,\lambda_*\): versioned weights justified by product policy and evaluation, not silently tuned after observing test outcomes.
+- \(\lambda_*\): versioned cost weights justified by product policy and evaluation, normalized on documented scales and frozen before held-out evaluation.
+
+EIG is retained as an explanatory uncertainty-reduction metric, not added to VOI in the same objective. This avoids double-counting overlapping benefits. If a later implementation chooses EIG instead of VOI as its primary objective, that is a separately versioned policy decision with its own evaluation; do not combine both by default.
 
 Expected value of sample information (EVSI/VOI) is:
 
@@ -108,21 +108,23 @@ Expected value of sample information (EVSI/VOI) is:
 \mathbb{E}[U(d,H)\mid E]
 \]
 
-Use either EIG or VOI as the primary ranking criterion if their combination double-counts the same value; document the selected policy. A sensible initial implementation is VOI minus explicit costs, with EIG retained as an explainability metric.
+Include the option to ask the user, defer or abstain in the safe decision set, so the planner can choose not to act when new information is not worth its cost. Costs are applied in J, not hidden inside VOI. No numeric ranking is allowed when the required outcome distributions or cost scales are unsupported; use a documented ordinal ranking and state why.
 
-Then:
+Then, only when the safe candidate set is non-empty:
 
 \[
 t^*=
 \begin{cases}
 \arg\max_{t\in T_{\mathrm{safe}}(s)}J(t\mid E,s),
-& \text{if } \max J(t\mid E,s)>\theta_{\mathrm{continue}}\\
+& \text{if } \max_{t\in T_{\mathrm{safe}}(s)}J(t\mid E,s)>\theta_{\mathrm{continue}}\\
 \text{ask user / abstain / escalate},
 & \text{otherwise}
 \end{cases}
 \]
 
-The threshold \(\theta_{\mathrm{continue}}\) is a versioned policy parameter established before evaluation. It is not a magic universal constant. The system must also stop when budgets, safety constraints or evidence quality prevent further useful inspection.
+If the safe set is empty, do not evaluate an argmax over an empty set: select the safest applicable user question, abstain or escalate with the exact exclusion reason.
+
+The threshold \(\theta_{\mathrm{continue}}\) is a versioned policy parameter established on development data before held-out evaluation. It is not a magic universal constant. Hard safety/authorization gates always dominate the score. The system must stop when budgets, safety constraints or evidence quality prevent further useful inspection.
 
 ## 4. Hypothesis evaluation and confidence discipline
 
@@ -145,7 +147,7 @@ If likelihood ratios are justified, log-odds form may be used:
 +\sum_j \log LR_j
 \]
 
-only for conditionally independent eligible evidence groups. Correlated evidence requires a joint likelihood model or one grouped contribution. Do not assign a fixed \`+0.1\` confidence increment per positive observation.
+only for conditionally independent eligible evidence groups. Correlated evidence requires a joint likelihood model or one grouped contribution. Within a correlation group, either model the joint likelihood or use one group-level contribution. Do not assign a fixed `+0.1` confidence increment per positive observation.
 
 When numeric calibration is unavailable, expose an ordinal evidence level and the specific observations that support or contradict the hypothesis. Never label a heuristic score “probability”.
 
@@ -169,7 +171,7 @@ z\sqrt{\frac{\hat p(1-\hat p)}{n}+\frac{z^2}{4n^2}}}
 
 Use the \(z\) value matching the declared confidence level. Report \(x\), \(n\), interval and exclusions.
 
-For paired baseline/candidate comparison, use the same independently sampled case IDs and conditions. Pre-register the primary metric, minimum meaningful improvement and safety non-inferiority constraints. Use paired bootstrap intervals or an appropriate paired test for the outcome type; do not treat paraphrases, repeated runs of one incident or dependent sensor readings as independent cases.
+For paired baseline/candidate comparison, use the same independently sampled incident/device case IDs and equivalent conditions, budgets and adapters. Define the metric so that positive \(\Delta_i\) always means improvement; invert lower-is-better metrics before calculating it. Pre-register the primary metric, minimum meaningful improvement and safety non-inferiority margins. Use a paired bootstrap clustered at the independent incident/device level, or an appropriate paired test; do not treat paraphrases, repeated runs of one incident or dependent sensor readings as independent cases.
 
 ## 6. RSI candidate acceptance
 
@@ -180,7 +182,7 @@ Let \(M_0(i)\) and \(M_1(i)\) be the pre-registered outcome metric for baseline 
 \bar{\Delta}=\frac{1}{N}\sum_i\Delta_i
 \]
 
-Accept a candidate only if:
+Accept a candidate only if the minimum independent sample-size rationale and the pre-registered stopping rule were met, and:
 
 - the lower bound of a preselected uncertainty interval for \(\bar{\Delta}\) exceeds the pre-registered minimum meaningful improvement (or passes a pre-registered non-inferiority rule when improvement is a reduction);
 - no safety-critical metric crosses its allowed harm margin;
@@ -192,7 +194,22 @@ Accept a candidate only if:
 
 No number of simulation passes establishes real-world diagnostic accuracy. Simulation-only candidates remain tagged simulation-qualified.
 
-## 7. Bounded thinking loop
+## 7. Practical selection algorithm
+
+Implement the decision procedure in this order; do not skip gates to improve a score:
+
+1. Validate the case, target scope, observation provenance, freshness and adapter/parser versions.
+2. Exclude simulated, stale, malformed, denied, unsupported, duplicated and out-of-scope evidence from live inference; preserve their records and reasons.
+3. Group dependent evidence by common source/sensor/event. Update hypotheses using the joint model or one group-level contribution.
+4. Include an explicit unknown/out-of-distribution hypothesis. Abstain when all registered causes are weak, contradictory or inapplicable.
+5. Enumerate only registered tests. Remove tests that fail authorization, platform support, safety, privacy, time or resource gates.
+6. Rank remaining tests by VOI-minus-cost only when the distributions and normalized costs are defensible; otherwise use a documented ordinal rule.
+7. Select the next safe test only when its score exceeds the pre-registered threshold. Otherwise ask one discriminating user question, abstain or escalate.
+8. Persist the decision record, result, fallback and stop reason. Enforce the hard turn/probe/time/output/resource budgets.
+
+A concise user-visible rationale should state the selected check, why it discriminates, what permission or effort it requires, what it cannot prove and the safe fallback. This is a decision summary, not private chain-of-thought.
+
+## 8. Bounded thinking loop
 
 \[
 \text{Observe}\rightarrow
@@ -214,7 +231,7 @@ B_{\mathrm{RSS}},B_{\mathrm{output}},B_{\mathrm{network}})
 
 When any budget is exhausted, the loop terminates with the exact reason and returns a useful partial result. A retry must have a new hypothesis about the failure and a bounded retry key; repeating the same failing probe unchanged is not recovery.
 
-## 8. Machine-readable audit record
+## 9. Machine-readable audit record
 
 Each selected test should persist at minimum:
 
@@ -231,7 +248,7 @@ Each selected test should persist at minimum:
 
 Expose a concise user-facing explanation: “I chose this check because it safely distinguishes A from B; it needs permission X; if unavailable, I will use alternative Y.” Do not output hidden/private chain-of-thought. The audit is a structured record of decisions, evidence and policy, not a transcript of unbounded internal narration.
 
-## 9. Implementation order
+## 10. Implementation order
 
 1. Implement typed inputs/outputs and evidence grouping.
 2. Add deterministic rule-based filtering and stop conditions.
