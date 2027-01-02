@@ -14,7 +14,7 @@ Let:
 - \(H=\{h_1,\ldots,h_m,h_{\bot}\}\) be the finite set of registered fault hypotheses plus an explicit unknown/out-of-distribution hypothesis \(h_{\bot}\).
 - \(E=\{e_1,\ldots,e_n\}\) be the eligible evidence records.
 - \(T=\{t_1,\ldots,t_k\}\) be registered diagnostic tests/capabilities.
-- \(D\) be the possible diagnostic decisions: continue testing, ask a user question, recommend a sourced procedure, abstain, or escalate.
+- \(D\) be the possible diagnostic decisions: continue testing, ask a user question, recommend a sourced procedure, defer, abstain, or escalate.
 - \(s\) be the current case state, including authorized target scope, platform, time, permissions and resource budgets.
 - \(b(h)\) be a probability belief over hypotheses only when the model has defensible priors and likelihoods for the declared applicability range.
 
@@ -38,7 +38,7 @@ When priors or likelihoods are not supported by a labelled dataset, an inspected
 For a valid categorical belief distribution \(b\), use Shannon entropy:
 
 \[
-H(b)=-\sum_{i=1}^{m}b(h_i)\log_2 b(h_i)
+H(b)=-\sum_{h\in H}b(h)\log_2 b(h)
 \]
 
 with \(0\log_2 0:=0\). Entropy is an uncertainty measure over the declared hypothesis set; it is not a measure of truth, intelligence or diagnostic correctness.
@@ -108,7 +108,7 @@ Expected value of sample information (EVSI/VOI) is:
 \mathbb{E}[U(d,H)\mid E]
 \]
 
-Include the option to ask the user, defer or abstain in the safe decision set, so the planner can choose not to act when new information is not worth its cost. Costs are applied in J, not hidden inside VOI. No numeric ranking is allowed when the required outcome distributions or cost scales are unsupported; use a documented ordinal ranking and state why.
+Include the options to ask the user, defer, abstain or escalate safely in the decision set, so the planner can choose not to act when new information is not worth its cost. Costs are applied in J, not hidden inside VOI. No numeric ranking is allowed when the required outcome distributions or cost scales are unsupported; use a documented ordinal ranking and state why.
 
 Then, only when the safe candidate set is non-empty:
 
