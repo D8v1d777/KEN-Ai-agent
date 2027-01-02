@@ -216,7 +216,7 @@ All of these must be true:
 | Stage | Meaning | Version treatment |
 |---|---|---|
 | R0–R4 | Internal engineering and release-candidate qualification | No public version claim |
-| R5 | Controlled pilot | A pre-release build may use a 0.1.0 pre-release identifier; do not call it a general public release |
+| R5 | Controlled pilot | 0.1.0 may identify a restricted internal/pilot build; do not describe it as a general public release |
 | R6 | Public release | 1.0.0 only after all R6 gates and explicit publication authorization |
 
 A version string, tag or installer name is not evidence that a release gate passed.
