@@ -76,7 +76,9 @@ See `THINKING_MODE_MATHEMATICAL_SPEC.md` for assumptions, decision costs, correl
 | SIM-05 | Electrubit Lab. https://lab.electrubit.com/ | Publisher advertises no-account online electronics/microcontroller simulation | UNQUALIFIED candidate. Do not make it a required dependency until current access, model fidelity, privacy, license and terms are independently checked. |
 | SIM-06 | Mokxi. https://mokxi.com/ | Publisher advertises no-account online microcontroller/electronics simulation | UNQUALIFIED candidate. Do not make it a required dependency until current access, model fidelity, privacy, license and terms are independently checked. |
 
-| SIM-07 | Wokwi Terms of Service. https://wokwi.com/legal/terms | The service is available to registered and non-registered users | Accountless availability does not imply offline operation, durable cross-device saving, unrestricted features or free use of every plan feature. |\n\n## E. Conversation design and accessibility
+| SIM-07 | Wokwi Terms of Service. https://wokwi.com/legal/terms | The service is available to registered and non-registered users | Accountless availability does not imply offline operation, durable cross-device saving, unrestricted features or free use of every plan feature. |
+
+## E. Conversation design and accessibility
 
 | ID | Source | Supports | Boundary |
 |---|---|---|---|
